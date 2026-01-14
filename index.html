@@ -15,14 +15,25 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
         .sector-card:hover { transform: translateY(-2px); transition: all 0.3s; }
         .filter-btn.active { background-color: #4f46e5; color: white; }
+        .step-container { animation: slideIn 0.4s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .progress-line { transition: width 0.5s ease-in-out; }
+        button:disabled { cursor: not-allowed !important; }
+        button:disabled:hover { background-color: inherit !important; }
+        /* Mobile touch improvements */
+        @media (max-width: 640px) {
+            .sector-card { min-height: 44px; touch-action: manipulation; }
+            button { -webkit-tap-highlight-color: rgba(79, 70, 229, 0.2); }
+            input { font-size: 16px; } /* Prevents zoom on iOS */
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900">
 
     <!-- Navbar -->
     <nav class="bg-slate-900 text-white sticky top-0 z-50 shadow-xl border-b-4 border-indigo-600">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <h1 class="text-xl font-black tracking-tighter uppercase"><i class="fas fa-atlas mr-2"></i> Omni-Career <span class="text-indigo-400">2026</span></h1>
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 py-3 sm:py-4 flex justify-between items-center">
+            <h1 class="text-base sm:text-lg md:text-xl font-black tracking-tighter uppercase"><i class="fas fa-atlas mr-1 sm:mr-2"></i> Omni-Career <span class="text-indigo-400">2026</span></h1>
             <div class="hidden md:flex gap-6 text-[10px] font-bold uppercase tracking-widest text-slate-400">
                 <span class="text-green-400">9% Market Hike Active</span>
                 <span class="text-indigo-400">8th CPC Ready</span>
@@ -31,73 +42,162 @@
         </div>
     </nav>
 
-    <div class="max-w-7xl mx-auto p-6 space-y-12">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 py-4 sm:py-6 space-y-6 sm:space-y-12">
 
-        <!-- PART 1: THE NESTED BRANCHING ENGINE -->
-        <section class="bg-white rounded-3xl shadow-xl p-8 border border-slate-100">
-            <h2 class="text-3xl font-black mb-8"><span class="text-indigo-600">Step 1:</span> Choose Your Education Level</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
-                <button onclick="setBase('10th')" id="btn-10th" class="p-6 rounded-2xl border-2 border-slate-200 text-left hover:border-indigo-400 transition-all sector-card">
-                    <h4 class="font-bold text-xl"><i class="fas fa-graduation-cap mr-2 text-indigo-600"></i>After 10th Standard</h4>
-                    <p class="text-xs text-slate-500 mt-1">ITI (2 years) or Polytechnic Diploma (3 years)</p>
-                    <p class="text-[10px] text-indigo-600 mt-2 font-semibold">→ Manufacturing, PSU, Government Jobs</p>
-                </button>
-                <button onclick="setBase('12th')" id="btn-12th" class="p-6 rounded-2xl border-2 border-slate-200 text-left hover:border-indigo-400 transition-all sector-card">
-                    <h4 class="font-bold text-xl"><i class="fas fa-book mr-2 text-indigo-600"></i>After 12th Standard</h4>
-                    <p class="text-xs text-slate-500 mt-1">Science (PCM/PCB), Commerce, or Arts Stream</p>
-                    <p class="text-[10px] text-indigo-600 mt-2 font-semibold">→ Engineering, Medical, Banking, Law, Media</p>
+        <!-- Progress Indicator -->
+        <div class="bg-white rounded-xl sm:rounded-2xl shadow-lg p-3 sm:p-4 md:p-6 border border-slate-100 mb-4 sm:mb-6">
+            <!-- Mobile: Compact vertical progress -->
+            <div class="md:hidden">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                        <div id="step-1-indicator-mobile" class="flex items-center justify-center w-8 h-8 rounded-full bg-indigo-600 text-white font-bold text-xs">1</div>
+                        <span id="step-1-text-mobile" class="text-xs font-semibold text-indigo-700">Education</span>
+                    </div>
+                    <div id="step-2-indicator-mobile" class="flex items-center gap-2">
+                        <div class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-200 text-slate-500 font-bold text-xs">2</div>
+                        <span id="step-2-text-mobile" class="text-xs font-semibold text-slate-500">Stream</span>
+                    </div>
+                    <div id="step-3-indicator-mobile" class="flex items-center gap-2">
+                        <div class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-200 text-slate-500 font-bold text-xs">3</div>
+                        <span id="step-3-text-mobile" class="text-xs font-semibold text-slate-500">Course</span>
+                    </div>
+                    <div id="step-4-indicator-mobile" class="flex items-center gap-2">
+                        <div class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-200 text-slate-500 font-bold text-xs">4</div>
+                        <span id="step-4-text-mobile" class="text-xs font-semibold text-slate-500">Results</span>
+                    </div>
+                </div>
+                <div class="flex-1 h-1 bg-slate-200 rounded-full mb-3">
+                    <div id="progress-line-mobile" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <button onclick="startOver()" class="w-full px-4 py-2.5 text-sm text-slate-600 font-semibold border border-slate-300 rounded-lg hover:border-slate-400 transition-colors">
+                    <i class="fas fa-redo mr-2"></i>Start Over
                 </button>
             </div>
+            <!-- Desktop: Full horizontal progress -->
+            <div class="hidden md:flex items-center justify-between">
+                <div class="flex items-center gap-2 flex-1">
+                    <div id="step-1-indicator" class="flex items-center gap-2 flex-1">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full bg-indigo-600 text-white font-bold text-sm">1</div>
+                        <span class="text-sm font-semibold text-slate-700">Education Level</span>
+                    </div>
+                    <div class="flex-1 h-1 bg-slate-200 mx-2 rounded">
+                        <div id="progress-line-1" class="h-full bg-indigo-600 rounded transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <div id="step-2-indicator" class="flex items-center gap-2 flex-1">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-200 text-slate-500 font-bold text-sm">2</div>
+                        <span class="text-sm font-semibold text-slate-500">Stream</span>
+                    </div>
+                    <div class="flex-1 h-1 bg-slate-200 mx-2 rounded">
+                        <div id="progress-line-2" class="h-full bg-slate-200 rounded transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <div id="step-3-indicator" class="flex items-center gap-2 flex-1">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-200 text-slate-500 font-bold text-sm">3</div>
+                        <span class="text-sm font-semibold text-slate-500">Course</span>
+                    </div>
+                    <div class="flex-1 h-1 bg-slate-200 mx-2 rounded">
+                        <div id="progress-line-3" class="h-full bg-slate-200 rounded transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <div id="step-4-indicator" class="flex items-center gap-2 flex-1">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-200 text-slate-500 font-bold text-sm">4</div>
+                        <span class="text-sm font-semibold text-slate-500">Results</span>
+                    </div>
+                </div>
+                <button onclick="startOver()" class="ml-4 px-4 py-2 text-sm text-slate-600 hover:text-slate-900 font-semibold border border-slate-300 rounded-lg hover:border-slate-400 transition-colors">
+                    <i class="fas fa-redo mr-2"></i>Start Over
+                </button>
+            </div>
+        </div>
 
-            <!-- Step 2: Stream Selection (for 12th) -->
-            <div id="stream-container" class="hidden border-t pt-8 space-y-8">
-                <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">Step 2: Choose Your Stream</h3>
-                <div id="stream-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- PART 1: THE NESTED BRANCHING ENGINE -->
+        <section class="bg-white rounded-2xl sm:rounded-3xl shadow-xl p-4 sm:p-6 md:p-8 border border-slate-100">
+            <!-- Step 1: Education Level -->
+            <div id="step-1" class="step-container">
+                <div class="mb-4 sm:mb-6">
+                    <h2 class="text-2xl sm:text-3xl font-black mb-2"><span class="text-indigo-600">Step 1:</span> Choose Your Education Level</h2>
+                    <p class="text-sm sm:text-base text-slate-600">Select your current or completed education level</p>
+                </div>
+            
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 mb-4 sm:mb-6">
+                    <button onclick="selectEducationLevel('10th')" id="btn-10th" class="p-4 sm:p-6 rounded-xl sm:rounded-2xl border-2 border-slate-200 text-left hover:border-indigo-400 active:border-indigo-500 transition-all sector-card relative min-h-[120px] sm:min-h-[140px]">
+                        <h4 class="font-bold text-lg sm:text-xl mb-1"><i class="fas fa-graduation-cap mr-2 text-indigo-600"></i>After 10th Standard</h4>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">ITI (2 years) or Polytechnic Diploma (3 years)</p>
+                        <p class="text-[10px] sm:text-xs text-indigo-600 mt-2 font-semibold">→ Manufacturing, PSU, Government Jobs</p>
+                        <div id="check-10th" class="hidden absolute top-3 right-3 sm:top-4 sm:right-4 w-6 h-6 sm:w-7 sm:h-7 bg-green-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-check text-white text-xs"></i>
+                        </div>
+                    </button>
+                    <button onclick="selectEducationLevel('12th')" id="btn-12th" class="p-4 sm:p-6 rounded-xl sm:rounded-2xl border-2 border-slate-200 text-left hover:border-indigo-400 active:border-indigo-500 transition-all sector-card relative min-h-[120px] sm:min-h-[140px]">
+                        <h4 class="font-bold text-lg sm:text-xl mb-1"><i class="fas fa-book mr-2 text-indigo-600"></i>After 12th Standard</h4>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Science (PCM/PCB), Commerce, or Arts Stream</p>
+                        <p class="text-[10px] sm:text-xs text-indigo-600 mt-2 font-semibold">→ Engineering, Medical, Banking, Law, Media</p>
+                        <div id="check-12th" class="hidden absolute top-3 right-3 sm:top-4 sm:right-4 w-6 h-6 sm:w-7 sm:h-7 bg-green-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-check text-white text-xs"></i>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Stream Selection -->
+            <div id="step-2" class="step-container hidden">
+                <div class="mb-4 sm:mb-6">
+                    <h2 class="text-2xl sm:text-3xl font-black mb-2"><span class="text-indigo-600">Step 2:</span> Choose Your Stream</h2>
+                    <p class="text-sm sm:text-base text-slate-600">Select the stream that matches your education path</p>
+                </div>
+                <div id="stream-content" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-6">
                     <!-- Dynamic Streams -->
                 </div>
             </div>
 
             <!-- Step 3: Course/Degree Selection -->
-            <div id="course-container" class="hidden border-t pt-8 space-y-8">
-                <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Step 3: Choose Your Course/Degree</h3>
-                    <input type="text" id="course-search" placeholder="Search courses..." class="px-4 py-2 border border-slate-300 rounded-lg text-sm w-64" onkeyup="filterCourses()">
+            <div id="step-3" class="step-container hidden">
+                <div class="mb-4 sm:mb-6">
+                    <h2 class="text-2xl sm:text-3xl font-black mb-2"><span class="text-indigo-600">Step 3:</span> Choose Your Course/Degree</h2>
+                    <p class="text-sm sm:text-base text-slate-600">Select a course to explore career opportunities</p>
                 </div>
-                <div id="course-content" class="flex flex-wrap gap-4">
+                <div class="flex justify-end mb-3 sm:mb-4">
+                    <input type="text" id="course-search" placeholder="Search courses..." class="w-full sm:w-64 px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" onkeyup="filterCourses()">
+                </div>
+                <div id="course-content" class="flex flex-wrap gap-3 sm:gap-4 mb-4 sm:mb-6">
                     <!-- Dynamic Courses -->
                 </div>
             </div>
 
-            <!-- Colleges Section -->
-            <div id="colleges-container" class="hidden border-t pt-8 mt-8">
-                <div class="mb-6">
-                    <h3 class="text-xl font-black text-slate-800 mb-2">Top Colleges & Universities</h3>
-                    <p class="text-sm text-slate-500">Explore top institutions offering this course</p>
+            <!-- Step 4: Results -->
+            <div id="step-4" class="step-container hidden">
+                <div class="mb-4 sm:mb-6">
+                    <h2 class="text-2xl sm:text-3xl font-black mb-2"><span class="text-indigo-600">Step 4:</span> Your Career Path</h2>
+                    <p class="text-sm sm:text-base text-slate-600">Explore colleges and career opportunities for your selected course</p>
                 </div>
-                <div id="colleges-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <!-- Dynamic Colleges -->
-                </div>
-            </div>
 
-            <!-- Hierarchy Result -->
-            <div id="hierarchy-container" class="hidden border-t pt-8 mt-8">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
-                    <div>
-                        <h3 id="h-title" class="text-2xl font-black text-slate-800 italic">Sector Ladder</h3>
-                        <p id="h-sub" class="text-sm text-slate-500 font-medium">End-to-End Designation Hierarchy</p>
+                <!-- Colleges Section -->
+                <div id="colleges-container" class="mb-6 sm:mb-8">
+                    <div class="mb-4 sm:mb-6">
+                        <h3 class="text-lg sm:text-xl font-black text-slate-800 mb-2">Top Colleges & Universities</h3>
+                        <p class="text-xs sm:text-sm text-slate-500">Explore top institutions offering this course</p>
                     </div>
-                    <div class="flex gap-2 flex-wrap">
-                        <span id="h-salary" class="bg-indigo-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold">LPA: 0-0</span>
-                        <span id="h-age" class="bg-slate-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold">Age: 0-0</span>
-                        <span id="h-exp" class="bg-green-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold">Exp: 0-0</span>
-                        <span id="h-growth" class="bg-yellow-500 text-white px-3 py-1.5 rounded-xl text-xs font-bold">Growth: 0%</span>
+                    <div id="colleges-content" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                        <!-- Dynamic Colleges -->
+                    </div>
+                </div>
+
+                <!-- Hierarchy Result -->
+                <div id="hierarchy-container" class="mb-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 sm:mb-8 gap-3 sm:gap-4">
+                    <div>
+                        <h3 id="h-title" class="text-xl sm:text-2xl font-black text-slate-800 italic">Sector Ladder</h3>
+                        <p id="h-sub" class="text-xs sm:text-sm text-slate-500 font-medium">End-to-End Designation Hierarchy</p>
+                    </div>
+                    <div class="flex gap-1.5 sm:gap-2 flex-wrap">
+                        <span id="h-salary" class="bg-indigo-600 text-white px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-bold">LPA: 0-0</span>
+                        <span id="h-age" class="bg-slate-900 text-white px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-bold">Age: 0-0</span>
+                        <span id="h-exp" class="bg-green-600 text-white px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-bold">Exp: 0-0</span>
+                        <span id="h-growth" class="bg-yellow-500 text-white px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-bold">Growth: 0%</span>
                     </div>
                 </div>
 
                 <!-- Sector Overview Card -->
-                <div id="sector-overview" class="mb-6 bg-gradient-to-r from-indigo-50 to-purple-50 p-6 rounded-2xl border border-indigo-100">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div id="sector-overview" class="mb-4 sm:mb-6 bg-gradient-to-r from-indigo-50 to-purple-50 p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-indigo-100">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
                         <div>
                             <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Top Companies</p>
                             <div id="top-companies" class="flex flex-wrap gap-2"></div>
@@ -113,8 +213,15 @@
                     </div>
                 </div>
                 
-                <div id="h-list" class="space-y-4">
-                    <!-- Dynamic Hierarchy List -->
+                    <div id="h-list" class="space-y-4">
+                        <!-- Dynamic Hierarchy List -->
+                    </div>
+                </div>
+
+                <div id="step-4-actions" class="flex justify-end gap-4 mt-6 sm:mt-8">
+                    <button onclick="startOver()" class="w-full sm:w-auto px-6 py-3 sm:py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 active:bg-indigo-800 transition-colors flex items-center justify-center gap-2 text-sm sm:text-base">
+                        <i class="fas fa-redo"></i> <span>Start Over</span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -3013,18 +3120,135 @@
         }
 
         let currentPath = { level: null, stream: null, course: null };
+        let currentStep = 1;
 
-        function setBase(choice) {
+        // Wizard Navigation Functions
+        function updateProgressBar(step) {
+            // Update mobile progress bar
+            const mobileProgress = document.getElementById('progress-line-mobile');
+            if (mobileProgress) {
+                const percentage = ((step - 1) / 3) * 100;
+                mobileProgress.style.width = percentage + '%';
+            }
+            
+            // Update mobile step indicators
+            for (let i = 1; i <= 4; i++) {
+                const mobileIndicator = document.getElementById(`step-${i}-indicator-mobile`);
+                const mobileText = document.getElementById(`step-${i}-text-mobile`);
+                if (mobileIndicator && mobileText) {
+                    const circle = mobileIndicator.querySelector('div');
+                    if (i < step) {
+                        if (circle) {
+                            circle.className = 'flex items-center justify-center w-8 h-8 rounded-full bg-green-500 text-white font-bold text-xs';
+                            circle.innerHTML = '<i class="fas fa-check text-xs"></i>';
+                        }
+                        if (mobileText) mobileText.className = 'text-xs font-semibold text-green-600';
+                    } else if (i === step) {
+                        if (circle) {
+                            circle.className = 'flex items-center justify-center w-8 h-8 rounded-full bg-indigo-600 text-white font-bold text-xs';
+                            circle.innerHTML = i;
+                        }
+                        if (mobileText) mobileText.className = 'text-xs font-semibold text-indigo-700';
+                    } else {
+                        if (circle) {
+                            circle.className = 'flex items-center justify-center w-8 h-8 rounded-full bg-slate-200 text-slate-500 font-bold text-xs';
+                            circle.innerHTML = i;
+                        }
+                        if (mobileText) mobileText.className = 'text-xs font-semibold text-slate-500';
+                    }
+                }
+            }
+            
+            // Reset all desktop indicators
+            for (let i = 1; i <= 4; i++) {
+                const indicator = document.getElementById(`step-${i}-indicator`);
+                if (!indicator) continue;
+                
+                const circle = indicator.querySelector('div');
+                const text = indicator.querySelector('span');
+                const progressLine = document.getElementById(`progress-line-${i}`);
+                
+                if (i < step) {
+                    // Completed step
+                    if (circle) {
+                        circle.className = 'flex items-center justify-center w-10 h-10 rounded-full bg-green-500 text-white font-bold text-sm';
+                        circle.innerHTML = '<i class="fas fa-check text-xs"></i>';
+                    }
+                    if (text) text.className = 'text-sm font-semibold text-green-600';
+                    // Fill progress line to previous step
+                    if (i > 1) {
+                        const prevProgressLine = document.getElementById(`progress-line-${i - 1}`);
+                        if (prevProgressLine) {
+                            prevProgressLine.style.width = '100%';
+                            prevProgressLine.className = 'h-full bg-green-500 rounded transition-all duration-300';
+                        }
+                    }
+                } else if (i === step) {
+                    // Current step
+                    if (circle) {
+                        circle.className = 'flex items-center justify-center w-10 h-10 rounded-full bg-indigo-600 text-white font-bold text-sm';
+                        circle.innerHTML = i;
+                    }
+                    if (text) text.className = 'text-sm font-semibold text-indigo-700';
+                    // Fill progress line from previous completed step
+                    if (i > 1) {
+                        const prevProgressLine = document.getElementById(`progress-line-${i - 1}`);
+                        if (prevProgressLine) {
+                            prevProgressLine.style.width = '100%';
+                            prevProgressLine.className = 'h-full bg-green-500 rounded transition-all duration-300';
+                        }
+                    }
+                } else {
+                    // Future step
+                    if (circle) {
+                        circle.className = 'flex items-center justify-center w-10 h-10 rounded-full bg-slate-200 text-slate-500 font-bold text-sm';
+                        circle.innerHTML = i;
+                    }
+                    if (text) text.className = 'text-sm font-semibold text-slate-500';
+                }
+            }
+        }
+
+        function showStep(stepNumber) {
+            // Hide all steps
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`step-${i}`).classList.add('hidden');
+            }
+            
+            // Show current step
+            document.getElementById(`step-${stepNumber}`).classList.remove('hidden');
+            
+            // Update progress bar
+            updateProgressBar(stepNumber);
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectEducationLevel(choice) {
             currentPath = { level: choice, stream: null, course: null };
-            document.querySelectorAll('button[id^="btn-"]').forEach(b => b.classList.remove('branch-active'));
-            document.getElementById('btn-' + choice).classList.add('branch-active');
             
-            // Hide all containers first
-            document.getElementById('stream-container').classList.add('hidden');
-            document.getElementById('course-container').classList.add('hidden');
-            document.getElementById('hierarchy-container').classList.add('hidden');
+            // Remove all selections
+            document.querySelectorAll('button[id^="btn-"]').forEach(b => {
+                b.classList.remove('branch-active');
+                b.style.borderColor = '';
+            });
+            document.getElementById('check-10th').classList.add('hidden');
+            document.getElementById('check-12th').classList.add('hidden');
             
-            // Show stream selection for both 10th and 12th
+            // Select the chosen option
+            const selectedBtn = document.getElementById('btn-' + choice);
+            selectedBtn.classList.add('branch-active');
+            selectedBtn.style.borderColor = '#4f46e5';
+            selectedBtn.style.borderWidth = '3px';
+            
+            // Show checkmark
+            document.getElementById('check-' + choice).classList.remove('hidden');
+            
+            // Automatically move to next step
+            currentStep = 2;
+            showStep(2);
+            // Load streams based on education level
             if (choice === '12th') {
                 showStreams();
             } else if (choice === '10th') {
@@ -3032,18 +3256,62 @@
             }
         }
 
+
+        function startOver() {
+            currentPath = { level: null, stream: null, course: null };
+            currentStep = 1;
+            
+            // Reset UI
+            document.querySelectorAll('button[id^="btn-"]').forEach(b => {
+                b.classList.remove('branch-active');
+                b.style.borderColor = '';
+                b.style.borderWidth = '';
+            });
+            document.getElementById('check-10th').classList.add('hidden');
+            document.getElementById('check-12th').classList.add('hidden');
+            
+            // Reset course selection
+            const courseContent = document.getElementById('course-content');
+            if (courseContent) {
+                const buttons = courseContent.querySelectorAll('button');
+                buttons.forEach(btn => {
+                    btn.classList.remove('branch-active');
+                    btn.style.borderColor = '';
+                    btn.style.borderWidth = '';
+                });
+            }
+            
+            showStep(1);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show only step 1, hide others
+            showStep(1);
+            updateProgressBar(1);
+        });
+        
+        // Also initialize immediately if DOM is already loaded
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function() {
+                showStep(1);
+                updateProgressBar(1);
+            });
+        } else {
+            showStep(1);
+            updateProgressBar(1);
+        }
+
         function showStreamsFor10th() {
-            const container = document.getElementById('stream-container');
             const content = document.getElementById('stream-content');
-            container.classList.remove('hidden');
             content.innerHTML = '';
 
             const streams = matrix['10th'].streams || [];
             streams.forEach(stream => {
                 content.innerHTML += `
-                    <button onclick="selectStreamFor10th('${stream.id}')" class="p-6 rounded-2xl border-2 border-slate-200 text-left hover:border-indigo-400 transition-all sector-card">
-                        <h4 class="font-bold text-xl">${stream.icon} ${stream.name}</h4>
-                        <p class="text-xs text-slate-500 mt-1">${stream.desc}</p>
+                    <button onclick="selectStreamFor10th('${stream.id}')" class="p-4 sm:p-6 rounded-xl sm:rounded-2xl border-2 border-slate-200 text-left hover:border-indigo-400 active:border-indigo-500 transition-all sector-card stream-card min-h-[100px] sm:min-h-[120px]">
+                        <h4 class="font-bold text-base sm:text-xl mb-1">${stream.icon} ${stream.name}</h4>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${stream.desc}</p>
                     </button>
                 `;
             });
@@ -3051,21 +3319,36 @@
 
         function selectStreamFor10th(streamId) {
             currentPath.stream = streamId;
+            
+            // Update UI
+            document.querySelectorAll('.stream-card').forEach(btn => {
+                btn.classList.remove('branch-active');
+                btn.style.borderColor = '';
+                btn.style.borderWidth = '';
+            });
+            const selectedCard = event.target.closest('.stream-card');
+            if (selectedCard) {
+                selectedCard.classList.add('branch-active');
+                selectedCard.style.borderColor = '#4f46e5';
+                selectedCard.style.borderWidth = '3px';
+            }
+            
+            // Automatically move to next step
+            currentStep = 3;
+            showStep(3);
             showCourses('10th', streamId);
         }
 
         function showStreams() {
-            const container = document.getElementById('stream-container');
             const content = document.getElementById('stream-content');
-            container.classList.remove('hidden');
             content.innerHTML = '';
 
             const streams = matrix['12th'].streams || [];
             streams.forEach(stream => {
                 content.innerHTML += `
-                    <button onclick="selectStream('${stream.id}')" class="p-6 rounded-2xl border-2 border-slate-200 text-left hover:border-indigo-400 transition-all sector-card">
-                        <h4 class="font-bold text-xl">${stream.icon} ${stream.name}</h4>
-                        <p class="text-xs text-slate-500 mt-1">${stream.desc}</p>
+                    <button onclick="selectStream('${stream.id}')" class="p-4 sm:p-6 rounded-xl sm:rounded-2xl border-2 border-slate-200 text-left hover:border-indigo-400 active:border-indigo-500 transition-all sector-card stream-card min-h-[100px] sm:min-h-[120px]">
+                        <h4 class="font-bold text-base sm:text-xl mb-1">${stream.icon} ${stream.name}</h4>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${stream.desc}</p>
                     </button>
                 `;
             });
@@ -3073,13 +3356,28 @@
 
         function selectStream(streamId) {
             currentPath.stream = streamId;
+            
+            // Update UI
+            document.querySelectorAll('.stream-card').forEach(btn => {
+                btn.classList.remove('branch-active');
+                btn.style.borderColor = '';
+                btn.style.borderWidth = '';
+            });
+            const selectedCard = event.target.closest('.stream-card');
+            if (selectedCard) {
+                selectedCard.classList.add('branch-active');
+                selectedCard.style.borderColor = '#4f46e5';
+                selectedCard.style.borderWidth = '3px';
+            }
+            
+            // Automatically move to next step
+            currentStep = 3;
+            showStep(3);
             showCourses('12th', streamId);
         }
 
         function showCourses(level, streamId, branchId = null) {
-            const container = document.getElementById('course-container');
             const content = document.getElementById('course-content');
-            container.classList.remove('hidden');
 
             if (level === '10th' && streamId) {
                 // Show courses for selected stream (ITI or DIPLOMA) - flat structure
@@ -3091,12 +3389,12 @@
                     const growthHtml = course.growth ? `<span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[9px] font-semibold"><i class="fas fa-chart-line mr-1"></i>${course.growth} Growth</span>` : '';
                     
                     content.innerHTML += `
-                        <button onclick="selectCourse('${course.sector}', '${course.id}')" class="flex-1 min-w-[280px] p-5 rounded-xl border-2 bg-slate-50 text-left hover:border-indigo-400 transition-all sector-card">
-                            <h5 class="font-bold text-slate-800 text-lg">${course.name}</h5>
-                            <p class="text-[9px] text-slate-400 mt-1">${course.roles}</p>
+                        <button onclick="selectCourse('${course.sector}', '${course.id}')" class="w-full sm:flex-1 sm:min-w-[280px] p-4 sm:p-5 rounded-xl border-2 bg-slate-50 text-left hover:border-indigo-400 active:border-indigo-500 transition-all sector-card course-card">
+                            <h5 class="font-bold text-slate-800 text-base sm:text-lg mb-1">${course.name}</h5>
+                            <p class="text-[10px] sm:text-[9px] text-slate-400 mt-1">${course.roles}</p>
                             ${entryReqHtml}
                             ${skillsHtml}
-                            <div class="mt-3 flex gap-2 flex-wrap text-[9px]">
+                            <div class="mt-3 flex gap-2 flex-wrap text-[10px] sm:text-[9px]">
                                 <span class="bg-indigo-100 text-indigo-700 px-2 py-1 rounded font-semibold">${course.entry}</span>
                                 <span class="bg-slate-200 text-slate-700 px-2 py-1 rounded font-semibold">Age: ${course.age}</span>
                                 ${growthHtml}
@@ -3129,15 +3427,15 @@
                                 const sector = spec.sector || branch.sector;
                                 
                                 content.innerHTML += `
-                                    <button onclick="selectCourse('${sector}', '${spec.id}')" class="flex-1 min-w-[280px] p-5 rounded-xl border-2 border-indigo-200 bg-indigo-50 text-left hover:border-indigo-400 hover:bg-indigo-100 transition-all sector-card">
+                                    <button onclick="selectCourse('${sector}', '${spec.id}')" class="w-full sm:flex-1 sm:min-w-[280px] p-4 sm:p-5 rounded-xl border-2 border-indigo-200 bg-indigo-50 text-left hover:border-indigo-400 active:border-indigo-500 hover:bg-indigo-100 transition-all sector-card course-card">
                                         <div class="flex items-center gap-2 mb-2">
                                             <span class="bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Specialization</span>
-                                            <h5 class="font-bold text-slate-800 text-lg">${spec.name}</h5>
+                                            <h5 class="font-bold text-slate-800 text-base sm:text-lg">${spec.name}</h5>
                                         </div>
-                                        <p class="text-[9px] text-slate-400 mt-1">${spec.roles}</p>
+                                        <p class="text-[10px] sm:text-[9px] text-slate-400 mt-1">${spec.roles}</p>
                                         ${entryReqHtml}
                                         ${skillsHtml}
-                                        <div class="mt-3 flex gap-2 flex-wrap text-[9px]">
+                                        <div class="mt-3 flex gap-2 flex-wrap text-[10px] sm:text-[9px]">
                                             <span class="bg-indigo-100 text-indigo-700 px-2 py-1 rounded font-semibold">${spec.entry || branch.entry}</span>
                                             <span class="bg-slate-200 text-slate-700 px-2 py-1 rounded font-semibold">Age: ${branch.age}</span>
                                             ${growthHtml}
@@ -3155,14 +3453,14 @@
                             const specCount = branch.specializations ? branch.specializations.length : 0;
                             
                             content.innerHTML += `
-                                <button onclick="showCourses('12th', '${streamId}', '${branch.id}')" class="flex-1 min-w-[280px] p-5 rounded-xl border-2 border-indigo-300 bg-gradient-to-br from-indigo-50 to-blue-50 text-left hover:border-indigo-500 hover:shadow-lg transition-all sector-card">
+                                <button onclick="showCourses('12th', '${streamId}', '${branch.id}')" class="w-full sm:flex-1 sm:min-w-[280px] p-4 sm:p-5 rounded-xl border-2 border-indigo-300 bg-gradient-to-br from-indigo-50 to-blue-50 text-left hover:border-indigo-500 active:border-indigo-600 hover:shadow-lg transition-all sector-card course-card">
                                     <div class="flex items-center justify-between mb-2">
-                                        <h5 class="font-bold text-slate-800 text-lg">${branch.name}</h5>
+                                        <h5 class="font-bold text-slate-800 text-base sm:text-lg">${branch.name}</h5>
                                         <span class="bg-indigo-600 text-white text-[10px] font-bold px-2 py-1 rounded-full">${specCount} Specializations</span>
                                     </div>
-                                    <p class="text-[9px] text-indigo-600 font-semibold mt-1"><i class="fas fa-chevron-right mr-1"></i>Click to view specializations</p>
+                                    <p class="text-[10px] sm:text-[9px] text-indigo-600 font-semibold mt-1"><i class="fas fa-chevron-right mr-1"></i>Click to view specializations</p>
                                     ${entryReqHtml}
-                                    <div class="mt-3 flex gap-2 flex-wrap text-[9px]">
+                                    <div class="mt-3 flex gap-2 flex-wrap text-[10px] sm:text-[9px]">
                                         <span class="bg-indigo-100 text-indigo-700 px-2 py-1 rounded font-semibold">${branch.entry}</span>
                                         <span class="bg-slate-200 text-slate-700 px-2 py-1 rounded font-semibold">Age: ${branch.age}</span>
                                         ${growthHtml}
@@ -3181,12 +3479,12 @@
                         const growthHtml = course.growth ? `<span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[9px] font-semibold"><i class="fas fa-chart-line mr-1"></i>${course.growth} Growth</span>` : '';
                         
                         content.innerHTML += `
-                            <button onclick="selectCourse('${course.sector}', '${course.id}')" class="flex-1 min-w-[280px] p-5 rounded-xl border-2 bg-slate-50 text-left hover:border-indigo-400 transition-all sector-card">
-                                <h5 class="font-bold text-slate-800 text-lg">${course.name}</h5>
-                                <p class="text-[9px] text-slate-400 mt-1">${course.roles}</p>
+                            <button onclick="selectCourse('${course.sector}', '${course.id}')" class="w-full sm:flex-1 sm:min-w-[280px] p-4 sm:p-5 rounded-xl border-2 bg-slate-50 text-left hover:border-indigo-400 active:border-indigo-500 transition-all sector-card course-card">
+                                <h5 class="font-bold text-slate-800 text-base sm:text-lg mb-1">${course.name}</h5>
+                                <p class="text-[10px] sm:text-[9px] text-slate-400 mt-1">${course.roles}</p>
                                 ${entryReqHtml}
                                 ${skillsHtml}
-                                <div class="mt-3 flex gap-2 flex-wrap text-[9px]">
+                                <div class="mt-3 flex gap-2 flex-wrap text-[10px] sm:text-[9px]">
                                     <span class="bg-indigo-100 text-indigo-700 px-2 py-1 rounded font-semibold">${course.entry}</span>
                                     <span class="bg-slate-200 text-slate-700 px-2 py-1 rounded font-semibold">Age: ${course.age}</span>
                                     ${growthHtml}
@@ -3202,6 +3500,27 @@
             currentPath.course = sector;
             if (courseId) {
                 currentPath.courseId = courseId;
+            }
+            
+            // Update UI - highlight selected course
+            document.querySelectorAll('.course-card').forEach(btn => {
+                btn.classList.remove('branch-active');
+                btn.style.borderColor = '';
+                btn.style.borderWidth = '';
+            });
+            if (event && event.target) {
+                const card = event.target.closest('.course-card');
+                if (card) {
+                    card.classList.add('branch-active');
+                    card.style.borderColor = '#4f46e5';
+                    card.style.borderWidth = '3px';
+                }
+            }
+            
+            // Automatically move to next step (results)
+            currentStep = 4;
+            showStep(4);
+            if (courseId) {
                 showColleges(courseId);
             }
             showHierarchy(sector);
@@ -3209,11 +3528,9 @@
 
         function showColleges(courseId) {
             const colleges = getCollegesForCourse(courseId);
-            const container = document.getElementById('colleges-container');
             const content = document.getElementById('colleges-content');
             
             if (colleges.length > 0) {
-                container.classList.remove('hidden');
                 content.innerHTML = '';
                 
                 colleges.forEach(college => {
@@ -3236,7 +3553,6 @@
                 });
             } else {
                 // Show message if no colleges found
-                container.classList.remove('hidden');
                 content.innerHTML = `
                     <div class="col-span-full p-6 rounded-xl border-2 border-slate-200 bg-slate-50 text-center">
                         <p class="text-slate-600 mb-2"><i class="fas fa-info-circle mr-2"></i>College information for this course is being updated.</p>
@@ -3272,11 +3588,15 @@
         function showHierarchy(sector) {
             const data = matrix.hierarchies[sector];
             if(!data) {
-                alert("Comprehensive hierarchy for this sector is being populated. Available sectors: IT, Banking, Healthcare, Defense, Manufacturing, Education, Legal, Media, FMCG, Telecom, Real Estate, Supply Chain, Hospitality, Agriculture, Retail, Research, PSU, Government, Insurance, Cybersecurity, FinTech, Green Energy, Semiconductor, Aviation, Railways, Police, SSC, Consulting, HR, Architecture, Energy, Fashion, Music, Film, Sports, Event Management, Travel, Creative, Freelancing, Marine, Import Export, Mining, Chemical, Food Beverage, Textiles, Social Work, Veterinary, Culinary, Animation, Actuarial, Physical Education, Library, Environmental, Fisheries, Urban Planning, Quantity Surveying, Surveying, Digital Marketing, Data Analytics, Interior Design, Jewelry, Forensic, Performing Arts, Forestry, Horticulture, Home Science, Content Creation.");
+                const list = document.getElementById('h-list');
+                list.innerHTML = `
+                    <div class="p-8 rounded-xl border-2 border-slate-200 bg-slate-50 text-center">
+                        <p class="text-slate-600 mb-2"><i class="fas fa-info-circle mr-2"></i>Comprehensive hierarchy for this sector is being populated.</p>
+                        <p class="text-xs text-slate-500">Available sectors: IT, Banking, Healthcare, Defense, Manufacturing, Education, Legal, Media, FMCG, Telecom, Real Estate, Supply Chain, Hospitality, Agriculture, Retail, Research, PSU, Government, Insurance, Cybersecurity, FinTech, Green Energy, Semiconductor, Aviation, Railways, Police, SSC, Consulting, HR, Architecture, Energy, Fashion, Music, Film, Sports, Event Management, Travel, Creative, Freelancing, Marine, Import Export, Mining, Chemical, Food Beverage, Textiles, Social Work, Veterinary, Culinary, Animation, Actuarial, Physical Education, Library, Environmental, Fisheries, Urban Planning, Quantity Surveying, Surveying, Digital Marketing, Data Analytics, Interior Design, Jewelry, Forensic, Performing Arts, Forestry, Horticulture, Home Science, Content Creation.</p>
+                    </div>
+                `;
                 return;
             }
-
-            document.getElementById('hierarchy-container').classList.remove('hidden');
             document.getElementById('h-title').innerText = data.title;
             document.getElementById('h-salary').innerText = `LPA: ${data.range}`;
             document.getElementById('h-age').innerText = `Age: ${data.age}`;
