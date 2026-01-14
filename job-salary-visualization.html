@@ -26,7 +26,7 @@
             <div class="hidden md:flex gap-6 text-[10px] font-bold uppercase tracking-widest text-slate-400">
                 <span class="text-green-400">9% Market Hike Active</span>
                 <span class="text-indigo-400">8th CPC Ready</span>
-                <span class="text-yellow-400">17+ Sectors Covered</span>
+                <span class="text-yellow-400">65+ Sectors Covered</span>
             </div>
         </div>
     </nav>
@@ -80,6 +80,25 @@
                         <span id="h-salary" class="bg-indigo-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold">LPA: 0-0</span>
                         <span id="h-age" class="bg-slate-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold">Age: 0-0</span>
                         <span id="h-exp" class="bg-green-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold">Exp: 0-0</span>
+                        <span id="h-growth" class="bg-yellow-500 text-white px-3 py-1.5 rounded-xl text-xs font-bold">Growth: 0%</span>
+                    </div>
+                </div>
+
+                <!-- Sector Overview Card -->
+                <div id="sector-overview" class="mb-6 bg-gradient-to-r from-indigo-50 to-purple-50 p-6 rounded-2xl border border-indigo-100">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Top Companies</p>
+                            <div id="top-companies" class="flex flex-wrap gap-2"></div>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Entry Requirements</p>
+                            <div id="entry-reqs" class="flex flex-wrap gap-2"></div>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Career Transitions</p>
+                            <div id="career-transitions" class="flex flex-wrap gap-2"></div>
+                        </div>
                     </div>
                 </div>
                 
@@ -129,163 +148,646 @@
                 ],
                 courses: {
                     'PCM': [
-                        { id: 'B.Tech-CSE', name: 'B.Tech Computer Science', sector: 'IT', entry: '₹4-8 LPA', age: '18-23', roles: 'Software Engineer, Data Scientist' },
-                        { id: 'B.Tech-MECH', name: 'B.Tech Mechanical', sector: 'Manufacturing', entry: '₹3-7 LPA', age: '18-23', roles: 'Automotive Engineer' },
-                        { id: 'B.Tech-CIVIL', name: 'B.Tech Civil', sector: 'Manufacturing', entry: '₹3-6 LPA', age: '18-23', roles: 'Infrastructure Engineer' },
-                        { id: 'B.Tech-ECE', name: 'B.Tech Electronics & Communication', sector: 'Telecom', entry: '₹3-7 LPA', age: '18-23', roles: 'Telecom Engineer' },
-                        { id: 'B.Tech-EE', name: 'B.Tech Electrical Engineering', sector: 'Manufacturing', entry: '₹3.5-6.5 LPA', age: '18-23', roles: 'Power Systems, Electrical Engineer' },
-                        { id: 'B.Tech-AERO', name: 'B.Tech Aerospace', sector: 'Defense', entry: '₹8-18 LPA', age: '18-23', roles: 'Defense/Space Engineer' },
-                        { id: 'B.Tech-DS', name: 'B.Tech Data Science/AI', sector: 'IT', entry: '₹6-10 LPA', age: '18-23', roles: 'AI/ML Engineer (15-20% premium)' },
-                        { id: 'B.Tech-PETRO', name: 'B.Tech Petroleum Engineering', sector: 'Manufacturing', entry: '₹10-20 LPA', age: '18-23', roles: 'Energy Sector Engineer' },
-                        { id: 'B.Tech-BIO', name: 'B.Tech Biotechnology/Biomedical', sector: 'FMCG', entry: '₹4-8 LPA', age: '18-23', roles: 'Pharma R&D, Healthcare' },
-                        { id: 'B.Arch', name: 'B.Arch Architecture', sector: 'Manufacturing', entry: '₹3-6 LPA', age: '18-23', roles: 'Architect, Designer' },
-                        { id: 'B.Sc', name: 'B.Sc (Physics/Chemistry/Math)', sector: 'Research', entry: '₹2.5-4 LPA', age: '18-23', roles: 'Research Scientist' }
+                        { id: 'B.Tech-CSE', name: 'B.Tech Computer Science', sector: 'IT', entry: '₹4-8 LPA', age: '18-23', roles: 'Software Engineer, Data Scientist', entryReq: 'JEE Main/Advanced', skills: 'Programming, DSA, Web Dev', growth: '15%' },
+                        { id: 'B.Tech-MECH', name: 'B.Tech Mechanical', sector: 'Manufacturing', entry: '₹3-7 LPA', age: '18-23', roles: 'Automotive Engineer', entryReq: 'JEE Main/Advanced', skills: 'CAD, Manufacturing, Design', growth: '8%' },
+                        { id: 'B.Tech-CIVIL', name: 'B.Tech Civil', sector: 'Manufacturing', entry: '₹3-6 LPA', age: '18-23', roles: 'Infrastructure Engineer', entryReq: 'JEE Main/Advanced', skills: 'Structural Design, Project Management', growth: '10%' },
+                        { id: 'B.Tech-ECE', name: 'B.Tech Electronics & Communication', sector: 'Telecom', entry: '₹3-7 LPA', age: '18-23', roles: 'Telecom Engineer', entryReq: 'JEE Main/Advanced', skills: 'Embedded Systems, Signal Processing', growth: '12%' },
+                        { id: 'B.Tech-EE', name: 'B.Tech Electrical Engineering', sector: 'Manufacturing', entry: '₹3.5-6.5 LPA', age: '18-23', roles: 'Power Systems, Electrical Engineer', entryReq: 'JEE Main/Advanced', skills: 'Power Systems, Control Systems', growth: '9%' },
+                        { id: 'B.Tech-AERO', name: 'B.Tech Aerospace', sector: 'Defense', entry: '₹8-18 LPA', age: '18-23', roles: 'Defense/Space Engineer', entryReq: 'JEE Advanced (Top Rank)', skills: 'Aerodynamics, Propulsion, Systems', growth: '18%' },
+                        { id: 'B.Tech-DS', name: 'B.Tech Data Science/AI', sector: 'IT', entry: '₹6-10 LPA', age: '18-23', roles: 'AI/ML Engineer (15-20% premium)', entryReq: 'JEE Main/Advanced', skills: 'ML, Python, Statistics, Big Data', growth: '25%' },
+                        { id: 'B.Tech-PETRO', name: 'B.Tech Petroleum Engineering', sector: 'Energy', entry: '₹10-20 LPA', age: '18-23', roles: 'Energy Sector Engineer', entryReq: 'JEE Advanced', skills: 'Reservoir Engineering, Drilling', growth: '12%' },
+                        { id: 'B.Tech-BIO', name: 'B.Tech Biotechnology/Biomedical', sector: 'FMCG', entry: '₹4-8 LPA', age: '18-23', roles: 'Pharma R&D, Healthcare', entryReq: 'JEE Main/NEET', skills: 'Biochemistry, Molecular Biology', growth: '11%' },
+                        { id: 'B.Arch', name: 'B.Arch Architecture', sector: 'Architecture', entry: '₹3-6 LPA', age: '18-23', roles: 'Architect, Designer', entryReq: 'NATA/JEE B.Arch', skills: 'Design, CAD, Building Codes', growth: '9%' },
+                        { id: 'B.Sc', name: 'B.Sc (Physics/Chemistry/Math)', sector: 'Research', entry: '₹2.5-4 LPA', age: '18-23', roles: 'Research Scientist', entryReq: '12th PCM', skills: 'Research Methodology, Lab Skills', growth: '7%' },
+                        { id: 'B.Tech-CYBER', name: 'B.Tech Cybersecurity', sector: 'Cybersecurity', entry: '₹5-9 LPA', age: '18-23', roles: 'Cybersecurity Analyst, Ethical Hacker', entryReq: 'JEE Main/Advanced', skills: 'Network Security, Ethical Hacking', growth: '22%' },
+                        { id: 'B.Tech-GREEN', name: 'B.Tech Renewable Energy', sector: 'Green Energy', entry: '₹4-8 LPA', age: '18-23', roles: 'Solar/Wind Energy Engineer', entryReq: 'JEE Main/Advanced', skills: 'Renewable Energy Systems', growth: '20%' },
+                        { id: 'B.Tech-SEMI', name: 'B.Tech Semiconductor', sector: 'Semiconductor', entry: '₹6-12 LPA', age: '18-23', roles: 'Semiconductor Engineer', entryReq: 'JEE Advanced', skills: 'VLSI, Chip Design', growth: '18%' },
+                        { id: 'B.Tech-AVIATION', name: 'B.Tech Aviation', sector: 'Aviation', entry: '₹5-10 LPA', age: '18-23', roles: 'Aircraft Engineer, Pilot Training', entryReq: 'JEE Main/Advanced', skills: 'Aircraft Systems, Maintenance', growth: '15%' },
+                        { id: 'B.Tech-MARINE', name: 'B.Tech Marine Engineering', sector: 'Marine', entry: '₹6-12 LPA', age: '18-23', roles: 'Marine Engineer, Ship Engineer', entryReq: 'JEE Main/Advanced', skills: 'Marine Systems, Ship Operations', growth: '14%' },
+                        { id: 'B.Sc-NAUTICAL', name: 'B.Sc Nautical Science', sector: 'Marine', entry: '₹5-10 LPA', age: '18-23', roles: 'Ship Captain, Navigation Officer', entryReq: '12th PCM', skills: 'Navigation, Ship Operations', growth: '13%' },
+                        { id: 'B.Tech-CHEMICAL', name: 'B.Tech Chemical Engineering', sector: 'Chemical', entry: '₹4-8 LPA', age: '18-23', roles: 'Chemical Engineer, Process Engineer', entryReq: 'JEE Main/Advanced', skills: 'Chemical Processes, Plant Design', growth: '10%' },
+                        { id: 'B.Tech-MINING', name: 'B.Tech Mining Engineering', sector: 'Mining', entry: '₹5-10 LPA', age: '18-23', roles: 'Mining Engineer, Safety Officer', entryReq: 'JEE Main/Advanced', skills: 'Mining Operations, Safety', growth: '9%' },
+                        { id: 'B.Sc-ANIMATION', name: 'B.Sc Animation & Multimedia', sector: 'Animation', entry: '₹3-7 LPA', age: '18-23', roles: 'Animator, VFX Artist, Game Designer', entryReq: '12th Any Stream + Entrance', skills: '3D Animation, VFX, Game Design', growth: '16%' },
+                        { id: 'B.Plan', name: 'B.Plan (Urban Planning)', sector: 'Urban Planning', entry: '₹3.5-6 LPA', age: '18-23', roles: 'Urban Planner, Town Planner', entryReq: '12th PCM + Entrance', skills: 'Urban Design, Planning, GIS', growth: '11%' },
+                        { id: 'B.Tech-BIOMED', name: 'B.Tech Biomedical Engineering', sector: 'Healthcare', entry: '₹4-8 LPA', age: '18-23', roles: 'Biomedical Engineer, Medical Device', entryReq: 'JEE Main/Advanced', skills: 'Medical Devices, Biomechanics', growth: '13%' },
+                        { id: 'B.Tech-MATERIALS', name: 'B.Tech Materials Science', sector: 'Manufacturing', entry: '₹4-8 LPA', age: '18-23', roles: 'Materials Engineer, Metallurgist', entryReq: 'JEE Main/Advanced', skills: 'Materials Science, Metallurgy', growth: '10%' }
                     ],
                     'PCB': [
-                        { id: 'MBBS', name: 'MBBS (Medical)', sector: 'Healthcare', entry: '₹8-15 LPA', age: '18-23', roles: 'Doctor, Specialist' },
-                        { id: 'BDS', name: 'BDS (Dentistry)', sector: 'Healthcare', entry: '₹6-10 LPA', age: '18-23', roles: 'Dentist' },
-                        { id: 'B.Pharm', name: 'B.Pharm (Pharmacy)', sector: 'FMCG', entry: '₹4-10 LPA', age: '18-23', roles: 'Pharmacist, Pharma R&D' },
-                        { id: 'B.Sc-Nursing', name: 'B.Sc Nursing', sector: 'Healthcare', entry: '₹3.5-5 LPA', age: '18-23', roles: 'Registered Nurse' },
-                        { id: 'PARAMEDICAL', name: 'Paramedical Courses', sector: 'Healthcare', entry: '₹2.5-4 LPA', age: '18-21', roles: 'Medical Technician' }
+                        { id: 'MBBS', name: 'MBBS (Medical)', sector: 'Healthcare', entry: '₹8-15 LPA', age: '18-23', roles: 'Doctor, Specialist', entryReq: 'NEET UG (Top 1%)', skills: 'Medical Knowledge, Clinical Skills', growth: '10%' },
+                        { id: 'BDS', name: 'BDS (Dentistry)', sector: 'Healthcare', entry: '₹6-10 LPA', age: '18-23', roles: 'Dentist', entryReq: 'NEET UG', skills: 'Dental Procedures, Oral Health', growth: '9%' },
+                        { id: 'B.Pharm', name: 'B.Pharm (Pharmacy)', sector: 'FMCG', entry: '₹4-10 LPA', age: '18-23', roles: 'Pharmacist, Pharma R&D', entryReq: 'NEET/State Entrance', skills: 'Pharmaceuticals, Drug Knowledge', growth: '11%' },
+                        { id: 'B.Sc-Nursing', name: 'B.Sc Nursing', sector: 'Healthcare', entry: '₹3.5-5 LPA', age: '18-23', roles: 'Registered Nurse', entryReq: '12th PCB', skills: 'Patient Care, Medical Procedures', growth: '13%' },
+                        { id: 'PARAMEDICAL', name: 'Paramedical Courses', sector: 'Healthcare', entry: '₹2.5-4 LPA', age: '18-21', roles: 'Medical Technician', entryReq: '12th PCB', skills: 'Lab Techniques, Equipment Operation', growth: '12%' },
+                        { id: 'BAMS', name: 'BAMS (Ayurvedic Medicine)', sector: 'Healthcare', entry: '₹4-8 LPA', age: '18-23', roles: 'Ayurvedic Doctor', entryReq: 'NEET UG', skills: 'Ayurvedic Medicine, Herbal Treatment', growth: '9%' },
+                        { id: 'BHMS', name: 'BHMS (Homeopathic Medicine)', sector: 'Healthcare', entry: '₹3.5-7 LPA', age: '18-23', roles: 'Homeopathic Doctor', entryReq: 'NEET UG', skills: 'Homeopathic Medicine, Treatment', growth: '8%' },
+                        { id: 'BPT', name: 'BPT (Physiotherapy)', sector: 'Healthcare', entry: '₹3-6 LPA', age: '18-23', roles: 'Physiotherapist', entryReq: 'NEET/State Entrance', skills: 'Physical Therapy, Rehabilitation', growth: '11%' },
+                        { id: 'BVSc', name: 'BVSc (Veterinary Science)', sector: 'Veterinary', entry: '₹4-8 LPA', age: '18-23', roles: 'Veterinarian, Animal Doctor', entryReq: 'NEET UG', skills: 'Animal Medicine, Surgery', growth: '10%' },
+                        { id: 'B.Sc-AGRI', name: 'B.Sc Agriculture', sector: 'Agriculture', entry: '₹3-6 LPA', age: '18-23', roles: 'Agriculture Officer, Agronomist', entryReq: '12th PCB/PCM', skills: 'Crop Science, Soil Management', growth: '8%' },
+                        { id: 'B.Sc-FISH', name: 'B.Sc Fisheries', sector: 'Fisheries', entry: '₹3-5 LPA', age: '18-23', roles: 'Fisheries Officer, Aquaculture', entryReq: '12th PCB', skills: 'Fisheries Science, Aquaculture', growth: '9%' },
+                        { id: 'B.Sc-ENV', name: 'B.Sc Environmental Science', sector: 'Environmental', entry: '₹2.5-5 LPA', age: '18-23', roles: 'Environmental Scientist, Consultant', entryReq: '12th PCB/PCM', skills: 'Environmental Analysis, Conservation', growth: '12%' },
+                        { id: 'B.Sc-MLT', name: 'B.Sc MLT (Medical Lab Technology)', sector: 'Healthcare', entry: '₹2.5-4.5 LPA', age: '18-23', roles: 'Lab Technician, Pathologist Assistant', entryReq: '12th PCB', skills: 'Lab Testing, Pathology', growth: '12%' },
+                        { id: 'B.Sc-RADIOLOGY', name: 'B.Sc Radiology', sector: 'Healthcare', entry: '₹3-6 LPA', age: '18-23', roles: 'Radiographer, X-Ray Technician', entryReq: '12th PCB', skills: 'Radiography, Imaging', growth: '11%' },
+                        { id: 'BASLP', name: 'BASLP (Audiology & Speech Therapy)', sector: 'Healthcare', entry: '₹3-6 LPA', age: '18-23', roles: 'Audiologist, Speech Therapist', entryReq: '12th PCB', skills: 'Hearing Assessment, Speech Therapy', growth: '12%' },
+                        { id: 'B.Sc-FORESTRY', name: 'B.Sc Forestry', sector: 'Forestry', entry: '₹3-5 LPA', age: '18-23', roles: 'Forester, Forest Officer', entryReq: '12th PCB/PCM', skills: 'Forest Management, Conservation', growth: '9%' },
+                        { id: 'B.Sc-HORTICULTURE', name: 'B.Sc Horticulture', sector: 'Horticulture', entry: '₹3-5 LPA', age: '18-23', roles: 'Horticulturist, Plant Scientist', entryReq: '12th PCB', skills: 'Plant Cultivation, Landscaping', growth: '10%' },
+                        { id: 'B.Sc-HOMESCI', name: 'B.Sc Home Science', sector: 'Home Science', entry: '₹2.5-4 LPA', age: '18-23', roles: 'Nutritionist, Home Economist', entryReq: '12th Any Stream', skills: 'Nutrition, Home Management', growth: '8%' },
+                        { id: 'B.Sc-MARINE', name: 'B.Sc Marine Science', sector: 'Marine', entry: '₹3-6 LPA', age: '18-23', roles: 'Marine Biologist, Oceanographer', entryReq: '12th PCB/PCM', skills: 'Marine Biology, Oceanography', growth: '11%' },
+                        { id: 'Pharm.D', name: 'Pharm.D (Doctor of Pharmacy)', sector: 'FMCG', entry: '₹5-10 LPA', age: '18-23', roles: 'Clinical Pharmacist, Pharma Doctor', entryReq: '12th PCB + Entrance', skills: 'Clinical Pharmacy, Drug Therapy', growth: '12%' }
                     ],
                     'COMMERCE': [
-                        { id: 'B.Com', name: 'B.Com (Commerce)', sector: 'Banking', entry: '₹1.8-5 LPA', age: '18-23', roles: 'Accountant, Banker' },
-                        { id: 'BBA', name: 'BBA (Business Administration)', sector: 'Banking', entry: '₹4-12 LPA', age: '18-23', roles: 'Manager, Analyst' },
-                        { id: 'BCA', name: 'BCA (Computer Applications)', sector: 'IT', entry: '₹3-5 LPA', age: '18-23', roles: 'Software Developer' },
-                        { id: 'CA', name: 'CA (Chartered Accountant)', sector: 'Banking', entry: '₹6-10 LPA', age: '18-30', roles: 'Auditor, Tax Consultant' }
+                        { id: 'B.Com', name: 'B.Com (Commerce)', sector: 'Banking', entry: '₹1.8-5 LPA', age: '18-23', roles: 'Accountant, Banker', entryReq: '12th Commerce', skills: 'Accounting, Finance, Taxation', growth: '7%' },
+                        { id: 'BBA', name: 'BBA (Business Administration)', sector: 'Banking', entry: '₹4-12 LPA', age: '18-23', roles: 'Manager, Analyst', entryReq: '12th Any Stream + Entrance', skills: 'Business Management, Analytics', growth: '9%' },
+                        { id: 'BCA', name: 'BCA (Computer Applications)', sector: 'IT', entry: '₹3-5 LPA', age: '18-23', roles: 'Software Developer', entryReq: '12th Any Stream', skills: 'Programming, Web Development', growth: '14%' },
+                        { id: 'CA', name: 'CA (Chartered Accountant)', sector: 'Banking', entry: '₹6-10 LPA', age: '18-30', roles: 'Auditor, Tax Consultant', entryReq: 'CA Foundation + Articleship', skills: 'Auditing, Taxation, Finance', growth: '8%' },
+                        { id: 'CS', name: 'CS (Company Secretary)', sector: 'Banking', entry: '₹4-8 LPA', age: '18-30', roles: 'Company Secretary, Compliance Officer', entryReq: 'CS Foundation + Training', skills: 'Corporate Law, Compliance', growth: '9%' },
+                        { id: 'CFA', name: 'CFA (Chartered Financial Analyst)', sector: 'Banking', entry: '₹8-15 LPA', age: '18-30', roles: 'Financial Analyst, Investment Banker', entryReq: 'Graduation + CFA Exams', skills: 'Financial Analysis, Investment', growth: '11%' },
+                        { id: 'CMA', name: 'CMA (Cost Accountant)', sector: 'Banking', entry: '₹5-8 LPA', age: '18-30', roles: 'Cost Accountant, Management Accountant', entryReq: 'CMA Foundation + Training', skills: 'Cost Management, Budgeting', growth: '10%' },
+                        { id: 'ACTUARY', name: 'Actuarial Science', sector: 'Actuarial', entry: '₹6-12 LPA', age: '18-30', roles: 'Actuary, Risk Analyst', entryReq: 'Graduation + Actuarial Exams', skills: 'Risk Analysis, Statistics, Insurance', growth: '13%' },
+                        { id: 'FINTECH', name: 'BBA FinTech', sector: 'FinTech', entry: '₹5-10 LPA', age: '18-23', roles: 'FinTech Analyst, Digital Banking', entryReq: '12th Commerce + Entrance', skills: 'Digital Finance, Blockchain, Payments', growth: '18%' },
+                        { id: 'HR', name: 'BBA HR', sector: 'HR', entry: '₹3-6 LPA', age: '18-23', roles: 'HR Executive, Recruiter', entryReq: '12th Any Stream', skills: 'Recruitment, Employee Relations', growth: '10%' },
+                        { id: 'CONSULTING', name: 'MBA Consulting', sector: 'Consulting', entry: '₹8-20 LPA', age: '22-28', roles: 'Management Consultant, Strategy Analyst', entryReq: 'Graduation + CAT/XAT', skills: 'Strategy, Problem Solving, Analytics', growth: '12%' },
+                        { id: 'BMS', name: 'BMS (Management Studies)', sector: 'Banking', entry: '₹4-10 LPA', age: '18-23', roles: 'Manager, Business Analyst', entryReq: '12th Any Stream + Entrance', skills: 'Management, Business Strategy', growth: '9%' },
+                        { id: 'DIGITAL-MARKETING', name: 'Digital Marketing', sector: 'Digital Marketing', entry: '₹3-8 LPA', age: '18-23', roles: 'Digital Marketer, SEO Specialist', entryReq: '12th Any Stream + Certifications', skills: 'SEO, SEM, Social Media, Analytics', growth: '17%' },
+                        { id: 'DATA-ANALYTICS', name: 'Data Analytics / Business Intelligence', sector: 'Data Analytics', entry: '₹5-12 LPA', age: '18-23', roles: 'Data Analyst, BI Analyst', entryReq: 'Graduation + Analytics Skills', skills: 'SQL, Python, Tableau, Power BI', growth: '20%' }
                     ],
                     'ARTS': [
-                        { id: 'BA', name: 'BA (Arts)', sector: 'Education', entry: '₹2-4 LPA', age: '18-23', roles: 'Teacher, Government Jobs' },
-                        { id: 'UPSC', name: 'UPSC Civil Services (IAS/IPS)', sector: 'Government', entry: '₹11-13 LPA', age: '21-32', roles: 'SDM, DM, Commissioner, Secretary' },
-                        { id: 'LLB', name: 'LLB (Law)', sector: 'Legal', entry: '₹6-10 LPA', age: '18-30', roles: 'Lawyer, Legal Advisor' },
-                        { id: 'JOURNALISM', name: 'Journalism & Mass Comm', sector: 'Media', entry: '₹3-6 LPA', age: '18-23', roles: 'Reporter, Editor, Anchor' },
-                        { id: 'B.Des', name: 'B.Des (Design)', sector: 'Media', entry: '₹3-8 LPA', age: '18-23', roles: 'Graphic Designer, UX/UI Designer' }
+                        { id: 'BA', name: 'BA (Arts)', sector: 'Education', entry: '₹2-4 LPA', age: '18-23', roles: 'Teacher, Government Jobs', entryReq: '12th Any Stream', skills: 'Subject Knowledge, Teaching', growth: '6%' },
+                        { id: 'UPSC', name: 'UPSC Civil Services (IAS/IPS)', sector: 'Government', entry: '₹11-13 LPA', age: '21-32', roles: 'SDM, DM, Commissioner, Secretary', entryReq: 'Graduation + UPSC CSE', skills: 'General Studies, Current Affairs, Ethics', growth: '5%' },
+                        { id: 'LLB', name: 'LLB (Law)', sector: 'Legal', entry: '₹6-10 LPA', age: '18-30', roles: 'Lawyer, Legal Advisor', entryReq: 'Graduation + CLAT/LSAT', skills: 'Legal Research, Argumentation, Drafting', growth: '9%' },
+                        { id: 'JOURNALISM', name: 'Journalism & Mass Comm', sector: 'Media', entry: '₹3-6 LPA', age: '18-23', roles: 'Reporter, Editor, Anchor', entryReq: '12th Any Stream + Entrance', skills: 'Writing, Communication, Media Production', growth: '8%' },
+                        { id: 'B.Des', name: 'B.Des (Design)', sector: 'Media', entry: '₹3-8 LPA', age: '18-23', roles: 'Graphic Designer, UX/UI Designer', entryReq: '12th Any Stream + UCEED/NID', skills: 'Design Software, Creativity, UX Principles', growth: '13%' },
+                        { id: 'BFA', name: 'BFA (Fine Arts)', sector: 'Creative', entry: '₹2.5-5 LPA', age: '18-23', roles: 'Artist, Illustrator, Animator', entryReq: '12th Any Stream + Entrance', skills: 'Drawing, Painting, Digital Art', growth: '10%' },
+                        { id: 'FASHION', name: 'B.Des Fashion Design', sector: 'Fashion', entry: '₹3-7 LPA', age: '18-23', roles: 'Fashion Designer, Stylist', entryReq: '12th Any Stream + NIFT', skills: 'Fashion Design, Pattern Making', growth: '12%' },
+                        { id: 'MUSIC', name: 'BA Music', sector: 'Music', entry: '₹2-8 LPA', age: '18-23', roles: 'Musician, Music Producer, Composer', entryReq: '12th Any Stream + Audition', skills: 'Music Theory, Instrumentation, Production', growth: '11%' },
+                        { id: 'FILM', name: 'BA Film & TV', sector: 'Film', entry: '₹3-10 LPA', age: '18-23', roles: 'Director, Cinematographer, Editor', entryReq: '12th Any Stream + Entrance', skills: 'Filmmaking, Editing, Production', growth: '14%' },
+                        { id: 'SPORTS', name: 'Sports Science', sector: 'Sports', entry: '₹2-6 LPA', age: '18-23', roles: 'Sports Coach, Athlete, Sports Manager', entryReq: '12th + Sports Performance', skills: 'Sports Training, Physiology, Management', growth: '13%' },
+                        { id: 'EVENT', name: 'Event Management', sector: 'Event Management', entry: '₹2.5-5 LPA', age: '18-23', roles: 'Event Planner, Wedding Planner', entryReq: '12th Any Stream', skills: 'Planning, Coordination, Marketing', growth: '12%' },
+                        { id: 'TRAVEL', name: 'Travel & Tourism', sector: 'Travel', entry: '₹2-5 LPA', age: '18-23', roles: 'Travel Agent, Tour Guide, Tourism Manager', entryReq: '12th Any Stream', skills: 'Customer Service, Geography, Languages', growth: '10%' },
+                        { id: 'INTERIOR-DESIGN', name: 'B.Des Interior Design', sector: 'Interior Design', entry: '₹3-7 LPA', age: '18-23', roles: 'Interior Designer, Space Planner', entryReq: '12th Any Stream + NID/UCEED', skills: 'Interior Design, CAD, Space Planning', growth: '13%' },
+                        { id: 'JEWELRY-DESIGN', name: 'Jewelry Design', sector: 'Jewelry', entry: '₹3-8 LPA', age: '18-23', roles: 'Jewelry Designer, Gemologist', entryReq: '12th Any Stream + NIFT', skills: 'Jewelry Design, CAD, Gemology', growth: '12%' },
+                        { id: 'FORENSIC', name: 'B.Sc Forensic Science', sector: 'Forensic', entry: '₹3-6 LPA', age: '18-23', roles: 'Forensic Scientist, Crime Analyst', entryReq: '12th PCB/PCM', skills: 'Forensic Analysis, Crime Investigation', growth: '14%' },
+                        { id: 'BPA', name: 'BPA (Performing Arts)', sector: 'Performing Arts', entry: '₹2-6 LPA', age: '18-23', roles: 'Actor, Dancer, Musician, Performer', entryReq: '12th Any Stream + Audition', skills: 'Performance, Acting, Dance, Music', growth: '11%' },
+                        { id: 'B.F.Tech', name: 'B.F.Tech (Fashion Technology)', sector: 'Fashion', entry: '₹3-7 LPA', age: '18-23', roles: 'Fashion Technologist, Apparel Engineer', entryReq: '12th Any Stream + NIFT', skills: 'Fashion Technology, Apparel Production', growth: '11%' },
+                        { id: 'BHMCT', name: 'BHMCT (Hotel Management)', sector: 'Hospitality', entry: '₹3-6 LPA', age: '18-23', roles: 'Hotel Manager, Catering Manager', entryReq: '12th Any Stream + Entrance', skills: 'Hotel Operations, Catering', growth: '11%' },
+                        { id: 'QUANTITY-SURVEYOR', name: 'Quantity Surveying', sector: 'Quantity Surveying', entry: '₹4-8 LPA', age: '18-23', roles: 'Quantity Surveyor, Cost Estimator', entryReq: 'B.Tech Civil + Certifications', skills: 'Cost Estimation, Project Management', growth: '10%' },
+                        { id: 'SURVEYOR', name: 'Surveying', sector: 'Surveying', entry: '₹3-6 LPA', age: '18-23', roles: 'Land Surveyor, Survey Engineer', entryReq: 'B.Tech Civil/Diploma', skills: 'Land Surveying, Mapping, GIS', growth: '9%' },
+                        { id: 'CONTENT-CREATION', name: 'Content Creation', sector: 'Content Creation', entry: '₹2-8 LPA', age: '18-23', roles: 'Content Creator, YouTuber, Influencer', entryReq: '12th Any Stream + Skills', skills: 'Video Production, Writing, Social Media', growth: '18%' },
+                        { id: 'BHM', name: 'BHM (Hotel Management)', sector: 'Hospitality', entry: '₹3-6 LPA', age: '18-23', roles: 'Hotel Manager, F&B Manager', entryReq: '12th Any Stream + Entrance', skills: 'Hotel Operations, Service Management', growth: '11%' },
+                        { id: 'CULINARY', name: 'B.Sc Culinary Arts', sector: 'Culinary', entry: '₹2.5-5 LPA', age: '18-23', roles: 'Chef, Culinary Manager', entryReq: '12th Any Stream', skills: 'Cooking, Kitchen Management', growth: '12%' },
+                        { id: 'B.Ed', name: 'B.Ed (Education)', sector: 'Education', entry: '₹2.5-4 LPA', age: '21-30', roles: 'Teacher, Education Officer', entryReq: 'Graduation + B.Ed', skills: 'Teaching, Pedagogy, Curriculum', growth: '7%' },
+                        { id: 'LIBRARY', name: 'BLIS (Library Science)', sector: 'Library', entry: '₹2-4 LPA', age: '18-23', roles: 'Librarian, Information Officer', entryReq: 'Graduation + BLIS', skills: 'Library Management, Information Systems', growth: '6%' },
+                        { id: 'PHYSICAL-ED', name: 'B.P.Ed (Physical Education)', sector: 'Physical Education', entry: '₹2.5-5 LPA', age: '18-23', roles: 'Physical Education Teacher, Coach', entryReq: '12th + Sports Background', skills: 'Sports Training, Fitness', growth: '8%' },
+                        { id: 'SOCIAL-WORK', name: 'BSW (Social Work)', sector: 'Social Work', entry: '₹2-4 LPA', age: '18-23', roles: 'Social Worker, NGO Worker', entryReq: '12th Any Stream', skills: 'Community Service, Counseling', growth: '9%' },
+                        { id: 'IMPORT-EXPORT', name: 'Import-Export Management', sector: 'Import Export', entry: '₹3-6 LPA', age: '18-23', roles: 'Import-Export Manager, Customs Broker', entryReq: '12th Commerce/Any Stream', skills: 'International Trade, Customs, Documentation', growth: '11%' }
                     ]
                 }
             },
             'hierarchies': {
-                'IT': { title: 'IT & Cloud Infrastructure Ladder', range: '₹6-300+ LPA', age: '20-60', exp: '0-25+ years', steps: [
-                    { r: 'Level 1: Software Engineer / Associate', p: '₹6-12 LPA', d: 'Fresh Graduate', exp: '0-2 years', age: '20-25' },
-                    { r: 'Level 2: Senior Developer / Consultant', p: '₹15-28 LPA', d: '3-6 Yrs Exp', exp: '3-6 years', age: '25-30' },
-                    { r: 'Level 3: Technical Lead / Manager', p: '₹30-50 LPA', d: '7-12 Yrs Exp', exp: '7-12 years', age: '30-35' },
-                    { r: 'Level 4: Principal Architect / Sr Manager', p: '₹50-90 LPA', d: '12-18 Yrs Exp', exp: '12-18 years', age: '35-42' },
-                    { r: 'Level 5: Director / VP Engineering', p: '₹90-150 LPA', d: '18-25 Yrs Exp', exp: '18-25 years', age: '40-50' },
-                    { r: 'Level 6: CTO / Chief Executive Officer', p: '₹150-300+ LPA', d: '25+ Yrs Exp', exp: '25+ years', age: '45-60' }
-                ]},
-                'Banking': { title: 'Banking & Financial Services Ladder', range: '₹8-150+ LPA', age: '21-60', exp: '0-30+ years', steps: [
-                    { r: 'Level 1: Probationary Officer (PO) / Clerk', p: '₹8-13 LPA', d: 'Bank Entrance', exp: '0-2 years', age: '21-30' },
-                    { r: 'Level 2: Assistant Manager / Branch Head', p: '₹12-22 LPA', d: '5-8 Yrs Exp', exp: '5-8 years', age: '26-35' },
-                    { r: 'Level 3: Senior Manager / Regional Lead', p: '₹22-45 LPA', d: '8-15 Yrs Exp', exp: '8-15 years', age: '30-42' },
-                    { r: 'Level 4: Assistant VP / General Manager', p: '₹45-80 LPA', d: '15-22 Yrs Exp', exp: '15-22 years', age: '38-48' },
-                    { r: 'Level 5: VP / Executive Director', p: '₹80-120 LPA', d: '22-28 Yrs Exp', exp: '22-28 years', age: '45-55' },
-                    { r: 'Level 6: MD / Chief Executive Officer', p: '₹120-150+ LPA', d: '30+ Yrs Exp', exp: '30+ years', age: '50-60' }
-                ]},
-                'Defense': { title: 'Indian Armed Forces Officer Ladder', range: '₹10-36 LPA', age: '19-60', exp: '0-37+ years', steps: [
+                'IT': { 
+                    title: 'IT & Cloud Infrastructure Ladder', 
+                    range: '₹6-300+ LPA', 
+                    age: '20-60', 
+                    exp: '0-25+ years',
+                    growth: '12%',
+                    topCompanies: ['TCS', 'Infosys', 'Wipro', 'HCL', 'Accenture', 'Microsoft', 'Google', 'Amazon'],
+                    entryReqs: ['JEE/GATE', 'B.Tech/MCA', 'AWS/Azure Cert', 'Programming Skills'],
+                    careerTransitions: ['Product Management', 'Data Science', 'DevOps', 'Cybersecurity'],
+                    locationTier: { tier1: '+25%', tier2: 'Base', tier3: '-15%' },
+                    companySize: { startup: '+10% equity', mid: 'Base', large: '+20% benefits' },
+                    benefits: ['ESOPs', 'Remote Work', 'Health Insurance', 'Learning Budget'],
+                    steps: [
+                        { 
+                            r: 'Level 1: Software Engineer / Associate', 
+                            p: '₹6-12 LPA', 
+                            d: 'Fresh Graduate', 
+                            exp: '0-2 years', 
+                            age: '20-25',
+                            skills: ['Java/Python', 'DSA', 'Git', 'SQL'],
+                            certs: ['AWS Cloud Practitioner', 'Oracle Java'],
+                            location: { tier1: '₹8-15 LPA', tier2: '₹6-12 LPA', tier3: '₹5-10 LPA' },
+                            company: { startup: '₹6-10 LPA + ESOPs', mid: '₹7-12 LPA', large: '₹8-15 LPA' },
+                            benefits: ['Health Insurance', 'WFH', 'Learning Budget ₹50k'],
+                            workArrangement: 'Hybrid/Remote'
+                        },
+                        { 
+                            r: 'Level 2: Senior Developer / Consultant', 
+                            p: '₹15-28 LPA', 
+                            d: '3-6 Yrs Exp', 
+                            exp: '3-6 years', 
+                            age: '25-30',
+                            skills: ['System Design', 'Microservices', 'Cloud (AWS/Azure)', 'Agile'],
+                            certs: ['AWS Solutions Architect', 'Kubernetes', 'Docker'],
+                            location: { tier1: '₹20-35 LPA', tier2: '₹15-28 LPA', tier3: '₹12-24 LPA' },
+                            company: { startup: '₹18-25 LPA + 0.1% ESOPs', mid: '₹20-30 LPA', large: '₹22-35 LPA' },
+                            benefits: ['Health + Family', 'WFH', 'Learning ₹1L', 'Performance Bonus'],
+                            workArrangement: 'Hybrid'
+                        },
+                        { 
+                            r: 'Level 3: Technical Lead / Manager', 
+                            p: '₹30-50 LPA', 
+                            d: '7-12 Yrs Exp', 
+                            exp: '7-12 years', 
+                            age: '30-35',
+                            skills: ['Architecture', 'Team Leadership', 'DevOps', 'Cloud Native'],
+                            certs: ['AWS Professional', 'Kubernetes Admin', 'PMP'],
+                            location: { tier1: '₹40-65 LPA', tier2: '₹30-50 LPA', tier3: '₹25-42 LPA' },
+                            company: { startup: '₹35-45 LPA + 0.3% ESOPs', mid: '₹38-52 LPA', large: '₹42-65 LPA' },
+                            benefits: ['Health + Family', 'WFH', 'Learning ₹2L', 'Stock Options', 'Car Allowance'],
+                            workArrangement: 'Hybrid'
+                        },
+                        { 
+                            r: 'Level 4: Principal Architect / Sr Manager', 
+                            p: '₹50-90 LPA', 
+                            d: '12-18 Yrs Exp', 
+                            exp: '12-18 years', 
+                            age: '35-42',
+                            skills: ['Enterprise Architecture', 'Strategic Planning', 'AI/ML', 'Security'],
+                            certs: ['AWS/GCP Expert', 'TOGAF', 'CISSP'],
+                            location: { tier1: '₹65-115 LPA', tier2: '₹50-90 LPA', tier3: '₹42-75 LPA' },
+                            company: { startup: '₹55-75 LPA + 0.5% ESOPs', mid: '₹60-85 LPA', large: '₹70-115 LPA' },
+                            benefits: ['Premium Health', 'WFH', 'Learning ₹3L', 'RSUs', 'Car + Driver'],
+                            workArrangement: 'Flexible'
+                        },
+                        { 
+                            r: 'Level 5: Director / VP Engineering', 
+                            p: '₹90-150 LPA', 
+                            d: '18-25 Yrs Exp', 
+                            exp: '18-25 years', 
+                            age: '40-50',
+                            skills: ['Executive Leadership', 'Business Strategy', 'Digital Transformation'],
+                            certs: ['Executive MBA', 'Industry Certifications'],
+                            location: { tier1: '₹115-195 LPA', tier2: '₹90-150 LPA', tier3: '₹75-125 LPA' },
+                            company: { startup: '₹100-130 LPA + 1% ESOPs', mid: '₹110-160 LPA', large: '₹130-195 LPA' },
+                            benefits: ['Premium Health', 'WFH', 'Learning Unlimited', 'Significant RSUs', 'Car + Driver', 'Club Membership'],
+                            workArrangement: 'Flexible'
+                        },
+                        { 
+                            r: 'Level 6: CTO / Chief Executive Officer', 
+                            p: '₹150-300+ LPA', 
+                            d: '25+ Yrs Exp', 
+                            exp: '25+ years', 
+                            age: '45-60',
+                            skills: ['Board Leadership', 'M&A', 'Global Strategy', 'Innovation'],
+                            certs: ['MBA/PhD', 'Board Certifications'],
+                            location: { tier1: '₹195-390+ LPA', tier2: '₹150-300+ LPA', tier3: '₹125-250+ LPA' },
+                            company: { startup: '₹150-200 LPA + 2-5% Equity', mid: '₹180-280 LPA', large: '₹250-390+ LPA' },
+                            benefits: ['Premium Everything', 'Private Jet Access', 'Unlimited Learning', 'Major Equity', 'Multiple Properties', 'Personal Staff'],
+                            workArrangement: 'Fully Flexible'
+                        }
+                    ]
+                },
+                'Banking': { 
+                    title: 'Banking & Financial Services Ladder', 
+                    range: '₹8-150+ LPA', 
+                    age: '21-60', 
+                    exp: '0-30+ years',
+                    growth: '8%',
+                    topCompanies: ['SBI', 'HDFC Bank', 'ICICI Bank', 'Axis Bank', 'Kotak', 'PNB', 'Bank of Baroda'],
+                    entryReqs: ['IBPS/SBI PO Exam', 'CA/MBA Finance', 'Banking Certifications'],
+                    careerTransitions: ['Investment Banking', 'FinTech', 'Wealth Management', 'Risk Management'],
+                    locationTier: { tier1: '+20%', tier2: 'Base', tier3: '-12%' },
+                    companySize: { startup: 'FinTech +15%', mid: 'Base', large: '+18% benefits' },
+                    benefits: ['DA', 'HRA', 'Medical', 'Pension', 'LTC'],
+                    steps: [
+                        { 
+                            r: 'Level 1: Probationary Officer (PO) / Clerk', 
+                            p: '₹8-13 LPA', 
+                            d: 'Bank Entrance', 
+                            exp: '0-2 years', 
+                            age: '21-30',
+                            skills: ['Banking Operations', 'Customer Service', 'Basic Accounting'],
+                            certs: ['IBPS PO', 'Banking Fundamentals'],
+                            location: { tier1: '₹10-16 LPA', tier2: '₹8-13 LPA', tier3: '₹7-11 LPA' },
+                            company: { startup: 'FinTech ₹9-12 LPA', mid: '₹8-13 LPA', large: '₹10-16 LPA' },
+                            benefits: ['DA', 'HRA', 'Medical', 'LTC'],
+                            workArrangement: 'Office'
+                        },
+                        { 
+                            r: 'Level 2: Assistant Manager / Branch Head', 
+                            p: '₹12-22 LPA', 
+                            d: '5-8 Yrs Exp', 
+                            exp: '5-8 years', 
+                            age: '26-35',
+                            skills: ['Branch Management', 'Credit Analysis', 'Team Leadership'],
+                            certs: ['CAIIB', 'NISM'],
+                            location: { tier1: '₹15-28 LPA', tier2: '₹12-22 LPA', tier3: '₹10-18 LPA' },
+                            company: { startup: 'FinTech ₹14-20 LPA', mid: '₹13-23 LPA', large: '₹16-28 LPA' },
+                            benefits: ['DA', 'HRA', 'Medical', 'LTC', 'Performance Bonus'],
+                            workArrangement: 'Office/Hybrid'
+                        },
+                        { 
+                            r: 'Level 3: Senior Manager / Regional Lead', 
+                            p: '₹22-45 LPA', 
+                            d: '8-15 Yrs Exp', 
+                            exp: '8-15 years', 
+                            age: '30-42',
+                            skills: ['Regional Operations', 'Risk Management', 'Strategic Planning'],
+                            certs: ['CAIIB', 'FRM', 'CFA Level 1-2'],
+                            location: { tier1: '₹28-58 LPA', tier2: '₹22-45 LPA', tier3: '₹18-38 LPA' },
+                            company: { startup: 'FinTech ₹25-40 LPA', mid: '₹24-47 LPA', large: '₹30-58 LPA' },
+                            benefits: ['Premium DA', 'HRA', 'Medical', 'LTC', 'Performance Bonus', 'Car Allowance'],
+                            workArrangement: 'Hybrid'
+                        },
+                        { 
+                            r: 'Level 4: Assistant VP / General Manager', 
+                            p: '₹45-80 LPA', 
+                            d: '15-22 Yrs Exp', 
+                            exp: '15-22 years', 
+                            age: '38-48',
+                            skills: ['Executive Management', 'Portfolio Management', 'Regulatory Compliance'],
+                            certs: ['CFA', 'FRM', 'MBA Finance'],
+                            location: { tier1: '₹58-104 LPA', tier2: '₹45-80 LPA', tier3: '₹38-68 LPA' },
+                            company: { startup: 'FinTech ₹50-70 LPA', mid: '₹48-85 LPA', large: '₹60-104 LPA' },
+                            benefits: ['Premium Everything', 'Car + Driver', 'Club Membership', 'Stock Options'],
+                            workArrangement: 'Flexible'
+                        },
+                        { 
+                            r: 'Level 5: VP / Executive Director', 
+                            p: '₹80-120 LPA', 
+                            d: '22-28 Yrs Exp', 
+                            exp: '22-28 years', 
+                            age: '45-55',
+                            skills: ['Board Strategy', 'M&A', 'Capital Markets'],
+                            certs: ['CFA Charter', 'Executive MBA', 'Board Certifications'],
+                            location: { tier1: '₹104-156 LPA', tier2: '₹80-120 LPA', tier3: '₹68-102 LPA' },
+                            company: { startup: 'FinTech ₹85-110 LPA', mid: '₹90-130 LPA', large: '₹110-156 LPA' },
+                            benefits: ['Premium Everything', 'Car + Driver', 'Multiple Properties', 'Significant Equity'],
+                            workArrangement: 'Fully Flexible'
+                        },
+                        { 
+                            r: 'Level 6: MD / Chief Executive Officer', 
+                            p: '₹120-150+ LPA', 
+                            d: '30+ Yrs Exp', 
+                            exp: '30+ years', 
+                            age: '50-60',
+                            skills: ['Board Leadership', 'Regulatory Affairs', 'Global Banking'],
+                            certs: ['PhD/MBA', 'Board Certifications', 'Industry Recognition'],
+                            location: { tier1: '₹156-195+ LPA', tier2: '₹120-150+ LPA', tier3: '₹102-130+ LPA' },
+                            company: { startup: 'FinTech ₹130-160 LPA', mid: '₹140-180 LPA', large: '₹170-195+ LPA' },
+                            benefits: ['Premium Everything', 'Private Jet Access', 'Multiple Properties', 'Major Equity', 'Personal Staff'],
+                            workArrangement: 'Fully Flexible'
+                        }
+                    ]
+                },
+                'Defense': { 
+                    title: 'Indian Armed Forces Officer Ladder', 
+                    range: '₹10-36 LPA', 
+                    age: '19-60', 
+                    exp: '0-37+ years',
+                    growth: '6%',
+                    topCompanies: ['Indian Army', 'Indian Navy', 'Indian Air Force', 'DRDO', 'ISRO', 'BHEL Defense'],
+                    entryReqs: ['NDA/CDS Exam', 'AFCAT', 'Technical Entry Scheme'],
+                    careerTransitions: ['Defense PSUs', 'Private Defense', 'Civil Services', 'Defense Research'],
+                    locationTier: { tier1: 'Base', tier2: 'Base', tier3: 'Base' },
+                    companySize: { startup: 'N/A', mid: 'N/A', large: 'Government' },
+                    benefits: ['Accommodation', 'Rations', 'Medical', 'Pension', 'Canteen'],
+                    steps: [
                     { r: 'Level 1: Lieutenant (Post Training)', p: '₹10-14 LPA', d: 'Age 19-24', exp: '0-2 years', age: '19-24' },
                     { r: 'Level 2: Captain / Major', p: '₹12-18 LPA', d: 'Age 24-32', exp: '2-6 years', age: '24-32' },
                     { r: 'Level 3: Lt. Colonel / Colonel', p: '₹18-25 LPA', d: 'Age 32-42', exp: '13-15 years', age: '32-42' },
                     { r: 'Level 4: Brigadier / Major General', p: '₹25-32 LPA', d: 'Age 42-50', exp: '20-25 years', age: '42-50' },
                     { r: 'Level 5: Lt. General / General', p: '₹32-36 LPA', d: 'Age 50-60', exp: '28-37+ years', age: '50-60' }
                 ]},
-                'Healthcare': { title: 'Specialized Medical Professional Ladder', range: '₹15-200+ LPA', age: '24-65', exp: '0-40+ years', steps: [
-                    { r: 'Level 1: MBBS Resident / Intern', p: '₹8-12 LPA', d: 'Entry Doctor', exp: '0-2 years', age: '24-26' },
-                    { r: 'Level 2: MD/MS Specialist Consultant', p: '₹20-45 LPA', d: 'Junior Specialist', exp: '5-10 years', age: '27-32' },
-                    { r: 'Level 3: Senior Specialist Surgeon', p: '₹45-80 LPA', d: 'Senior Specialist', exp: '10-15 years', age: '32-40' },
-                    { r: 'Level 4: Super Specialist / Department Head', p: '₹80-150 LPA', d: 'Super Spec', exp: '15-20 years', age: '35-45' },
-                    { r: 'Level 5: Hospital Director / Owner', p: '₹150-300+ LPA', d: 'Executive', exp: '20+ years', age: '45-65' }
-                ]},
-                'Manufacturing': { title: 'Manufacturing & Automotive Ladder', range: '₹3.5-130+ LPA', age: '21-60', exp: '0-25+ years', steps: [
+                'Healthcare': { 
+                    title: 'Specialized Medical Professional Ladder', 
+                    range: '₹15-200+ LPA', 
+                    age: '24-65', 
+                    exp: '0-40+ years',
+                    growth: '10%',
+                    topCompanies: ['Apollo', 'Fortis', 'Max Healthcare', 'AIIMS', 'Apollo Hospitals', 'Narayana Health', 'Manipal'],
+                    entryReqs: ['MBBS (NEET)', 'MD/MS (NEET PG)', 'DM/MCh (Super Specialization)'],
+                    careerTransitions: ['Hospital Administration', 'Medical Research', 'Pharma Industry', 'Medical Devices'],
+                    locationTier: { tier1: '+30%', tier2: 'Base', tier3: '-20%' },
+                    companySize: { startup: 'Private Clinic', mid: 'Base', large: '+25% benefits' },
+                    benefits: ['Health Insurance', 'Accommodation', 'Research Grants', 'Conference Allowance'],
+                    steps: [
+                        { 
+                            r: 'Level 1: MBBS Resident / Intern', 
+                            p: '₹8-12 LPA', 
+                            d: 'Entry Doctor', 
+                            exp: '0-2 years', 
+                            age: '24-26',
+                            skills: ['Clinical Diagnosis', 'Patient Management', 'Basic Procedures'],
+                            certs: ['MBBS Degree', 'Medical License'],
+                            location: { tier1: '₹10-15 LPA', tier2: '₹8-12 LPA', tier3: '₹6-10 LPA' },
+                            company: { startup: 'Private Clinic ₹7-10 LPA', mid: '₹8-12 LPA', large: '₹10-15 LPA' },
+                            benefits: ['Accommodation', 'Meals', 'Health Insurance'],
+                            workArrangement: 'Hospital (Shift-based)'
+                        },
+                        { 
+                            r: 'Level 2: MD/MS Specialist Consultant', 
+                            p: '₹20-45 LPA', 
+                            d: 'Junior Specialist', 
+                            exp: '5-10 years', 
+                            age: '27-32',
+                            skills: ['Specialty Procedures', 'Advanced Diagnosis', 'Patient Care'],
+                            certs: ['MD/MS Degree', 'Specialty Registration'],
+                            location: { tier1: '₹26-58 LPA', tier2: '₹20-45 LPA', tier3: '₹16-36 LPA' },
+                            company: { startup: 'Private Clinic ₹18-35 LPA', mid: '₹22-48 LPA', large: '₹30-58 LPA' },
+                            benefits: ['Accommodation', 'Health Insurance', 'Conference Allowance ₹50k'],
+                            workArrangement: 'Hospital'
+                        },
+                        { 
+                            r: 'Level 3: Senior Specialist Surgeon', 
+                            p: '₹45-80 LPA', 
+                            d: 'Senior Specialist', 
+                            exp: '10-15 years', 
+                            age: '32-40',
+                            skills: ['Complex Surgeries', 'Team Leadership', 'Clinical Research'],
+                            certs: ['MCh/DM (Super Specialty)', 'Surgical Certifications'],
+                            location: { tier1: '₹58-104 LPA', tier2: '₹45-80 LPA', tier3: '₹36-64 LPA' },
+                            company: { startup: 'Private Practice ₹40-70 LPA', mid: '₹48-85 LPA', large: '₹65-104 LPA' },
+                            benefits: ['Premium Health', 'Accommodation', 'Research Grants ₹2L', 'Car Allowance'],
+                            workArrangement: 'Hospital/Flexible'
+                        },
+                        { 
+                            r: 'Level 4: Super Specialist / Department Head', 
+                            p: '₹80-150 LPA', 
+                            d: 'Super Spec', 
+                            exp: '15-20 years', 
+                            age: '35-45',
+                            skills: ['Department Management', 'Advanced Procedures', 'Research Leadership'],
+                            certs: ['DM/MCh', 'Leadership Certifications'],
+                            location: { tier1: '₹104-195 LPA', tier2: '₹80-150 LPA', tier3: '₹64-120 LPA' },
+                            company: { startup: 'Private Practice ₹70-130 LPA', mid: '₹85-160 LPA', large: '₹110-195 LPA' },
+                            benefits: ['Premium Everything', 'Research Grants ₹5L', 'Car + Driver', 'Club Membership'],
+                            workArrangement: 'Flexible'
+                        },
+                        { 
+                            r: 'Level 5: Hospital Director / Owner', 
+                            p: '₹150-300+ LPA', 
+                            d: 'Executive', 
+                            exp: '20+ years', 
+                            age: '45-65',
+                            skills: ['Hospital Administration', 'Business Strategy', 'Medical Excellence'],
+                            certs: ['Hospital Administration', 'MBA Healthcare'],
+                            location: { tier1: '₹195-390+ LPA', tier2: '₹150-300+ LPA', tier3: '₹120-240+ LPA' },
+                            company: { startup: 'Own Practice ₹130-250 LPA', mid: '₹160-320 LPA', large: '₹200-390+ LPA' },
+                            benefits: ['Premium Everything', 'Unlimited Research', 'Multiple Properties', 'Major Equity', 'Personal Staff'],
+                            workArrangement: 'Fully Flexible'
+                        }
+                    ]
+                },
+                'Manufacturing': { 
+                    title: 'Manufacturing & Automotive Ladder', 
+                    range: '₹3.5-130+ LPA', 
+                    age: '21-60', 
+                    exp: '0-25+ years',
+                    growth: '9%',
+                    topCompanies: ['Tata Motors', 'Mahindra', 'Maruti Suzuki', 'BHEL', 'L&T', 'Reliance', 'JSW'],
+                    entryReqs: ['B.Tech Mechanical/Industrial', 'GATE', 'Diploma + Experience'],
+                    careerTransitions: ['Automotive Design', 'Supply Chain', 'Quality Management', 'Operations'],
+                    locationTier: { tier1: '+18%', tier2: 'Base', tier3: '-12%' },
+                    companySize: { startup: 'EV Startups +8%', mid: 'Base', large: '+15% benefits' },
+                    benefits: ['Health Insurance', 'PF', 'Transport', 'Canteen', 'Overtime'],
+                    steps: [
                     { r: 'Level 1: Graduate Trainee / Junior Engineer', p: '₹3.5-6.5 LPA', d: 'Entry Level', exp: '0-2 years', age: '21-25' },
                     { r: 'Level 2: Senior Engineer / Assistant Manager', p: '₹8-14 LPA', d: '3-6 Yrs Exp', exp: '3-6 years', age: '26-30' },
                     { r: 'Level 3: Manager / Team Lead', p: '₹15-25 LPA', d: '7-12 Yrs Exp', exp: '7-12 years', age: '31-36' },
                     { r: 'Level 4: General Manager / DGM', p: '₹28-50 LPA', d: '15-20 Yrs Exp', exp: '15-20 years', age: '36-41' },
                     { r: 'Level 5: VP / Director / CXO', p: '₹55-130+ LPA', d: '20+ Yrs Exp', exp: '20+ years', age: '41-60' }
                 ]},
-                'Education': { title: 'Education & Teaching Ladder', range: '₹3-50+ LPA', age: '23-65', exp: '0-40+ years', steps: [
+                'Education': { 
+                    title: 'Education & Teaching Ladder', 
+                    range: '₹3-50+ LPA', 
+                    age: '23-65', 
+                    exp: '0-40+ years',
+                    growth: '7%',
+                    topCompanies: ['Kendriya Vidyalaya', 'DPS', 'DAV', 'IITs', 'IISc', 'NITs', 'Private Universities'],
+                    entryReqs: ['B.Ed/M.Ed', 'NET/SET', 'TET', 'Subject Expertise'],
+                    careerTransitions: ['Educational Administration', 'Curriculum Design', 'EdTech', 'Coaching'],
+                    locationTier: { tier1: '+15%', tier2: 'Base', tier3: '-10%' },
+                    companySize: { startup: 'EdTech +12%', mid: 'Base', large: '+18% benefits' },
+                    benefits: ['Summer Vacations', 'Health Insurance', 'PF', 'Housing', 'Research Grants'],
+                    steps: [
                     { r: 'Level 1: Primary Teacher (PRT)', p: '₹3-5 LPA', d: 'Entry Teacher', exp: '0-2 years', age: '23-25' },
                     { r: 'Level 2: Secondary Teacher (TGT)', p: '₹4-6 LPA', d: '5-10 Yrs Exp', exp: '5-10 years', age: '28-35' },
                     { r: 'Level 3: Senior Secondary (PGT)', p: '₹5-8 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '33-40' },
                     { r: 'Level 4: Assistant Professor', p: '₹8-15 LPA', d: '15-20 Yrs Exp', exp: '15-20 years', age: '38-45' },
                     { r: 'Level 5: Professor / Distinguished', p: '₹15-50+ LPA', d: '20+ Yrs Exp', exp: '20+ years', age: '45-65' }
                 ]},
-                'Legal': { title: 'Legal & Law Firm Ladder', range: '₹6-1000+ LPA', age: '23-70', exp: '0-50+ years', steps: [
+                'Legal': { 
+                    title: 'Legal & Law Firm Ladder', 
+                    range: '₹6-1000+ LPA', 
+                    age: '23-70', 
+                    exp: '0-50+ years',
+                    growth: '9%',
+                    topCompanies: ['Amarchand Mangaldas', 'Cyril Amarchand', 'AZB & Partners', 'Shardul Amarchand', 'Trilegal'],
+                    entryReqs: ['LLB (3/5 years)', 'CLAT', 'Bar Council Registration'],
+                    careerTransitions: ['Corporate Legal', 'Judiciary', 'Legal Tech', 'Compliance'],
+                    locationTier: { tier1: '+35%', tier2: 'Base', tier3: '-25%' },
+                    companySize: { startup: 'Legal Tech +20%', mid: 'Base', large: '+40% benefits' },
+                    benefits: ['Performance Bonus', 'Health Insurance', 'Research Allowance', 'Court Fees'],
+                    steps: [
                     { r: 'Level 1: Junior Associate', p: '₹6-10 LPA', d: 'Entry Lawyer', exp: '0-2 years', age: '23-26' },
                     { r: 'Level 2: Associate Counsel', p: '₹12-18 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
                     { r: 'Level 3: Senior Associate', p: '₹25-40 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
                     { r: 'Level 4: Partner / Counsel', p: '₹60-100 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '35-50' },
                     { r: 'Level 5: Senior Partner', p: '₹150-1000+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-70' }
                 ]},
-                'Media': { title: 'Media & Entertainment Ladder', range: '₹3-300+ LPA', age: '21-55', exp: '0-35+ years', steps: [
+                'Media': { 
+                    title: 'Media & Entertainment Ladder', 
+                    range: '₹3-300+ LPA', 
+                    age: '21-55', 
+                    exp: '0-35+ years',
+                    growth: '11%',
+                    topCompanies: ['Times Group', 'NDTV', 'Republic TV', 'Zee', 'Sony', 'Disney', 'Netflix'],
+                    entryReqs: ['Journalism/Mass Comm Degree', 'Portfolio', 'Internships'],
+                    careerTransitions: ['Content Creation', 'Digital Marketing', 'PR', 'Broadcasting'],
+                    locationTier: { tier1: '+40%', tier2: 'Base', tier3: '-30%' },
+                    companySize: { startup: 'Digital Media +25%', mid: 'Base', large: '+30% benefits' },
+                    benefits: ['Performance Bonus', 'Health Insurance', 'Travel Allowance', 'Equipment'],
+                    steps: [
                     { r: 'Level 1: Reporter / Journalist', p: '₹3-6 LPA', d: 'Entry Media', exp: '0-2 years', age: '21-25' },
                     { r: 'Level 2: Sub-Editor / Producer', p: '₹8-16 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '25-30' },
                     { r: 'Level 3: News Editor / Senior Producer', p: '₹20-35 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
                     { r: 'Level 4: Editor-in-Chief / Director', p: '₹45-80 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
                     { r: 'Level 5: News Anchor / Creative Head', p: '₹80-300+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-55' }
                 ]},
-                'FMCG': { title: 'FMCG & Pharmaceuticals Ladder', range: '₹4-150+ LPA', age: '21-60', exp: '0-30+ years', steps: [
+                'FMCG': { 
+                    title: 'FMCG & Pharmaceuticals Ladder', 
+                    range: '₹4-150+ LPA', 
+                    age: '21-60', 
+                    exp: '0-30+ years',
+                    growth: '10%',
+                    topCompanies: ['HUL', 'ITC', 'Nestle', 'P&G', 'Coca-Cola', 'Sun Pharma', 'Dr. Reddy\'s'],
+                    entryReqs: ['MBA Sales/Marketing', 'B.Pharm', 'Sales Experience'],
+                    careerTransitions: ['Brand Management', 'Supply Chain', 'E-commerce', 'Pharma R&D'],
+                    locationTier: { tier1: '+22%', tier2: 'Base', tier3: '-15%' },
+                    companySize: { startup: 'D2C Brands +15%', mid: 'Base', large: '+20% benefits' },
+                    benefits: ['Sales Commission', 'Health Insurance', 'Travel Allowance', 'Product Samples'],
+                    steps: [
                     { r: 'Level 1: Sales Executive', p: '₹4-8 LPA', d: 'Entry Sales', exp: '0-2 years', age: '21-25' },
                     { r: 'Level 2: Area Sales Manager', p: '₹12-20 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
                     { r: 'Level 3: Regional Manager', p: '₹28-47 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
                     { r: 'Level 4: Marketing Director / GM', p: '₹55-85 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
                     { r: 'Level 5: Director / VP', p: '₹80-150+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
                 ]},
-                'Telecom': { title: 'Telecommunications & 5G Ladder', range: '₹3-400+ LPA', age: '21-60', exp: '0-30+ years', steps: [
+                'Telecom': { 
+                    title: 'Telecommunications & 5G Ladder', 
+                    range: '₹3-400+ LPA', 
+                    age: '21-60', 
+                    exp: '0-30+ years',
+                    growth: '14%',
+                    topCompanies: ['Jio', 'Airtel', 'Vodafone Idea', 'BSNL', 'Ericsson', 'Nokia', 'Huawei'],
+                    entryReqs: ['B.Tech ECE/IT', 'GATE', 'Telecom Certifications'],
+                    careerTransitions: ['5G Technology', 'IoT', 'Network Security', 'Cloud Services'],
+                    locationTier: { tier1: '+28%', tier2: 'Base', tier3: '-18%' },
+                    companySize: { startup: '5G Startups +20%', mid: 'Base', large: '+25% benefits' },
+                    benefits: ['Health Insurance', 'Mobile Allowance', 'Travel', 'Training', 'Field Allowance'],
+                    steps: [
                     { r: 'Level 1: Network Associate / Engineer', p: '₹3-5.5 LPA', d: 'Entry Telecom', exp: '0-2 years', age: '21-26' },
                     { r: 'Level 2: Senior Network Engineer', p: '₹12-18 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
                     { r: 'Level 3: Technical Manager', p: '₹25-40 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
                     { r: 'Level 4: Regional Manager / AGM', p: '₹50-80 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
                     { r: 'Level 5: Circle Head / CTO', p: '₹100-400+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
                 ]},
-                'Real Estate': { title: 'Real Estate & Property Ladder', range: '₹4-500+ LPA', age: '25-65', exp: '0-40+ years', steps: [
+                'Real Estate': { 
+                    title: 'Real Estate & Property Ladder', 
+                    range: '₹4-500+ LPA', 
+                    age: '25-65', 
+                    exp: '0-40+ years',
+                    growth: '12%',
+                    topCompanies: ['DLF', 'Godrej Properties', 'Prestige', 'Sobha', 'Lodha', 'Shapoorji'],
+                    entryReqs: ['MBA Real Estate', 'Sales Experience', 'RERA Registration'],
+                    careerTransitions: ['Property Development', 'Real Estate Finance', 'PropTech', 'Facilities Management'],
+                    locationTier: { tier1: '+50%', tier2: 'Base', tier3: '-35%' },
+                    companySize: { startup: 'PropTech +30%', mid: 'Base', large: '+35% benefits' },
+                    benefits: ['Sales Commission', 'Health Insurance', 'Travel', 'Car Allowance', 'Incentives'],
+                    steps: [
                     { r: 'Level 1: Sales Executive', p: '₹4-7 LPA', d: 'Entry Sales', exp: '0-2 years', age: '25-30' },
                     { r: 'Level 2: Area Manager', p: '₹10-16 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '28-35' },
                     { r: 'Level 3: Regional Manager', p: '₹28-45 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '35-42' },
                     { r: 'Level 4: Director (Sales/Ops)', p: '₹65-100 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '42-52' },
                     { r: 'Level 5: VP / Chief Executive', p: '₹120-500+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '50-65' }
                 ]},
-                'Supply Chain': { title: 'Supply Chain & Logistics Ladder', range: '₹3.5-100+ LPA', age: '21-60', exp: '0-30+ years', steps: [
+                'Supply Chain': { 
+                    title: 'Supply Chain & Logistics Ladder', 
+                    range: '₹3.5-100+ LPA', 
+                    age: '21-60', 
+                    exp: '0-30+ years',
+                    growth: '11%',
+                    topCompanies: ['Amazon', 'Flipkart', 'Delhivery', 'Mahindra Logistics', 'TCI', 'Gati'],
+                    entryReqs: ['MBA Operations', 'Supply Chain Certifications', 'Logistics Experience'],
+                    careerTransitions: ['E-commerce', 'Warehouse Management', 'Procurement', 'Last Mile Delivery'],
+                    locationTier: { tier1: '+20%', tier2: 'Base', tier3: '-12%' },
+                    companySize: { startup: 'Logistics Tech +18%', mid: 'Base', large: '+22% benefits' },
+                    benefits: ['Health Insurance', 'Travel Allowance', 'Performance Bonus', 'Vehicle Allowance'],
+                    steps: [
                     { r: 'Level 1: Logistics Coordinator', p: '₹3.5-5 LPA', d: 'Entry Level', exp: '0-2 years', age: '21-24' },
                     { r: 'Level 2: Supply Chain Analyst', p: '₹5-8 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '24-28' },
                     { r: 'Level 3: Supply Chain Manager', p: '₹12-15 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
                     { r: 'Level 4: Senior Manager (SCM)', p: '₹20-28 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
                     { r: 'Level 5: Head of Logistics / VP', p: '₹40-100+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
                 ]},
-                'Hospitality': { title: 'Hospitality & Tourism Ladder', range: '₹1.8-300+ LPA', age: '18-60', exp: '0-40+ years', steps: [
+                'Hospitality': { 
+                    title: 'Hospitality & Tourism Ladder', 
+                    range: '₹1.8-300+ LPA', 
+                    age: '18-60', 
+                    exp: '0-40+ years',
+                    growth: '13%',
+                    topCompanies: ['Taj', 'Oberoi', 'ITC Hotels', 'Marriott', 'Hyatt', 'IHCL'],
+                    entryReqs: ['Hotel Management Degree', 'Hospitality Certifications', 'Service Experience'],
+                    careerTransitions: ['Event Management', 'Travel & Tourism', 'Restaurant Chains', 'Cruise Lines'],
+                    locationTier: { tier1: '+35%', tier2: 'Base', tier3: '-25%' },
+                    companySize: { startup: 'Boutique Hotels +20%', mid: 'Base', large: '+30% benefits' },
+                    benefits: ['Accommodation', 'Meals', 'Tips', 'Health Insurance', 'Travel Discounts'],
+                    steps: [
                     { r: 'Level 1: Front Desk / Kitchen Staff', p: '₹1.8-4 LPA', d: 'Entry Operational', exp: '0-2 years', age: '18-22' },
                     { r: 'Level 2: F&B Manager / Supervisor', p: '₹5-12 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
                     { r: 'Level 3: Operations Manager', p: '₹14-28 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '28-32' },
                     { r: 'Level 4: General Manager', p: '₹25-50 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '32-40' },
                     { r: 'Level 5: Hotel Director / Regional', p: '₹60-300+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '40-60' }
                 ]},
-                'Agriculture': { title: 'Agriculture & Agribusiness Ladder', range: '₹2.4-150+ LPA', age: '22-60', exp: '0-35+ years', steps: [
+                'Agriculture': { 
+                    title: 'Agriculture & Agribusiness Ladder', 
+                    range: '₹2.4-150+ LPA', 
+                    age: '22-60', 
+                    exp: '0-35+ years',
+                    growth: '8%',
+                    topCompanies: ['ITC Agri', 'Mahindra Agri', 'Rallis', 'UPL', 'Coromandel', 'NCDEX'],
+                    entryReqs: ['B.Sc Agriculture', 'Agri MBA', 'Government Exams'],
+                    careerTransitions: ['AgriTech', 'Food Processing', 'Rural Banking', 'Agricultural Research'],
+                    locationTier: { tier1: '+15%', tier2: 'Base', tier3: '-8%' },
+                    companySize: { startup: 'AgriTech +12%', mid: 'Base', large: '+18% benefits' },
+                    benefits: ['Health Insurance', 'Field Allowance', 'Housing', 'Research Grants'],
+                    steps: [
                     { r: 'Level 1: Agriculture Officer', p: '₹2.4-4.2 LPA', d: 'Entry Government', exp: '0-2 years', age: '22-25' },
                     { r: 'Level 2: Research Scientist', p: '₹4.8-8 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '25-28' },
                     { r: 'Level 3: Agribusiness Manager', p: '₹8-14 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
                     { r: 'Level 4: Senior Manager', p: '₹16-26 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
                     { r: 'Level 5: Head of Agribusiness', p: '₹40-150+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
                 ]},
-                'Retail': { title: 'Retail & E-Commerce Ladder', range: '₹1.5-200+ LPA', age: '20-60', exp: '0-40+ years', steps: [
+                'Retail': { 
+                    title: 'Retail & E-Commerce Ladder', 
+                    range: '₹1.5-200+ LPA', 
+                    age: '20-60', 
+                    exp: '0-40+ years',
+                    growth: '15%',
+                    topCompanies: ['Reliance Retail', 'DMart', 'Big Bazaar', 'Amazon', 'Flipkart', 'Myntra'],
+                    entryReqs: ['MBA Retail', 'Sales Experience', 'E-commerce Knowledge'],
+                    careerTransitions: ['E-commerce', 'Supply Chain', 'Digital Marketing', 'Category Management'],
+                    locationTier: { tier1: '+30%', tier2: 'Base', tier3: '-20%' },
+                    companySize: { startup: 'E-commerce +25%', mid: 'Base', large: '+28% benefits' },
+                    benefits: ['Sales Commission', 'Health Insurance', 'Employee Discounts', 'Performance Bonus'],
+                    steps: [
                     { r: 'Level 1: Sales Associate / Executive', p: '₹1.5-2.5 LPA', d: 'Entry Store Level', exp: '0-2 years', age: '20-25' },
                     { r: 'Level 2: Store Manager', p: '₹6-10 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '28-36' },
                     { r: 'Level 3: Area Manager / Regional', p: '₹12-18 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '32-42' },
                     { r: 'Level 4: State Manager / VP Operations', p: '₹28-42 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '40-55' },
                     { r: 'Level 5: Country Head / Director', p: '₹65-200+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
                 ]},
-                'Research': { title: 'Scientific Research (ISRO/DRDO) Ladder', range: '₹9-35 LPA', age: '28-60', exp: '0-35+ years', steps: [
+                'Research': { 
+                    title: 'Scientific Research (ISRO/DRDO) Ladder', 
+                    range: '₹9-35 LPA', 
+                    age: '28-60', 
+                    exp: '0-35+ years',
+                    growth: '9%',
+                    topCompanies: ['ISRO', 'DRDO', 'BARC', 'CSIR', 'IITs', 'IISc', 'TIFR'],
+                    entryReqs: ['M.Tech/PhD', 'GATE', 'Research Publications', 'NET'],
+                    careerTransitions: ['Academia', 'Private R&D', 'Defense Industry', 'Space Tech Startups'],
+                    locationTier: { tier1: 'Base', tier2: 'Base', tier3: 'Base' },
+                    companySize: { startup: 'Research Startups +10%', mid: 'N/A', large: 'Government' },
+                    benefits: ['Research Grants', 'Housing', 'Medical', 'Pension', 'Conference Travel'],
+                    steps: [
                     { r: 'Level 1: Scientist B (Entry)', p: '₹9-12 LPA', d: 'B.E/B.Tech/MSc', exp: '0-3 years', age: '28-35' },
                     { r: 'Level 2: Scientist C', p: '₹12-15 LPA', d: '3 Yrs as Scientist B', exp: '3-7 years', age: '34-40' },
                     { r: 'Level 3: Scientist D-E', p: '₹15-25 LPA', d: '7-10 Yrs Service', exp: '7-13 years', age: '44-50' },
                     { r: 'Level 4: Scientist F-G', p: '₹20-30 LPA', d: '13-15 Yrs Service', exp: '13-15 years', age: '49-56' },
                     { r: 'Level 5: Distinguished Scientist', p: '₹28-35 LPA', d: '15+ Yrs Service', exp: '15+ years', age: '55-60' }
                 ]},
-                'PSU': { title: 'Public Sector Undertakings (PSU) Ladder', range: '₹8-100+ LPA', age: '21-60', exp: '0-35+ years', steps: [
+                'PSU': { 
+                    title: 'Public Sector Undertakings (PSU) Ladder', 
+                    range: '₹8-100+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '7%',
+                    topCompanies: ['ONGC', 'IOCL', 'NTPC', 'BHEL', 'SAIL', 'GAIL', 'HPCL'],
+                    entryReqs: ['GATE', 'B.Tech', 'PSU Entrance Exams'],
+                    careerTransitions: ['Private Sector', 'Consulting', 'Government', 'Energy Startups'],
+                    locationTier: { tier1: '+12%', tier2: 'Base', tier3: '-8%' },
+                    companySize: { startup: 'N/A', mid: 'N/A', large: 'Government' },
+                    benefits: ['DA', 'HRA', 'Medical', 'Pension', 'LTC', 'Canteen'],
+                    steps: [
                     { r: 'Level 1: Graduate Engineer Trainee', p: '₹8-14 LPA', d: 'Entry PSU', exp: '0-2 years', age: '21-30' },
                     { r: 'Level 2: Assistant Manager', p: '₹12-18 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-35' },
                     { r: 'Level 3: Manager / Senior Manager', p: '₹20-40 LPA', d: '6-12 Yrs Exp', exp: '6-12 years', age: '30-42' },
                     { r: 'Level 4: General Manager / DGM', p: '₹40-70 LPA', d: '12-20 Yrs Exp', exp: '12-20 years', age: '38-50' },
                     { r: 'Level 5: Executive Director / CMD', p: '₹70-100+ LPA', d: '20+ Yrs Exp', exp: '20+ years', age: '48-60' }
                 ]},
-                'Government': { title: 'Government & Civil Services (IAS/IPS) Ladder', range: '₹11-36 LPA', age: '21-60', exp: '0-37+ years', steps: [
+                'Government': { 
+                    title: 'Government & Civil Services (IAS/IPS) Ladder', 
+                    range: '₹11-36 LPA', 
+                    age: '21-60', 
+                    exp: '0-37+ years',
+                    growth: '5%',
+                    topCompanies: ['IAS', 'IPS', 'IFS', 'IRS', 'Central Government', 'State Government'],
+                    entryReqs: ['UPSC CSE', 'Graduation', 'Age 21-32', 'Physical Fitness'],
+                    careerTransitions: ['Private Sector', 'International Organizations', 'Politics', 'Academia'],
+                    locationTier: { tier1: 'Base', tier2: 'Base', tier3: 'Base' },
+                    companySize: { startup: 'N/A', mid: 'N/A', large: 'Government' },
+                    benefits: ['DA', 'HRA', 'Medical', 'Pension', 'LTC', 'Official Residence', 'Security'],
+                    steps: [
                     { r: 'Level 1: SDM / Assistant Secretary', p: '₹11-13 LPA', d: 'Entry via UPSC', exp: '0-4 years', age: '21-32' },
                     { r: 'Level 2: District Magistrate (DM)', p: '₹22-28 LPA', d: '9-12 Yrs Service', exp: '9-12 years', age: '30-40' },
                     { r: 'Level 3: Commissioner / Joint Secretary', p: '₹28-35 LPA', d: '12-16 Yrs Service', exp: '12-16 years', age: '38-48' },
@@ -293,12 +795,936 @@
                     { r: 'Level 5: Chief Secretary / Secretary', p: '₹30-40 LPA', d: '34-36 Yrs Service', exp: '34-36 years', age: '55-60' },
                     { r: 'Level 6: Cabinet Secretary', p: '₹30-36 LPA', d: '37+ Yrs Service', exp: '37+ years', age: '58-60' }
                 ]},
-                'Insurance': { title: 'Insurance Sector Ladder', range: '₹4-100+ LPA', age: '21-60', exp: '0-35+ years', steps: [
+                'Insurance': { 
+                    title: 'Insurance Sector Ladder', 
+                    range: '₹4-100+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '9%',
+                    topCompanies: ['LIC', 'HDFC Life', 'ICICI Prudential', 'SBI Life', 'Bajaj Allianz', 'Max Life'],
+                    entryReqs: ['Graduation', 'Insurance Exams', 'Sales Experience'],
+                    careerTransitions: ['Banking', 'Wealth Management', 'FinTech', 'Actuarial Science'],
+                    locationTier: { tier1: '+18%', tier2: 'Base', tier3: '-12%' },
+                    companySize: { startup: 'InsurTech +15%', mid: 'Base', large: '+20% benefits' },
+                    benefits: ['Commission', 'Health Insurance', 'Performance Bonus', 'Travel Allowance'],
+                    steps: [
                     { r: 'Level 1: Insurance Agent / Officer', p: '₹4-8 LPA', d: 'Entry Level', exp: '0-2 years', age: '21-30' },
                     { r: 'Level 2: Assistant Manager', p: '₹8-12 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-35' },
                     { r: 'Level 3: Manager / Branch Manager', p: '₹12-20 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-42' },
                     { r: 'Level 4: Senior Manager / Regional Head', p: '₹25-40 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-50' },
                     { r: 'Level 5: Director / VP / CEO', p: '₹40-100+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Cybersecurity': { 
+                    title: 'Cybersecurity & Digital Risk Ladder', 
+                    range: '₹5-200+ LPA', 
+                    age: '21-60', 
+                    exp: '0-30+ years',
+                    growth: '22%',
+                    topCompanies: ['Wipro', 'TCS', 'Infosys', 'IBM', 'Accenture', 'Palo Alto', 'Check Point'],
+                    entryReqs: ['B.Tech Cybersecurity', 'CEH', 'CISSP', 'Security Certifications'],
+                    careerTransitions: ['IT Security', 'Ethical Hacking', 'GRC', 'Security Consulting'],
+                    locationTier: { tier1: '+30%', tier2: 'Base', tier3: '-18%' },
+                    companySize: { startup: 'Security Startups +25%', mid: 'Base', large: '+35% benefits' },
+                    benefits: ['Health Insurance', 'WFH', 'Learning Budget', 'Security Clearance', 'Bonus'],
+                    steps: [
+                    { r: 'Level 1: Security Analyst / Junior Pentester', p: '₹5-10 LPA', d: 'Entry Security', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Security Engineer / Ethical Hacker', p: '₹12-22 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Security Engineer / Lead', p: '₹28-50 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Security Architect / Manager', p: '₹55-90 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: CISO / Security Director', p: '₹100-200+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'FinTech': { 
+                    title: 'FinTech & Digital Finance Ladder', 
+                    range: '₹6-250+ LPA', 
+                    age: '21-60', 
+                    exp: '0-30+ years',
+                    growth: '18%',
+                    topCompanies: ['Paytm', 'PhonePe', 'Razorpay', 'CRED', 'Groww', 'Zerodha', 'Policybazaar'],
+                    entryReqs: ['B.Tech/MBA Finance', 'FinTech Knowledge', 'Blockchain', 'Digital Payments'],
+                    careerTransitions: ['Banking', 'Investment', 'Cryptocurrency', 'Digital Banking'],
+                    locationTier: { tier1: '+35%', tier2: 'Base', tier3: '-22%' },
+                    companySize: { startup: 'FinTech Startups +30% + Equity', mid: 'Base', large: '+40% benefits' },
+                    benefits: ['ESOPs', 'Health Insurance', 'WFH', 'Learning Budget', 'Performance Bonus'],
+                    steps: [
+                    { r: 'Level 1: FinTech Analyst / Developer', p: '₹6-12 LPA', d: 'Entry FinTech', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Product Manager / Senior Developer', p: '₹15-28 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Lead Product / Engineering Manager', p: '₹35-65 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Director Product / Engineering', p: '₹70-120 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: VP / CTO / CEO', p: '₹130-250+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Green Energy': { 
+                    title: 'Green Energy & Sustainability Ladder', 
+                    range: '₹4-150+ LPA', 
+                    age: '21-60', 
+                    exp: '0-30+ years',
+                    growth: '20%',
+                    topCompanies: ['Adani Green', 'ReNew', 'Tata Power', 'Suzlon', 'Hero Future Energies', 'Greenko'],
+                    entryReqs: ['B.Tech Renewable Energy', 'Solar/Wind Certifications', 'Environmental Science'],
+                    careerTransitions: ['Energy Management', 'ESG Consulting', 'Carbon Trading', 'Sustainability'],
+                    locationTier: { tier1: '+22%', tier2: 'Base', tier3: '-15%' },
+                    companySize: { startup: 'Green Startups +20%', mid: 'Base', large: '+25% benefits' },
+                    benefits: ['Health Insurance', 'Field Allowance', 'Travel', 'ESG Training', 'Bonus'],
+                    steps: [
+                    { r: 'Level 1: Renewable Energy Engineer', p: '₹4-8 LPA', d: 'Entry Green Energy', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Senior Engineer / Project Manager', p: '₹10-18 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Lead Engineer / Regional Manager', p: '₹22-40 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Director / Head of Operations', p: '₹50-85 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: VP / CEO Green Energy', p: '₹90-150+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Semiconductor': { 
+                    title: 'Semiconductor & Electronics Ladder', 
+                    range: '₹6-180+ LPA', 
+                    age: '21-60', 
+                    exp: '0-30+ years',
+                    growth: '18%',
+                    topCompanies: ['Intel', 'AMD', 'TSMC', 'Samsung', 'Micron', 'Applied Materials', 'Lam Research'],
+                    entryReqs: ['B.Tech ECE/VLSI', 'Semiconductor Design', 'Chip Manufacturing'],
+                    careerTransitions: ['Electronics', 'IoT', 'Embedded Systems', 'Hardware Design'],
+                    locationTier: { tier1: '+28%', tier2: 'Base', tier3: '-20%' },
+                    companySize: { startup: 'Chip Startups +25%', mid: 'Base', large: '+30% benefits' },
+                    benefits: ['Health Insurance', 'R&D Budget', 'International Travel', 'Stock Options'],
+                    steps: [
+                    { r: 'Level 1: VLSI Engineer / Chip Designer', p: '₹6-12 LPA', d: 'Entry Semiconductor', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Senior Design Engineer', p: '₹15-28 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Lead Engineer / Architect', p: '₹35-65 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Principal Engineer / Director', p: '₹70-120 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: VP Engineering / CTO', p: '₹130-180+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Aviation': { 
+                    title: 'Aviation & Aerospace Ladder', 
+                    range: '₹5-200+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '15%',
+                    topCompanies: ['IndiGo', 'Air India', 'SpiceJet', 'Vistara', 'Airbus', 'Boeing', 'GMR'],
+                    entryReqs: ['B.Tech Aviation', 'Pilot License', 'Aircraft Maintenance', 'DGCA'],
+                    careerTransitions: ['Airlines', 'Airport Management', 'Aircraft Manufacturing', 'Cargo'],
+                    locationTier: { tier1: '+25%', tier2: 'Base', tier3: '-18%' },
+                    companySize: { startup: 'Regional Airlines +20%', mid: 'Base', large: '+28% benefits' },
+                    benefits: ['Travel Benefits', 'Health Insurance', 'Accommodation', 'Flight Discounts'],
+                    steps: [
+                    { r: 'Level 1: Aircraft Engineer / Junior Pilot', p: '₹5-10 LPA', d: 'Entry Aviation', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Senior Engineer / Co-Pilot', p: '₹12-22 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Captain / Maintenance Manager', p: '₹28-55 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Senior Captain / Operations Manager', p: '₹60-100 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Chief Pilot / Director Operations', p: '₹110-200+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Railways': { 
+                    title: 'Indian Railways Ladder', 
+                    range: '₹3-80+ LPA', 
+                    age: '18-60', 
+                    exp: '0-40+ years',
+                    growth: '6%',
+                    topCompanies: ['Indian Railways', 'IRCTC', 'Railway PSUs', 'Konkan Railway'],
+                    entryReqs: ['RRB NTPC', 'RRB JE', 'RRB ALP', 'Graduation/Diploma'],
+                    careerTransitions: ['Metro Rail', 'Private Railways', 'Logistics', 'Transport'],
+                    locationTier: { tier1: 'Base', tier2: 'Base', tier3: 'Base' },
+                    companySize: { startup: 'N/A', mid: 'N/A', large: 'Government' },
+                    benefits: ['DA', 'HRA', 'Medical', 'Pension', 'Travel Pass', 'Canteen'],
+                    steps: [
+                    { r: 'Level 1: Track Maintainer / Helper', p: '₹3-5 LPA', d: 'Entry Railway', exp: '0-2 years', age: '18-30' },
+                    { r: 'Level 2: Station Master / Goods Guard', p: '₹6-12 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-35' },
+                    { r: 'Level 3: Assistant Station Master / JE', p: '₹12-20 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-42' },
+                    { r: 'Level 4: Station Superintendent / Manager', p: '₹25-45 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-50' },
+                    { r: 'Level 5: Divisional Manager / GM', p: '₹50-80+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '48-60' }
+                ]},
+                'Police': { 
+                    title: 'Police Services Ladder', 
+                    range: '₹3.5-50+ LPA', 
+                    age: '18-60', 
+                    exp: '0-40+ years',
+                    growth: '6%',
+                    topCompanies: ['State Police', 'CRPF', 'BSF', 'CISF', 'ITBP', 'SSB'],
+                    entryReqs: ['Police Constable Exam', 'SI Exam', 'Physical Fitness', 'Graduation'],
+                    careerTransitions: ['Private Security', 'Investigation', 'Forensics', 'Law Enforcement'],
+                    locationTier: { tier1: 'Base', tier2: 'Base', tier3: 'Base' },
+                    companySize: { startup: 'Private Security +15%', mid: 'N/A', large: 'Government' },
+                    benefits: ['DA', 'HRA', 'Medical', 'Pension', 'Uniform Allowance', 'Risk Allowance'],
+                    steps: [
+                    { r: 'Level 1: Constable', p: '₹3.5-5 LPA', d: 'Entry Police', exp: '0-2 years', age: '18-25' },
+                    { r: 'Level 2: Head Constable / ASI', p: '₹5-8 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-35' },
+                    { r: 'Level 3: Sub-Inspector / Inspector', p: '₹8-15 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-42' },
+                    { r: 'Level 4: DSP / ACP', p: '₹18-30 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-50' },
+                    { r: 'Level 5: SP / DGP', p: '₹35-50+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'SSC': { 
+                    title: 'SSC (Staff Selection Commission) Ladder', 
+                    range: '₹3-45+ LPA', 
+                    age: '18-60', 
+                    exp: '0-40+ years',
+                    growth: '5%',
+                    topCompanies: ['Central Government', 'Ministries', 'Departments', 'Organizations'],
+                    entryReqs: ['SSC CGL', 'SSC CHSL', 'SSC MTS', 'SSC JE', 'Graduation'],
+                    careerTransitions: ['State Government', 'PSUs', 'Private Sector', 'Banking'],
+                    locationTier: { tier1: 'Base', tier2: 'Base', tier3: 'Base' },
+                    companySize: { startup: 'N/A', mid: 'N/A', large: 'Government' },
+                    benefits: ['DA', 'HRA', 'Medical', 'Pension', 'LTC', 'Canteen'],
+                    steps: [
+                    { r: 'Level 1: MTS / DEO / LDC', p: '₹3-5 LPA', d: 'Entry SSC', exp: '0-2 years', age: '18-30' },
+                    { r: 'Level 2: Assistant / Clerk', p: '₹5-8 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-35' },
+                    { r: 'Level 3: Inspector / Section Officer', p: '₹8-15 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-42' },
+                    { r: 'Level 4: Assistant Director / Manager', p: '₹18-30 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-50' },
+                    { r: 'Level 5: Director / Joint Secretary', p: '₹35-45+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '48-60' }
+                ]},
+                'Consulting': { 
+                    title: 'Management Consulting Ladder', 
+                    range: '₹8-300+ LPA', 
+                    age: '22-60', 
+                    exp: '0-35+ years',
+                    growth: '12%',
+                    topCompanies: ['McKinsey', 'BCG', 'Bain', 'Deloitte', 'PwC', 'EY', 'KPMG', 'Accenture'],
+                    entryReqs: ['MBA Top B-Schools', 'CA/CFA', 'Consulting Experience', 'Case Interviews'],
+                    careerTransitions: ['Corporate Strategy', 'Private Equity', 'Startups', 'Industry Leadership'],
+                    locationTier: { tier1: '+40%', tier2: 'Base', tier3: '-30%' },
+                    companySize: { startup: 'Boutique Consulting +20%', mid: 'Base', large: '+45% benefits' },
+                    benefits: ['Performance Bonus', 'Health Insurance', 'Travel', 'Learning', 'Stock Options'],
+                    steps: [
+                    { r: 'Level 1: Business Analyst / Associate', p: '₹8-15 LPA', d: 'Entry Consulting', exp: '0-2 years', age: '22-26' },
+                    { r: 'Level 2: Consultant / Senior Associate', p: '₹18-35 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Manager / Principal', p: '₹45-85 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Partner / Director', p: '₹100-200 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Senior Partner / Managing Partner', p: '₹200-300+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'HR': { 
+                    title: 'Human Resources Ladder', 
+                    range: '₹3-120+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '10%',
+                    topCompanies: ['TCS', 'Infosys', 'Wipro', 'HCL', 'Accenture', 'IBM', 'Capgemini'],
+                    entryReqs: ['MBA HR', 'BBA HR', 'HR Certifications', 'Recruitment Experience'],
+                    careerTransitions: ['Talent Acquisition', 'HR Tech', 'Organizational Development', 'Compensation'],
+                    locationTier: { tier1: '+20%', tier2: 'Base', tier3: '-12%' },
+                    companySize: { startup: 'HR Tech +15%', mid: 'Base', large: '+25% benefits' },
+                    benefits: ['Health Insurance', 'WFH', 'Learning Budget', 'Performance Bonus'],
+                    steps: [
+                    { r: 'Level 1: HR Executive / Recruiter', p: '₹3-6 LPA', d: 'Entry HR', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: HR Manager / Senior Recruiter', p: '₹8-15 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior HR Manager / Lead', p: '₹18-35 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: HR Director / Head HR', p: '₹45-80 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: CHRO / VP HR', p: '₹90-120+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Architecture': { 
+                    title: 'Architecture & Design Ladder', 
+                    range: '₹3-150+ LPA', 
+                    age: '21-60', 
+                    exp: '0-40+ years',
+                    growth: '9%',
+                    topCompanies: ['L&T', 'Shapoorji', 'Godrej', 'DLF', 'Architectural Firms', 'Design Studios'],
+                    entryReqs: ['B.Arch', 'NATA', 'Architecture License', 'Portfolio'],
+                    careerTransitions: ['Interior Design', 'Urban Planning', 'Real Estate', 'Construction'],
+                    locationTier: { tier1: '+30%', tier2: 'Base', tier3: '-20%' },
+                    companySize: { startup: 'Design Startups +20%', mid: 'Base', large: '+28% benefits' },
+                    benefits: ['Health Insurance', 'Project Bonus', 'Travel', 'Learning', 'Equipment'],
+                    steps: [
+                    { r: 'Level 1: Junior Architect / Intern', p: '₹3-6 LPA', d: 'Entry Architect', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Architect / Designer', p: '₹8-15 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Architect / Lead', p: '₹20-40 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Principal Architect / Director', p: '₹50-90 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Chief Architect / Partner', p: '₹100-150+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Energy': { 
+                    title: 'Energy & Power Sector Ladder', 
+                    range: '₹4-140+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '11%',
+                    topCompanies: ['NTPC', 'Power Grid', 'Adani Power', 'Tata Power', 'Reliance Energy', 'Torrent Power'],
+                    entryReqs: ['B.Tech Electrical/Power', 'GATE', 'Power Sector Experience'],
+                    careerTransitions: ['Renewable Energy', 'Power Trading', 'Energy Consulting', 'Smart Grid'],
+                    locationTier: { tier1: '+18%', tier2: 'Base', tier3: '-12%' },
+                    companySize: { startup: 'Energy Startups +15%', mid: 'Base', large: '+22% benefits' },
+                    benefits: ['Health Insurance', 'Field Allowance', 'Travel', 'Housing', 'Bonus'],
+                    steps: [
+                    { r: 'Level 1: Graduate Engineer Trainee', p: '₹4-8 LPA', d: 'Entry Energy', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Engineer / Assistant Manager', p: '₹10-18 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Engineer / Manager', p: '₹22-45 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: General Manager / DGM', p: '₹50-85 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Executive Director / CMD', p: '₹90-140+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '48-60' }
+                ]},
+                'Fashion': { 
+                    title: 'Fashion & Apparel Ladder', 
+                    range: '₹3-200+ LPA', 
+                    age: '21-60', 
+                    exp: '0-40+ years',
+                    growth: '12%',
+                    topCompanies: ['Reliance Brands', 'Aditya Birla', 'Raymond', 'Arvind', 'Fabindia', 'Manyavar'],
+                    entryReqs: ['B.Des Fashion', 'NIFT', 'Fashion Portfolio', 'Design Skills'],
+                    careerTransitions: ['Textile Design', 'Fashion Tech', 'Retail', 'E-commerce Fashion'],
+                    locationTier: { tier1: '+35%', tier2: 'Base', tier3: '-25%' },
+                    companySize: { startup: 'Fashion Startups +25%', mid: 'Base', large: '+30% benefits' },
+                    benefits: ['Health Insurance', 'Design Budget', 'Travel', 'Showroom Discounts', 'Bonus'],
+                    steps: [
+                    { r: 'Level 1: Junior Designer / Assistant', p: '₹3-6 LPA', d: 'Entry Fashion', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Fashion Designer / Stylist', p: '₹8-18 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Designer / Lead', p: '₹25-50 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Design Director / Head', p: '₹65-120 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Creative Director / Brand Owner', p: '₹130-200+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Music': { 
+                    title: 'Music & Entertainment Ladder', 
+                    range: '₹2-500+ LPA', 
+                    age: '18-70', 
+                    exp: '0-50+ years',
+                    growth: '11%',
+                    topCompanies: ['T-Series', 'Sony Music', 'Universal', 'Zee Music', 'Tips', 'YRF Music'],
+                    entryReqs: ['Music Degree', 'Talent', 'Portfolio', 'Industry Connections'],
+                    careerTransitions: ['Film Music', 'Live Performance', 'Music Production', 'Music Tech'],
+                    locationTier: { tier1: '+50%', tier2: 'Base', tier3: '-40%' },
+                    companySize: { startup: 'Independent + Variable', mid: 'Base', large: '+60% benefits' },
+                    benefits: ['Royalties', 'Performance Fees', 'Travel', 'Equipment', 'Variable Income'],
+                    steps: [
+                    { r: 'Level 1: Musician / Composer (Starting)', p: '₹2-5 LPA', d: 'Entry Music', exp: '0-2 years', age: '18-25' },
+                    { r: 'Level 2: Music Producer / Arranger', p: '₹8-20 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '25-30' },
+                    { r: 'Level 3: Established Producer / Artist', p: '₹30-80 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Music Director / Label Head', p: '₹100-250 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Superstar / Music Mogul', p: '₹300-500+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-70' }
+                ]},
+                'Film': { 
+                    title: 'Film & Entertainment Ladder', 
+                    range: '₹3-1000+ LPA', 
+                    age: '21-70', 
+                    exp: '0-50+ years',
+                    growth: '14%',
+                    topCompanies: ['YRF', 'Dharma', 'Red Chillies', 'T-Series Films', 'Reliance Entertainment', 'Disney'],
+                    entryReqs: ['Film School', 'Portfolio', 'Industry Connections', 'Talent'],
+                    careerTransitions: ['OTT Platforms', 'TV', 'Advertising', 'Content Creation'],
+                    locationTier: { tier1: '+60%', tier2: 'Base', tier3: '-50%' },
+                    companySize: { startup: 'Independent + Variable', mid: 'Base', large: '+70% benefits' },
+                    benefits: ['Project Fees', 'Royalties', 'Travel', 'Equipment', 'Variable Income'],
+                    steps: [
+                    { r: 'Level 1: Assistant Director / Editor', p: '₹3-8 LPA', d: 'Entry Film', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Director / Cinematographer', p: '₹15-40 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Established Director / Producer', p: '₹60-150 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Renowned Director / Studio Head', p: '₹200-500 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Superstar Director / Studio Owner', p: '₹500-1000+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-70' }
+                ]},
+                'Sports': { 
+                    title: 'Sports & Athletics Ladder', 
+                    range: '₹2-500+ LPA', 
+                    age: '18-60', 
+                    exp: '0-40+ years',
+                    growth: '13%',
+                    topCompanies: ['BCCI', 'ISL', 'IPL', 'Sports Authority', 'Olympic Association', 'State Sports'],
+                    entryReqs: ['Sports Performance', 'Coaching Certifications', 'Athletic Ability'],
+                    careerTransitions: ['Sports Management', 'Coaching', 'Sports Media', 'Sports Tech'],
+                    locationTier: { tier1: '+40%', tier2: 'Base', tier3: '-30%' },
+                    companySize: { startup: 'Sports Tech +25%', mid: 'Base', large: '+45% benefits' },
+                    benefits: ['Performance Bonus', 'Health Insurance', 'Travel', 'Equipment', 'Variable Income'],
+                    steps: [
+                    { r: 'Level 1: Athlete / Junior Coach', p: '₹2-5 LPA', d: 'Entry Sports', exp: '0-2 years', age: '18-25' },
+                    { r: 'Level 2: Professional Athlete / Coach', p: '₹8-25 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '25-30' },
+                    { r: 'Level 3: Elite Athlete / Senior Coach', p: '₹40-100 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: National Team / Head Coach', p: '₹150-300 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: International Star / Sports Director', p: '₹300-500+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Event Management': { 
+                    title: 'Event Management Ladder', 
+                    range: '₹2.5-80+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '12%',
+                    topCompanies: ['Wizcraft', 'Percept', 'E-Factor', '70 EMG', 'Cineyug', 'Only Much Louder'],
+                    entryReqs: ['Event Management Degree', 'Organizational Skills', 'Networking'],
+                    careerTransitions: ['Wedding Planning', 'Corporate Events', 'Entertainment', 'Marketing'],
+                    locationTier: { tier1: '+30%', tier2: 'Base', tier3: '-22%' },
+                    companySize: { startup: 'Event Startups +20%', mid: 'Base', large: '+28% benefits' },
+                    benefits: ['Project Fees', 'Health Insurance', 'Travel', 'Networking', 'Bonus'],
+                    steps: [
+                    { r: 'Level 1: Event Coordinator / Assistant', p: '₹2.5-5 LPA', d: 'Entry Events', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Event Manager / Planner', p: '₹6-15 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Manager / Lead', p: '₹18-40 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Director / Head of Events', p: '₹50-80 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: CEO / Event Mogul', p: '₹80-150+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Travel': { 
+                    title: 'Travel & Tourism Ladder', 
+                    range: '₹2-60+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '10%',
+                    topCompanies: ['MakeMyTrip', 'Goibibo', 'Yatra', 'Thomas Cook', 'Cox & Kings', 'SOTC'],
+                    entryReqs: ['Travel & Tourism Degree', 'IATA', 'Customer Service', 'Languages'],
+                    careerTransitions: ['Hospitality', 'Airlines', 'Cruise Lines', 'Travel Tech'],
+                    locationTier: { tier1: '+25%', tier2: 'Base', tier3: '-18%' },
+                    companySize: { startup: 'Travel Tech +18%', mid: 'Base', large: '+22% benefits' },
+                    benefits: ['Travel Discounts', 'Health Insurance', 'Commission', 'Travel Allowance'],
+                    steps: [
+                    { r: 'Level 1: Travel Agent / Guide', p: '₹2-5 LPA', d: 'Entry Travel', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Travel Consultant / Manager', p: '₹6-12 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Manager / Regional Head', p: '₹15-30 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Director / Head of Operations', p: '₹35-60 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: VP / CEO Travel', p: '₹60-100+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Creative': { 
+                    title: 'Creative Arts & Design Ladder', 
+                    range: '₹2.5-150+ LPA', 
+                    age: '21-60', 
+                    exp: '0-40+ years',
+                    growth: '10%',
+                    topCompanies: ['Design Studios', 'Advertising Agencies', 'Animation Studios', 'Creative Agencies'],
+                    entryReqs: ['BFA/MFA', 'Portfolio', 'Creative Skills', 'Design Software'],
+                    careerTransitions: ['Advertising', 'Animation', 'Gaming', 'Digital Art'],
+                    locationTier: { tier1: '+35%', tier2: 'Base', tier3: '-25%' },
+                    companySize: { startup: 'Creative Startups +22%', mid: 'Base', large: '+30% benefits' },
+                    benefits: ['Health Insurance', 'Creative Budget', 'Equipment', 'Showcase', 'Bonus'],
+                    steps: [
+                    { r: 'Level 1: Junior Artist / Designer', p: '₹2.5-5 LPA', d: 'Entry Creative', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Artist / Designer', p: '₹6-15 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Artist / Lead Designer', p: '₹20-45 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Art Director / Creative Head', p: '₹60-100 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Chief Creative Officer', p: '₹120-150+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Freelancing': { 
+                    title: 'Freelancing & Gig Economy Ladder', 
+                    range: '₹1-200+ LPA', 
+                    age: '18-70', 
+                    exp: '0-50+ years',
+                    growth: '16%',
+                    topCompanies: ['Upwork', 'Fiverr', 'Freelancer', 'Toptal', '99designs', 'Independent'],
+                    entryReqs: ['Skills Portfolio', 'Online Presence', 'Client Reviews', 'Self-Marketing'],
+                    careerTransitions: ['Full-time Employment', 'Agency', 'Consulting', 'Startup'],
+                    locationTier: { tier1: '+20%', tier2: 'Base', tier3: '-15%' },
+                    companySize: { startup: 'Variable', mid: 'Variable', large: 'Variable' },
+                    benefits: ['Flexibility', 'Work from Anywhere', 'Variable Income', 'Tax Benefits'],
+                    steps: [
+                    { r: 'Level 1: Beginner Freelancer', p: '₹1-3 LPA', d: 'Entry Freelance', exp: '0-1 years', age: '18-25' },
+                    { r: 'Level 2: Established Freelancer', p: '₹5-15 LPA', d: '2-3 Yrs Exp', exp: '2-3 years', age: '25-30' },
+                    { r: 'Level 3: Expert Freelancer', p: '₹20-50 LPA', d: '4-8 Yrs Exp', exp: '4-8 years', age: '30-38' },
+                    { r: 'Level 4: Top Freelancer / Consultant', p: '₹60-120 LPA', d: '8-15 Yrs Exp', exp: '8-15 years', age: '38-48' },
+                    { r: 'Level 5: Freelance Mogul / Agency Owner', p: '₹150-200+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-70' }
+                ]},
+                'Marine': { 
+                    title: 'Marine & Shipping Ladder', 
+                    range: '₹5-120+ LPA', 
+                    age: '18-60', 
+                    exp: '0-35+ years',
+                    growth: '13%',
+                    topCompanies: ['Shipping Corporation', 'MSC', 'Maersk', 'CMA CGM', 'Port Authorities', 'Cochin Shipyard'],
+                    entryReqs: ['B.Tech Marine/B.Sc Nautical', 'DG Shipping', 'Maritime Certifications'],
+                    careerTransitions: ['Port Management', 'Logistics', 'Marine Insurance', 'Ship Building'],
+                    locationTier: { tier1: '+22%', tier2: 'Base', tier3: '-15%' },
+                    companySize: { startup: 'Marine Tech +18%', mid: 'Base', large: '+25% benefits' },
+                    benefits: ['Sea Allowance', 'Health Insurance', 'Travel', 'Accommodation', 'Bonus'],
+                    steps: [
+                    { r: 'Level 1: Deck Cadet / Engine Cadet', p: '₹5-8 LPA', d: 'Entry Marine', exp: '0-1 years', age: '18-25' },
+                    { r: 'Level 2: Third Officer / Engineer', p: '₹10-18 LPA', d: '2-4 Yrs Exp', exp: '2-4 years', age: '25-30' },
+                    { r: 'Level 3: Second Officer / Second Engineer', p: '₹20-40 LPA', d: '5-8 Yrs Exp', exp: '5-8 years', age: '30-35' },
+                    { r: 'Level 4: Chief Officer / Chief Engineer', p: '₹45-80 LPA', d: '9-15 Yrs Exp', exp: '9-15 years', age: '35-45' },
+                    { r: 'Level 5: Captain / Chief Engineer', p: '₹90-120+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Import Export': { 
+                    title: 'Import-Export & Customs Ladder', 
+                    range: '₹3-100+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '11%',
+                    topCompanies: ['DHL', 'FedEx', 'UPS', 'Customs Department', 'Export Houses', 'Trading Companies'],
+                    entryReqs: ['Import-Export Course', 'Customs Broker License', 'International Trade Knowledge'],
+                    careerTransitions: ['Logistics', 'Supply Chain', 'International Business', 'Trade Finance'],
+                    locationTier: { tier1: '+25%', tier2: 'Base', tier3: '-18%' },
+                    companySize: { startup: 'Trade Tech +20%', mid: 'Base', large: '+28% benefits' },
+                    benefits: ['Commission', 'Health Insurance', 'Travel', 'Performance Bonus'],
+                    steps: [
+                    { r: 'Level 1: Import-Export Executive', p: '₹3-6 LPA', d: 'Entry Trade', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Customs Broker / Trade Manager', p: '₹8-15 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Trade Manager', p: '₹18-35 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Director Trade / Regional Head', p: '₹45-75 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: VP International Trade / CEO', p: '₹80-100+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Mining': { 
+                    title: 'Mining & Metals Ladder', 
+                    range: '₹5-110+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '9%',
+                    topCompanies: ['Coal India', 'NMDC', 'Hindustan Zinc', 'Vedanta', 'SAIL', 'Nalco'],
+                    entryReqs: ['B.Tech Mining', 'Mining Certifications', 'Safety Training'],
+                    careerTransitions: ['Metallurgy', 'Geology', 'Environmental', 'Safety Management'],
+                    locationTier: { tier1: '+15%', tier2: 'Base', tier3: '-10%' },
+                    companySize: { startup: 'Mining Tech +12%', mid: 'Base', large: '+20% benefits' },
+                    benefits: ['Field Allowance', 'Health Insurance', 'Housing', 'Safety Bonus'],
+                    steps: [
+                    { r: 'Level 1: Mining Engineer Trainee', p: '₹5-8 LPA', d: 'Entry Mining', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Mining Engineer / Supervisor', p: '₹10-18 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Mining Engineer / Manager', p: '₹22-45 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: General Manager Mining', p: '₹50-85 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Director Mining / CMD', p: '₹90-110+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '48-60' }
+                ]},
+                'Chemical': { 
+                    title: 'Chemical Industry Ladder', 
+                    range: '₹4-130+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '10%',
+                    topCompanies: ['Reliance', 'IOCL', 'BPCL', 'UPL', 'SRF', 'PI Industries'],
+                    entryReqs: ['B.Tech Chemical', 'Chemical Process Knowledge', 'Safety Certifications'],
+                    careerTransitions: ['Pharmaceuticals', 'Petrochemicals', 'Specialty Chemicals', 'R&D'],
+                    locationTier: { tier1: '+18%', tier2: 'Base', tier3: '-12%' },
+                    companySize: { startup: 'Chemical Startups +15%', mid: 'Base', large: '+22% benefits' },
+                    benefits: ['Health Insurance', 'Field Allowance', 'Housing', 'Safety Bonus'],
+                    steps: [
+                    { r: 'Level 1: Chemical Engineer Trainee', p: '₹4-8 LPA', d: 'Entry Chemical', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Process Engineer / Supervisor', p: '₹10-18 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Process Engineer / Manager', p: '₹22-45 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Plant Manager / DGM', p: '₹50-85 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Director / VP Chemical', p: '₹90-130+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '48-60' }
+                ]},
+                'Food Beverage': { 
+                    title: 'Food & Beverage Industry Ladder', 
+                    range: '₹2.5-90+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '10%',
+                    topCompanies: ['Nestle', 'ITC', 'HUL', 'Britannia', 'Amul', 'Parle', 'Coca-Cola'],
+                    entryReqs: ['Food Technology', 'Food Science', 'Culinary Arts', 'Quality Control'],
+                    careerTransitions: ['FMCG', 'Restaurant Chains', 'Food Processing', 'Quality Assurance'],
+                    locationTier: { tier1: '+20%', tier2: 'Base', tier3: '-15%' },
+                    companySize: { startup: 'Food Startups +18%', mid: 'Base', large: '+25% benefits' },
+                    benefits: ['Health Insurance', 'Food Allowance', 'Product Samples', 'Performance Bonus'],
+                    steps: [
+                    { r: 'Level 1: Food Technologist / Quality Analyst', p: '₹2.5-5 LPA', d: 'Entry Food', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Senior Food Technologist / Manager', p: '₹6-15 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Production Manager / Quality Head', p: '₹18-40 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Plant Manager / Director Operations', p: '₹45-75 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: VP Operations / CEO', p: '₹80-90+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Textiles': { 
+                    title: 'Textiles & Apparel Manufacturing Ladder', 
+                    range: '₹2.5-80+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '9%',
+                    topCompanies: ['Arvind', 'Raymond', 'Welspun', 'Trident', 'Grasim', 'Reliance Textiles'],
+                    entryReqs: ['Textile Engineering', 'Fashion Technology', 'Textile Design'],
+                    careerTransitions: ['Fashion Design', 'Retail', 'Export', 'Textile Technology'],
+                    locationTier: { tier1: '+18%', tier2: 'Base', tier3: '-12%' },
+                    companySize: { startup: 'Textile Startups +15%', mid: 'Base', large: '+22% benefits' },
+                    benefits: ['Health Insurance', 'Production Bonus', 'Housing', 'Travel'],
+                    steps: [
+                    { r: 'Level 1: Textile Engineer / Designer', p: '₹2.5-5 LPA', d: 'Entry Textiles', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Senior Designer / Production Manager', p: '₹6-15 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Plant Manager / Design Head', p: '₹18-40 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: General Manager / Director', p: '₹45-70 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: VP Textiles / CEO', p: '₹75-80+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Social Work': { 
+                    title: 'Social Work & NGO Ladder', 
+                    range: '₹2-50+ LPA', 
+                    age: '21-65', 
+                    exp: '0-40+ years',
+                    growth: '9%',
+                    topCompanies: ['UNICEF', 'World Vision', 'Oxfam', 'CRY', 'Goonj', 'NGOs'],
+                    entryReqs: ['BSW/MSW', 'Social Work Experience', 'Community Service'],
+                    careerTransitions: ['Government Social Services', 'International NGOs', 'Corporate CSR', 'Research'],
+                    locationTier: { tier1: '+15%', tier2: 'Base', tier3: '-10%' },
+                    companySize: { startup: 'Social Startups +12%', mid: 'Base', large: '+18% benefits' },
+                    benefits: ['Health Insurance', 'Field Allowance', 'Travel', 'Satisfaction'],
+                    steps: [
+                    { r: 'Level 1: Social Worker / Field Officer', p: '₹2-4 LPA', d: 'Entry Social Work', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Program Coordinator / Manager', p: '₹5-12 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Program Manager / Senior Manager', p: '₹15-30 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Director Programs / Head', p: '₹35-50 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: CEO NGO / Country Director', p: '₹50-80+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-65' }
+                ]},
+                'Veterinary': { 
+                    title: 'Veterinary Sciences Ladder', 
+                    range: '₹4-100+ LPA', 
+                    age: '21-65', 
+                    exp: '0-40+ years',
+                    growth: '10%',
+                    topCompanies: ['Government Veterinary', 'Private Clinics', 'Animal Hospitals', 'Pharma Companies'],
+                    entryReqs: ['BVSc', 'Veterinary License', 'Animal Care Experience'],
+                    careerTransitions: ['Animal Research', 'Pharmaceuticals', 'Poultry', 'Dairy'],
+                    locationTier: { tier1: '+20%', tier2: 'Base', tier3: '-15%' },
+                    companySize: { startup: 'Pet Care Startups +18%', mid: 'Base', large: '+25% benefits' },
+                    benefits: ['Health Insurance', 'Field Allowance', 'Housing', 'Research Grants'],
+                    steps: [
+                    { r: 'Level 1: Veterinary Doctor / Intern', p: '₹4-7 LPA', d: 'Entry Veterinary', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Veterinary Surgeon / Consultant', p: '₹8-18 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Veterinarian / Specialist', p: '₹20-45 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Chief Veterinarian / Director', p: '₹50-85 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Veterinary Director / Research Head', p: '₹90-100+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-65' }
+                ]},
+                'Culinary': { 
+                    title: 'Culinary Arts & Chef Ladder', 
+                    range: '₹2.5-150+ LPA', 
+                    age: '18-60', 
+                    exp: '0-40+ years',
+                    growth: '12%',
+                    topCompanies: ['Taj Hotels', 'Oberoi', 'ITC Hotels', 'Marriott', 'Restaurant Chains', '5-Star Hotels'],
+                    entryReqs: ['Culinary Arts Degree', 'Chef Training', 'Kitchen Experience'],
+                    careerTransitions: ['Hotel Management', 'Restaurant Ownership', 'Food Styling', 'Catering'],
+                    locationTier: { tier1: '+30%', tier2: 'Base', tier3: '-22%' },
+                    companySize: { startup: 'Restaurant Startups +25%', mid: 'Base', large: '+35% benefits' },
+                    benefits: ['Meals', 'Accommodation', 'Tips', 'Health Insurance', 'Travel'],
+                    steps: [
+                    { r: 'Level 1: Commis Chef / Trainee', p: '₹2.5-4 LPA', d: 'Entry Culinary', exp: '0-2 years', age: '18-25' },
+                    { r: 'Level 2: Chef de Partie / Line Cook', p: '₹5-12 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '25-30' },
+                    { r: 'Level 3: Sous Chef / Senior Chef', p: '₹15-35 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Executive Chef / Head Chef', p: '₹45-90 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Master Chef / Restaurant Owner', p: '₹100-150+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Animation': { 
+                    title: 'Animation & VFX Ladder', 
+                    range: '₹3-200+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '16%',
+                    topCompanies: ['Disney', 'Pixar', 'DreamWorks', 'Technicolor', 'MPC', 'DNEG', 'Indian Studios'],
+                    entryReqs: ['Animation Degree', 'Portfolio', '3D Software Skills', 'Creative Talent'],
+                    careerTransitions: ['Gaming', 'Film VFX', 'Advertising', 'AR/VR'],
+                    locationTier: { tier1: '+35%', tier2: 'Base', tier3: '-25%' },
+                    companySize: { startup: 'Animation Startups +28%', mid: 'Base', large: '+40% benefits' },
+                    benefits: ['Health Insurance', 'Creative Budget', 'Equipment', 'Project Bonus'],
+                    steps: [
+                    { r: 'Level 1: Junior Animator / VFX Artist', p: '₹3-6 LPA', d: 'Entry Animation', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Animator / VFX Artist', p: '₹8-18 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Animator / Lead VFX', p: '₹25-55 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Animation Director / VFX Supervisor', p: '₹70-130 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Creative Director / Studio Head', p: '₹150-200+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Actuarial': { 
+                    title: 'Actuarial Science & Risk Management Ladder', 
+                    range: '₹6-180+ LPA', 
+                    age: '22-60', 
+                    exp: '0-35+ years',
+                    growth: '13%',
+                    topCompanies: ['Life Insurance Companies', 'Health Insurance', 'Consulting Firms', 'Banks'],
+                    entryReqs: ['Actuarial Exams', 'Statistics/Mathematics', 'Risk Analysis', 'Insurance Knowledge'],
+                    careerTransitions: ['Insurance', 'Investment Banking', 'Risk Consulting', 'Data Science'],
+                    locationTier: { tier1: '+25%', tier2: 'Base', tier3: '-18%' },
+                    companySize: { startup: 'InsurTech +20%', mid: 'Base', large: '+30% benefits' },
+                    benefits: ['Health Insurance', 'Exam Support', 'Performance Bonus', 'Learning'],
+                    steps: [
+                    { r: 'Level 1: Actuarial Analyst / Trainee', p: '₹6-10 LPA', d: 'Entry Actuarial', exp: '0-2 years', age: '22-26' },
+                    { r: 'Level 2: Actuary / Associate', p: '₹12-25 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Actuary / Manager', p: '₹30-65 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Chief Actuary / Director', p: '₹80-130 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Chief Risk Officer / VP', p: '₹140-180+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Physical Education': { 
+                    title: 'Physical Education & Sports Coaching Ladder', 
+                    range: '₹2.5-60+ LPA', 
+                    age: '21-65', 
+                    exp: '0-40+ years',
+                    growth: '8%',
+                    topCompanies: ['Schools', 'Colleges', 'Sports Authority', 'Fitness Centers', 'Sports Academies'],
+                    entryReqs: ['B.P.Ed/M.P.Ed', 'Sports Certifications', 'Coaching Experience'],
+                    careerTransitions: ['Sports Management', 'Fitness Industry', 'Sports Medicine', 'Athletic Training'],
+                    locationTier: { tier1: '+18%', tier2: 'Base', tier3: '-12%' },
+                    companySize: { startup: 'Fitness Startups +15%', mid: 'Base', large: '+22% benefits' },
+                    benefits: ['Health Insurance', 'Sports Equipment', 'Training', 'Summer Vacations'],
+                    steps: [
+                    { r: 'Level 1: Physical Education Teacher', p: '₹2.5-5 LPA', d: 'Entry PE', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Senior PE Teacher / Coach', p: '₹5-12 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Sports Coordinator / Head Coach', p: '₹15-30 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Sports Director / Principal', p: '₹35-55 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Sports Authority Director', p: '₹55-60+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-65' }
+                ]},
+                'Library': { 
+                    title: 'Library & Information Science Ladder', 
+                    range: '₹2-35+ LPA', 
+                    age: '21-65', 
+                    exp: '0-40+ years',
+                    growth: '6%',
+                    topCompanies: ['Libraries', 'Universities', 'Research Institutes', 'Government Libraries'],
+                    entryReqs: ['BLIS/MLIS', 'Library Science', 'Information Management'],
+                    careerTransitions: ['Information Technology', 'Research', 'Archives', 'Digital Libraries'],
+                    locationTier: { tier1: '+15%', tier2: 'Base', tier3: '-10%' },
+                    companySize: { startup: 'Digital Library Startups +12%', mid: 'Base', large: '+18% benefits' },
+                    benefits: ['Health Insurance', 'Housing', 'Pension', 'Research Access'],
+                    steps: [
+                    { r: 'Level 1: Librarian / Assistant Librarian', p: '₹2-4 LPA', d: 'Entry Library', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Librarian / Information Officer', p: '₹5-10 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Librarian / Manager', p: '₹12-20 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Chief Librarian / Director', p: '₹25-35 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Library Director / Head', p: '₹35-45+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-65' }
+                ]},
+                'Environmental': { 
+                    title: 'Environmental Science & Conservation Ladder', 
+                    range: '₹2.5-80+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '12%',
+                    topCompanies: ['Environmental Consultancies', 'Government', 'NGOs', 'Green Companies'],
+                    entryReqs: ['B.Sc/M.Sc Environmental Science', 'Environmental Certifications', 'Field Experience'],
+                    careerTransitions: ['Green Energy', 'Sustainability', 'ESG', 'Environmental Consulting'],
+                    locationTier: { tier1: '+20%', tier2: 'Base', tier3: '-15%' },
+                    companySize: { startup: 'Green Startups +18%', mid: 'Base', large: '+25% benefits' },
+                    benefits: ['Health Insurance', 'Field Allowance', 'Research Grants', 'Travel'],
+                    steps: [
+                    { r: 'Level 1: Environmental Analyst / Scientist', p: '₹2.5-5 LPA', d: 'Entry Environmental', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Environmental Consultant / Manager', p: '₹6-15 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Consultant / Project Manager', p: '₹18-40 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Environmental Director / Head', p: '₹50-70 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Chief Environmental Officer / VP', p: '₹75-80+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Fisheries': { 
+                    title: 'Fisheries & Aquaculture Ladder', 
+                    range: '₹3-60+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '9%',
+                    topCompanies: ['Fisheries Department', 'Aquaculture Companies', 'Seafood Export', 'Research Institutes'],
+                    entryReqs: ['B.Sc Fisheries', 'Aquaculture Knowledge', 'Field Experience'],
+                    careerTransitions: ['Marine Biology', 'Food Processing', 'Export', 'Research'],
+                    locationTier: { tier1: '+15%', tier2: 'Base', tier3: '-10%' },
+                    companySize: { startup: 'Aquaculture Startups +12%', mid: 'Base', large: '+20% benefits' },
+                    benefits: ['Health Insurance', 'Field Allowance', 'Housing', 'Research Grants'],
+                    steps: [
+                    { r: 'Level 1: Fisheries Officer / Aquaculturist', p: '₹3-5 LPA', d: 'Entry Fisheries', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Senior Fisheries Officer / Manager', p: '₹6-12 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Fisheries Manager / Research Scientist', p: '₹15-30 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Director Fisheries / Head', p: '₹35-50 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Chief Fisheries Officer / VP', p: '₹55-60+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Urban Planning': { 
+                    title: 'Urban Planning & Town Planning Ladder', 
+                    range: '₹3.5-90+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '11%',
+                    topCompanies: ['Government Planning Departments', 'Urban Development Authorities', 'Planning Consultancies', 'Smart City Projects'],
+                    entryReqs: ['B.Plan/M.Plan', 'Urban Planning Certifications', 'GIS Skills'],
+                    careerTransitions: ['Architecture', 'Real Estate', 'Infrastructure', 'Smart Cities'],
+                    locationTier: { tier1: '+25%', tier2: 'Base', tier3: '-18%' },
+                    companySize: { startup: 'Planning Startups +20%', mid: 'Base', large: '+28% benefits' },
+                    benefits: ['Health Insurance', 'Field Allowance', 'Housing', 'Research Grants'],
+                    steps: [
+                    { r: 'Level 1: Junior Planner / Assistant', p: '₹3.5-6 LPA', d: 'Entry Planning', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Urban Planner / Town Planner', p: '₹8-18 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Planner / Manager', p: '₹22-45 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Planning Director / Head', p: '₹55-75 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Chief Planner / VP Planning', p: '₹80-90+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Quantity Surveying': { 
+                    title: 'Quantity Surveying & Cost Management Ladder', 
+                    range: '₹4-100+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '10%',
+                    topCompanies: ['Construction Companies', 'Real Estate Developers', 'Infrastructure Firms', 'Consultancies'],
+                    entryReqs: ['B.Tech Civil + QS Certifications', 'Cost Estimation Skills', 'Project Management'],
+                    careerTransitions: ['Construction Management', 'Project Management', 'Real Estate', 'Infrastructure'],
+                    locationTier: { tier1: '+22%', tier2: 'Base', tier3: '-15%' },
+                    companySize: { startup: 'Construction Startups +18%', mid: 'Base', large: '+25% benefits' },
+                    benefits: ['Health Insurance', 'Field Allowance', 'Project Bonus', 'Travel'],
+                    steps: [
+                    { r: 'Level 1: Quantity Surveyor / Cost Estimator', p: '₹4-8 LPA', d: 'Entry QS', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Senior QS / Cost Manager', p: '₹10-20 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Lead QS / Cost Controller', p: '₹25-50 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: QS Director / Head Cost', p: '₹60-85 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Chief QS / VP Cost Management', p: '₹90-100+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Surveying': { 
+                    title: 'Surveying & Mapping Ladder', 
+                    range: '₹3-70+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '9%',
+                    topCompanies: ['Survey of India', 'Construction Companies', 'Infrastructure Firms', 'GIS Companies'],
+                    entryReqs: ['B.Tech Civil/Diploma', 'Surveying Certifications', 'GIS Skills'],
+                    careerTransitions: ['GIS', 'Construction', 'Infrastructure', 'Urban Planning'],
+                    locationTier: { tier1: '+18%', tier2: 'Base', tier3: '-12%' },
+                    companySize: { startup: 'Survey Startups +15%', mid: 'Base', large: '+22% benefits' },
+                    benefits: ['Health Insurance', 'Field Allowance', 'Travel', 'Equipment'],
+                    steps: [
+                    { r: 'Level 1: Surveyor / Assistant Surveyor', p: '₹3-6 LPA', d: 'Entry Surveying', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Senior Surveyor / Survey Engineer', p: '₹8-15 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Lead Surveyor / Manager', p: '₹18-35 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Survey Director / Head', p: '₹45-60 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Chief Surveyor / VP', p: '₹65-70+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Digital Marketing': { 
+                    title: 'Digital Marketing & Online Advertising Ladder', 
+                    range: '₹3-150+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '17%',
+                    topCompanies: ['Google', 'Meta', 'Amazon Ads', 'Digital Agencies', 'E-commerce', 'Startups'],
+                    entryReqs: ['Digital Marketing Certifications', 'SEO/SEM Skills', 'Social Media Expertise'],
+                    careerTransitions: ['Content Marketing', 'E-commerce', 'Product Management', 'Growth Hacking'],
+                    locationTier: { tier1: '+30%', tier2: 'Base', tier3: '-22%' },
+                    companySize: { startup: 'Digital Startups +25%', mid: 'Base', large: '+35% benefits' },
+                    benefits: ['Health Insurance', 'WFH', 'Learning Budget', 'Performance Bonus'],
+                    steps: [
+                    { r: 'Level 1: Digital Marketing Executive', p: '₹3-6 LPA', d: 'Entry Digital', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Digital Marketing Manager', p: '₹8-18 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Manager / Lead', p: '₹25-55 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Digital Marketing Director', p: '₹70-110 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: CMO / VP Marketing', p: '₹120-150+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Data Analytics': { 
+                    title: 'Data Analytics & Business Intelligence Ladder', 
+                    range: '₹5-200+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '20%',
+                    topCompanies: ['Google', 'Microsoft', 'Amazon', 'Analytics Firms', 'Consulting', 'E-commerce'],
+                    entryReqs: ['Data Analytics Skills', 'SQL, Python, R', 'Tableau/Power BI', 'Statistics'],
+                    careerTransitions: ['Data Science', 'Business Intelligence', 'Product Analytics', 'Consulting'],
+                    locationTier: { tier1: '+28%', tier2: 'Base', tier3: '-20%' },
+                    companySize: { startup: 'Analytics Startups +22%', mid: 'Base', large: '+32% benefits' },
+                    benefits: ['Health Insurance', 'WFH', 'Learning Budget', 'Performance Bonus'],
+                    steps: [
+                    { r: 'Level 1: Data Analyst / BI Analyst', p: '₹5-10 LPA', d: 'Entry Analytics', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Senior Data Analyst / BI Manager', p: '₹12-25 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Lead Analyst / Analytics Manager', p: '₹30-65 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Analytics Director / Head BI', p: '₹80-130 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Chief Data Officer / VP Analytics', p: '₹150-200+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Interior Design': { 
+                    title: 'Interior Design & Space Planning Ladder', 
+                    range: '₹3-120+ LPA', 
+                    age: '21-60', 
+                    exp: '0-40+ years',
+                    growth: '13%',
+                    topCompanies: ['Interior Design Firms', 'Architecture Firms', 'Real Estate', 'Furniture Companies'],
+                    entryReqs: ['B.Des Interior Design', 'NID/UCEED', 'Portfolio', 'CAD Skills'],
+                    careerTransitions: ['Architecture', 'Real Estate', 'Furniture Design', 'Set Design'],
+                    locationTier: { tier1: '+32%', tier2: 'Base', tier3: '-25%' },
+                    companySize: { startup: 'Design Startups +24%', mid: 'Base', large: '+30% benefits' },
+                    benefits: ['Health Insurance', 'Design Budget', 'Travel', 'Project Bonus'],
+                    steps: [
+                    { r: 'Level 1: Junior Interior Designer', p: '₹3-6 LPA', d: 'Entry Interior', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Interior Designer', p: '₹8-18 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Designer / Lead', p: '₹25-55 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Design Director / Head', p: '₹70-100 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Chief Design Officer / Owner', p: '₹110-120+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Jewelry': { 
+                    title: 'Jewelry Design & Gemology Ladder', 
+                    range: '₹3-150+ LPA', 
+                    age: '21-60', 
+                    exp: '0-40+ years',
+                    growth: '12%',
+                    topCompanies: ['Tanishq', 'Kalyan Jewellers', 'Malabar Gold', 'PC Jeweller', 'Gemological Labs'],
+                    entryReqs: ['Jewelry Design Degree', 'Gemology Certifications', 'NIFT', 'Portfolio'],
+                    careerTransitions: ['Fashion', 'Retail', 'Export', 'Gem Trading'],
+                    locationTier: { tier1: '+35%', tier2: 'Base', tier3: '-28%' },
+                    companySize: { startup: 'Jewelry Startups +28%', mid: 'Base', large: '+38% benefits' },
+                    benefits: ['Health Insurance', 'Design Budget', 'Commission', 'Product Discounts'],
+                    steps: [
+                    { r: 'Level 1: Junior Jewelry Designer', p: '₹3-6 LPA', d: 'Entry Jewelry', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Jewelry Designer / Gemologist', p: '₹8-20 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Designer / Lead', p: '₹30-65 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Design Director / Head', p: '₹80-120 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Chief Designer / Business Owner', p: '₹130-150+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Forensic': { 
+                    title: 'Forensic Science & Crime Investigation Ladder', 
+                    range: '₹3-80+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '14%',
+                    topCompanies: ['CBI', 'Forensic Labs', 'Police Departments', 'Private Labs', 'Research Institutes'],
+                    entryReqs: ['B.Sc/M.Sc Forensic Science', 'Forensic Certifications', 'Lab Skills'],
+                    careerTransitions: ['Criminal Investigation', 'Research', 'Academia', 'Private Investigation'],
+                    locationTier: { tier1: '+22%', tier2: 'Base', tier3: '-15%' },
+                    companySize: { startup: 'Forensic Startups +18%', mid: 'Base', large: '+25% benefits' },
+                    benefits: ['Health Insurance', 'Field Allowance', 'Research Grants', 'Security'],
+                    steps: [
+                    { r: 'Level 1: Forensic Scientist / Analyst', p: '₹3-6 LPA', d: 'Entry Forensic', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Senior Forensic Scientist', p: '₹8-18 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Lead Forensic Scientist / Manager', p: '₹22-45 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Forensic Director / Head', p: '₹55-70 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Chief Forensic Officer / VP', p: '₹75-80+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Performing Arts': { 
+                    title: 'Performing Arts & Entertainment Ladder', 
+                    range: '₹2-300+ LPA', 
+                    age: '18-70', 
+                    exp: '0-50+ years',
+                    growth: '11%',
+                    topCompanies: ['Theater Companies', 'Film Industry', 'TV Channels', 'Production Houses', 'Cultural Organizations'],
+                    entryReqs: ['BPA/MPA', 'Talent', 'Portfolio', 'Performance Experience'],
+                    careerTransitions: ['Film', 'TV', 'Theater', 'Teaching', 'Direction'],
+                    locationTier: { tier1: '+45%', tier2: 'Base', tier3: '-35%' },
+                    companySize: { startup: 'Independent + Variable', mid: 'Base', large: '+50% benefits' },
+                    benefits: ['Performance Fees', 'Royalties', 'Travel', 'Variable Income'],
+                    steps: [
+                    { r: 'Level 1: Performer / Actor (Starting)', p: '₹2-5 LPA', d: 'Entry Performing', exp: '0-2 years', age: '18-25' },
+                    { r: 'Level 2: Established Performer / Actor', p: '₹8-25 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '25-30' },
+                    { r: 'Level 3: Renowned Performer / Lead Actor', p: '₹40-100 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Star Performer / Director', p: '₹150-250 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Superstar / Legend', p: '₹250-300+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-70' }
+                ]},
+                'Forestry': { 
+                    title: 'Forestry & Forest Management Ladder', 
+                    range: '₹3-55+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '9%',
+                    topCompanies: ['Forest Department', 'Wildlife Conservation', 'Research Institutes', 'NGOs'],
+                    entryReqs: ['B.Sc Forestry', 'Forest Management', 'Wildlife Knowledge'],
+                    careerTransitions: ['Wildlife Conservation', 'Environmental', 'Research', 'Ecotourism'],
+                    locationTier: { tier1: '+15%', tier2: 'Base', tier3: '-10%' },
+                    companySize: { startup: 'Conservation Startups +12%', mid: 'Base', large: '+20% benefits' },
+                    benefits: ['Health Insurance', 'Field Allowance', 'Housing', 'Research Grants'],
+                    steps: [
+                    { r: 'Level 1: Forest Guard / Ranger', p: '₹3-5 LPA', d: 'Entry Forestry', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Forest Officer / Manager', p: '₹6-12 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Forest Officer / Manager', p: '₹15-30 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Forest Director / Head', p: '₹35-45 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Chief Conservator / Director', p: '₹50-55+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Horticulture': { 
+                    title: 'Horticulture & Plant Sciences Ladder', 
+                    range: '₹3-50+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '10%',
+                    topCompanies: ['Horticulture Department', 'Nurseries', 'Landscaping', 'Agricultural Companies'],
+                    entryReqs: ['B.Sc Horticulture', 'Plant Science', 'Landscaping Skills'],
+                    careerTransitions: ['Agriculture', 'Landscaping', 'Research', 'Export'],
+                    locationTier: { tier1: '+18%', tier2: 'Base', tier3: '-12%' },
+                    companySize: { startup: 'AgriTech +15%', mid: 'Base', large: '+22% benefits' },
+                    benefits: ['Health Insurance', 'Field Allowance', 'Housing', 'Research Grants'],
+                    steps: [
+                    { r: 'Level 1: Horticulturist / Assistant', p: '₹3-5 LPA', d: 'Entry Horticulture', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Senior Horticulturist / Manager', p: '₹6-15 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Horticulture Manager / Lead', p: '₹18-35 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Horticulture Director / Head', p: '₹40-45 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Chief Horticulturist / VP', p: '₹48-50+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Home Science': { 
+                    title: 'Home Science & Human Development Ladder', 
+                    range: '₹2.5-45+ LPA', 
+                    age: '21-60', 
+                    exp: '0-35+ years',
+                    growth: '8%',
+                    topCompanies: ['Food Companies', 'Textile Companies', 'NGOs', 'Research Institutes'],
+                    entryReqs: ['B.Sc Home Science', 'Nutrition', 'Textile Knowledge'],
+                    careerTransitions: ['Nutrition', 'Textiles', 'Food Science', 'Social Work'],
+                    locationTier: { tier1: '+15%', tier2: 'Base', tier3: '-10%' },
+                    companySize: { startup: 'Food Startups +12%', mid: 'Base', large: '+20% benefits' },
+                    benefits: ['Health Insurance', 'Field Allowance', 'Research Grants'],
+                    steps: [
+                    { r: 'Level 1: Home Science Graduate / Assistant', p: '₹2.5-4 LPA', d: 'Entry Home Science', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Nutritionist / Textile Specialist', p: '₹5-12 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Specialist / Manager', p: '₹15-30 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Director / Head', p: '₹35-40 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Chief Officer / VP', p: '₹42-45+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Content Creation': { 
+                    title: 'Content Creation & Influencer Ladder', 
+                    range: '₹2-500+ LPA', 
+                    age: '18-70', 
+                    exp: '0-50+ years',
+                    growth: '18%',
+                    topCompanies: ['YouTube', 'Instagram', 'TikTok', 'Brands', 'Media Companies', 'Independent'],
+                    entryReqs: ['Content Creation Skills', 'Social Media', 'Video Production', 'Creativity'],
+                    careerTransitions: ['Digital Marketing', 'Media', 'Advertising', 'Entrepreneurship'],
+                    locationTier: { tier1: '+40%', tier2: 'Base', tier3: '-30%' },
+                    companySize: { startup: 'Variable + Brand Deals', mid: 'Base', large: '+50% benefits' },
+                    benefits: ['Brand Deals', 'Ad Revenue', 'Sponsorships', 'Variable Income'],
+                    steps: [
+                    { r: 'Level 1: Content Creator / Beginner', p: '₹2-5 LPA', d: 'Entry Content', exp: '0-1 years', age: '18-25' },
+                    { r: 'Level 2: Established Creator / Influencer', p: '₹8-30 LPA', d: '2-3 Yrs Exp', exp: '2-3 years', age: '25-30' },
+                    { r: 'Level 3: Popular Creator / Influencer', p: '₹40-120 LPA', d: '4-8 Yrs Exp', exp: '4-8 years', age: '30-38' },
+                    { r: 'Level 4: Top Creator / Mega Influencer', p: '₹150-300 LPA', d: '8-15 Yrs Exp', exp: '8-15 years', age: '38-48' },
+                    { r: 'Level 5: Celebrity Creator / Media Mogul', p: '₹350-500+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-70' }
                 ]}
             }
         };
@@ -382,13 +1808,20 @@
             }
 
             courses.forEach(course => {
+                const entryReqHtml = course.entryReq ? `<p class="text-[9px] text-slate-500 mt-1"><i class="fas fa-graduation-cap mr-1"></i><strong>Entry:</strong> ${course.entryReq}</p>` : '';
+                const skillsHtml = course.skills ? `<p class="text-[9px] text-slate-500 mt-1"><i class="fas fa-tools mr-1"></i><strong>Skills:</strong> ${course.skills}</p>` : '';
+                const growthHtml = course.growth ? `<span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[9px] font-semibold"><i class="fas fa-chart-line mr-1"></i>${course.growth} Growth</span>` : '';
+                
                 content.innerHTML += `
-                    <button onclick="selectCourse('${course.sector}')" class="flex-1 min-w-[200px] p-5 rounded-xl border-2 bg-slate-50 text-left hover:border-indigo-400 transition-all sector-card">
+                    <button onclick="selectCourse('${course.sector}')" class="flex-1 min-w-[280px] p-5 rounded-xl border-2 bg-slate-50 text-left hover:border-indigo-400 transition-all sector-card">
                         <h5 class="font-bold text-slate-800 text-lg">${course.name}</h5>
                         <p class="text-[9px] text-slate-400 mt-1">${course.roles}</p>
-                        <div class="mt-2 flex gap-2 text-[9px]">
-                            <span class="bg-indigo-100 text-indigo-700 px-2 py-1 rounded">${course.entry}</span>
-                            <span class="bg-slate-200 text-slate-700 px-2 py-1 rounded">Age: ${course.age}</span>
+                        ${entryReqHtml}
+                        ${skillsHtml}
+                        <div class="mt-3 flex gap-2 flex-wrap text-[9px]">
+                            <span class="bg-indigo-100 text-indigo-700 px-2 py-1 rounded font-semibold">${course.entry}</span>
+                            <span class="bg-slate-200 text-slate-700 px-2 py-1 rounded font-semibold">Age: ${course.age}</span>
+                            ${growthHtml}
                         </div>
                     </button>
                 `;
@@ -426,7 +1859,7 @@
         function showHierarchy(sector) {
             const data = matrix.hierarchies[sector];
             if(!data) {
-                alert("Comprehensive hierarchy for this sector is being populated. Available sectors: IT, Banking, Healthcare, Defense, Manufacturing, Education, Legal, Media, FMCG, Telecom, Real Estate, Supply Chain, Hospitality, Agriculture, Retail, Research, PSU.");
+                alert("Comprehensive hierarchy for this sector is being populated. Available sectors: IT, Banking, Healthcare, Defense, Manufacturing, Education, Legal, Media, FMCG, Telecom, Real Estate, Supply Chain, Hospitality, Agriculture, Retail, Research, PSU, Government, Insurance, Cybersecurity, FinTech, Green Energy, Semiconductor, Aviation, Railways, Police, SSC, Consulting, HR, Architecture, Energy, Fashion, Music, Film, Sports, Event Management, Travel, Creative, Freelancing, Marine, Import Export, Mining, Chemical, Food Beverage, Textiles, Social Work, Veterinary, Culinary, Animation, Actuarial, Physical Education, Library, Environmental, Fisheries, Urban Planning, Quantity Surveying, Surveying, Digital Marketing, Data Analytics, Interior Design, Jewelry, Forensic, Performing Arts, Forestry, Horticulture, Home Science, Content Creation.");
                 return;
             }
 
@@ -435,14 +1868,82 @@
             document.getElementById('h-salary').innerText = `LPA: ${data.range}`;
             document.getElementById('h-age').innerText = `Age: ${data.age}`;
             document.getElementById('h-exp').innerText = `Exp: ${data.exp}`;
+            document.getElementById('h-growth').innerText = `Growth: ${data.growth || 'N/A'}`;
+            
+            // Update sector overview
+            const topCompaniesEl = document.getElementById('top-companies');
+            if (data.topCompanies && topCompaniesEl) {
+                topCompaniesEl.innerHTML = data.topCompanies.map(c => 
+                    `<span class="bg-indigo-100 text-indigo-700 px-2 py-1 rounded text-[10px] font-semibold">${c}</span>`
+                ).join('');
+            }
+            
+            const entryReqsEl = document.getElementById('entry-reqs');
+            if (data.entryReqs && entryReqsEl) {
+                entryReqsEl.innerHTML = data.entryReqs.map(r => 
+                    `<span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[10px] font-semibold">${r}</span>`
+                ).join('');
+            }
+            
+            const careerTransitionsEl = document.getElementById('career-transitions');
+            if (data.careerTransitions && careerTransitionsEl) {
+                careerTransitionsEl.innerHTML = data.careerTransitions.map(t => 
+                    `<span class="bg-purple-100 text-purple-700 px-2 py-1 rounded text-[10px] font-semibold">${t}</span>`
+                ).join('');
+            }
             
             const list = document.getElementById('h-list');
             list.innerHTML = '';
             
             data.steps.forEach((s, index) => {
+                const skillsHtml = s.skills ? s.skills.map(skill => 
+                    `<span class="bg-blue-50 text-blue-700 px-2 py-1 rounded text-[9px]">${skill}</span>`
+                ).join('') : '';
+                
+                const certsHtml = s.certs ? s.certs.map(cert => 
+                    `<span class="bg-yellow-50 text-yellow-700 px-2 py-1 rounded text-[9px]">${cert}</span>`
+                ).join('') : '';
+                
+                const locationHtml = s.location ? `
+                    <div class="mt-3 p-3 bg-slate-50 rounded-lg">
+                        <p class="text-[9px] font-bold text-slate-600 mb-2">Location Variations:</p>
+                        <div class="flex gap-2 flex-wrap text-[9px]">
+                            <span class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded">Tier-1: ${s.location.tier1}</span>
+                            <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded">Tier-2: ${s.location.tier2 || s.p}</span>
+                            <span class="bg-orange-100 text-orange-700 px-2 py-1 rounded">Tier-3: ${s.location.tier3}</span>
+                        </div>
+                    </div>
+                ` : '';
+                
+                const companyHtml = s.company ? `
+                    <div class="mt-3 p-3 bg-slate-50 rounded-lg">
+                        <p class="text-[9px] font-bold text-slate-600 mb-2">Company Size:</p>
+                        <div class="flex gap-2 flex-wrap text-[9px]">
+                            <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded">Startup: ${s.company.startup}</span>
+                            <span class="bg-indigo-100 text-indigo-700 px-2 py-1 rounded">Mid-Size: ${s.company.mid || s.p}</span>
+                            <span class="bg-teal-100 text-teal-700 px-2 py-1 rounded">Large: ${s.company.large}</span>
+                        </div>
+                    </div>
+                ` : '';
+                
+                const benefitsHtml = s.benefits ? `
+                    <div class="mt-3 p-3 bg-green-50 rounded-lg">
+                        <p class="text-[9px] font-bold text-green-700 mb-2">Benefits & Perks:</p>
+                        <div class="flex gap-2 flex-wrap text-[9px]">
+                            ${s.benefits.map(b => `<span class="bg-green-100 text-green-700 px-2 py-1 rounded">${b}</span>`).join('')}
+                        </div>
+                    </div>
+                ` : '';
+                
+                const workArrangementHtml = s.workArrangement ? `
+                    <span class="bg-cyan-100 text-cyan-700 px-2 py-1 rounded text-[9px] font-semibold">
+                        <i class="fas fa-laptop-house mr-1"></i>${s.workArrangement}
+                    </span>
+                ` : '';
+                
                 list.innerHTML += `
                     <div class="hierarchy-step bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all">
-                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
                             <div class="flex-1">
                                 <div class="flex items-center gap-3 mb-2">
                                     <span class="bg-indigo-600 text-white text-xs font-black px-3 py-1 rounded-full">Level ${index + 1}</span>
@@ -452,10 +1953,29 @@
                                     <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest bg-slate-100 px-2 py-1 rounded">${s.d}</p>
                                     <p class="text-[10px] text-slate-500 font-medium bg-blue-50 px-2 py-1 rounded">Exp: ${s.exp}</p>
                                     <p class="text-[10px] text-slate-500 font-medium bg-green-50 px-2 py-1 rounded">Age: ${s.age}</p>
+                                    ${workArrangementHtml}
                                 </div>
                             </div>
                             <span class="bg-indigo-50 text-indigo-700 px-4 py-2 rounded-lg text-sm font-black whitespace-nowrap">${s.p}</span>
                         </div>
+                        
+                        ${skillsHtml ? `
+                            <div class="mt-3 p-3 bg-blue-50 rounded-lg">
+                                <p class="text-[9px] font-bold text-blue-700 mb-2"><i class="fas fa-code mr-1"></i>Key Skills:</p>
+                                <div class="flex gap-2 flex-wrap">${skillsHtml}</div>
+                            </div>
+                        ` : ''}
+                        
+                        ${certsHtml ? `
+                            <div class="mt-3 p-3 bg-yellow-50 rounded-lg">
+                                <p class="text-[9px] font-bold text-yellow-700 mb-2"><i class="fas fa-certificate mr-1"></i>Certifications:</p>
+                                <div class="flex gap-2 flex-wrap">${certsHtml}</div>
+                            </div>
+                        ` : ''}
+                        
+                        ${locationHtml}
+                        ${companyHtml}
+                        ${benefitsHtml}
                     </div>
                 `;
             });
