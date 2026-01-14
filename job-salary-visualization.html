@@ -3,15 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Omni-Career 2026: The Everything Dashboard</title>
+    <title>Omni-Career 2026: Complete Job Market Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
         .custom-scroll::-webkit-scrollbar-thumb { background: #4f46e5; border-radius: 10px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
         .branch-active { border-color: #4f46e5 !important; background-color: #f5f3ff !important; box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.1); }
         .hierarchy-step { animation: fadeIn 0.4s ease-in-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+        .sector-card:hover { transform: translateY(-2px); transition: all 0.3s; }
+        .filter-btn.active { background-color: #4f46e5; color: white; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900">
@@ -23,6 +26,7 @@
             <div class="hidden md:flex gap-6 text-[10px] font-bold uppercase tracking-widest text-slate-400">
                 <span class="text-green-400">9% Market Hike Active</span>
                 <span class="text-indigo-400">8th CPC Ready</span>
+                <span class="text-yellow-400">17+ Sectors Covered</span>
             </div>
         </div>
     </nav>
@@ -31,24 +35,37 @@
 
         <!-- PART 1: THE NESTED BRANCHING ENGINE -->
         <section class="bg-white rounded-3xl shadow-xl p-8 border border-slate-100">
-            <h2 class="text-3xl font-black mb-8"><span class="text-indigo-600">Step 1:</span> Choose Your Starting Point</h2>
+            <h2 class="text-3xl font-black mb-8"><span class="text-indigo-600">Step 1:</span> Choose Your Education Level</h2>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
-                <button onclick="setBase('10th')" id="btn-10th" class="p-6 rounded-2xl border-2 border-slate-200 text-left hover:border-indigo-400 transition-all">
-                    <h4 class="font-bold text-xl">After 10th Standard</h4>
-                    <p class="text-xs text-slate-500 mt-1">Vocational, Diploma, or Junior College</p>
+                <button onclick="setBase('10th')" id="btn-10th" class="p-6 rounded-2xl border-2 border-slate-200 text-left hover:border-indigo-400 transition-all sector-card">
+                    <h4 class="font-bold text-xl"><i class="fas fa-graduation-cap mr-2 text-indigo-600"></i>After 10th Standard</h4>
+                    <p class="text-xs text-slate-500 mt-1">ITI (2 years) or Polytechnic Diploma (3 years)</p>
+                    <p class="text-[10px] text-indigo-600 mt-2 font-semibold">→ Manufacturing, PSU, Government Jobs</p>
                 </button>
-                <button onclick="setBase('12th')" id="btn-12th" class="p-6 rounded-2xl border-2 border-slate-200 text-left hover:border-indigo-400 transition-all">
-                    <h4 class="font-bold text-xl">After 12th Standard</h4>
-                    <p class="text-xs text-slate-500 mt-1">Science, Commerce, or Arts Bachelor Paths</p>
+                <button onclick="setBase('12th')" id="btn-12th" class="p-6 rounded-2xl border-2 border-slate-200 text-left hover:border-indigo-400 transition-all sector-card">
+                    <h4 class="font-bold text-xl"><i class="fas fa-book mr-2 text-indigo-600"></i>After 12th Standard</h4>
+                    <p class="text-xs text-slate-500 mt-1">Science (PCM/PCB), Commerce, or Arts Stream</p>
+                    <p class="text-[10px] text-indigo-600 mt-2 font-semibold">→ Engineering, Medical, Banking, Law, Media</p>
                 </button>
             </div>
 
-            <!-- Nested Branch Container -->
-            <div id="branch-container" class="hidden border-t pt-8 space-y-8">
-                <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Step 2: Follow the Branch</h3>
-                <div id="branch-content" class="flex flex-wrap gap-4">
-                    <!-- Dynamic Branches -->
+            <!-- Step 2: Stream Selection (for 12th) -->
+            <div id="stream-container" class="hidden border-t pt-8 space-y-8">
+                <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">Step 2: Choose Your Stream</h3>
+                <div id="stream-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Dynamic Streams -->
+                </div>
+            </div>
+
+            <!-- Step 3: Course/Degree Selection -->
+            <div id="course-container" class="hidden border-t pt-8 space-y-8">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Step 3: Choose Your Course/Degree</h3>
+                    <input type="text" id="course-search" placeholder="Search courses..." class="px-4 py-2 border border-slate-300 rounded-lg text-sm w-64" onkeyup="filterCourses()">
+                </div>
+                <div id="course-content" class="flex flex-wrap gap-4">
+                    <!-- Dynamic Courses -->
                 </div>
             </div>
 
@@ -59,9 +76,10 @@
                         <h3 id="h-title" class="text-2xl font-black text-slate-800 italic">Sector Ladder</h3>
                         <p id="h-sub" class="text-sm text-slate-500 font-medium">End-to-End Designation Hierarchy</p>
                     </div>
-                    <div class="flex gap-2">
+                    <div class="flex gap-2 flex-wrap">
                         <span id="h-salary" class="bg-indigo-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold">LPA: 0-0</span>
                         <span id="h-age" class="bg-slate-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold">Age: 0-0</span>
+                        <span id="h-exp" class="bg-green-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold">Exp: 0-0</span>
                     </div>
                 </div>
                 
@@ -71,32 +89,58 @@
             </div>
         </section>
 
-        <!-- PART 2: THE 21 SECTOR MASTER MATRIX (2026) -->
+        <!-- PART 2: THE COMPLETE SECTOR MASTER MATRIX (2026) -->
         <section class="bg-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-slate-800">
-            <div class="p-8 border-b border-slate-800 flex justify-between items-center">
-                <h2 class="text-white text-xl font-black">All-Sector Comparison Matrix</h2>
-                <span class="text-indigo-400 text-[10px] font-bold">DATA VERIFIED JAN 2026</span>
+            <div class="p-8 border-b border-slate-800">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-white text-2xl font-black">Complete Sector Comparison Matrix (17+ Sectors)</h2>
+                    <span class="text-indigo-400 text-[10px] font-bold">DATA VERIFIED JAN 2026</span>
+                </div>
+                <div class="flex gap-2 flex-wrap mt-4">
+                    <button onclick="filterSectors('all')" class="filter-btn active px-4 py-2 rounded-lg text-xs font-bold bg-slate-700 text-white hover:bg-indigo-600 transition">All Sectors</button>
+                    <button onclick="filterSectors('tech')" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-slate-700 text-white hover:bg-indigo-600 transition">Tech</button>
+                    <button onclick="filterSectors('govt')" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-slate-700 text-white hover:bg-indigo-600 transition">Government</button>
+                    <button onclick="filterSectors('finance')" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-slate-700 text-white hover:bg-indigo-600 transition">Finance</button>
+                    <button onclick="filterSectors('healthcare')" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-slate-700 text-white hover:bg-indigo-600 transition">Healthcare</button>
+                    <button onclick="filterSectors('manufacturing')" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-slate-700 text-white hover:bg-indigo-600 transition">Manufacturing</button>
+                </div>
             </div>
             <div class="overflow-x-auto custom-scroll">
-                <table class="w-full text-left text-sm text-slate-400">
+                <table class="w-full text-left text-sm text-slate-400" id="sector-table">
                     <thead>
                         <tr class="bg-slate-800/50 text-[10px] font-black uppercase tracking-widest">
-                            <th class="p-6">Sector Domain</th>
+                            <th class="p-6 sticky left-0 bg-slate-800/50 z-10">Sector Domain</th>
                             <th class="p-6">Entry (LPA)</th>
                             <th class="p-6">Mid (LPA)</th>
+                            <th class="p-6">Senior (LPA)</th>
                             <th class="p-6">Executive (LPA)</th>
                             <th class="p-6">2026 Driver</th>
+                            <th class="p-6">Age Entry</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-800/50">
-                        <tr><td class="p-6 font-bold text-white">IT & High-Tech</td><td class="p-6">6-12</td><td class="p-6">18-35</td><td class="p-6">80-300+</td><td class="p-6">AI/ML Shift</td></tr>
-                        <tr><td class="p-6 font-bold text-white">Govt (IAS/IPS)</td><td class="p-6">11-13</td><td class="p-6">22-28</td><td class="p-6">30-36</td><td class="p-6">8th Pay Comm</td></tr>
-                        <tr><td class="p-6 font-bold text-white">Banking & Fintech</td><td class="p-6">8-13</td><td class="p-6">15-30</td><td class="p-6">80-150+</td><td class="p-6">Risk Analytics</td></tr>
-                        <tr><td class="p-6 font-bold text-white">Healthcare Spec.</td><td class="p-6">15-30</td><td class="p-6">40-80</td><td class="p-6">80-200+</td><td class="p-6">Super Speciality</td></tr>
-                        <tr><td class="p-6 font-bold text-white">Automotive & Mfg</td><td class="p-6">3.5-6.5</td><td class="p-6">15-25</td><td class="p-6">50-120</td><td class="p-6">9.5% Growth</td></tr>
-                        <tr><td class="p-6 font-bold text-white">Aviation (Pilots)</td><td class="p-6">12-20</td><td class="p-6">35-60</td><td class="p-6">80-150+</td><td class="p-6">Fleet Expansion</td></tr>
-                        <tr><td class="p-6 font-bold text-white">NGO & Non-Profit</td><td class="p-6">3-8</td><td class="p-6">12-22</td><td class="p-6">25-50+</td><td class="p-6">Global Grants</td></tr>
-                        <tr><td class="p-6 font-bold text-white">PSU (Maharatna)</td><td class="p-6">8-14</td><td class="p-6">20-40</td><td class="p-6">40-100+</td><td class="p-6">Industrial Power</td></tr>
+                        <tr data-category="tech" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">IT & High-Tech</td><td class="p-6">6-12</td><td class="p-6">18-35</td><td class="p-6">35-80</td><td class="p-6">80-300+</td><td class="p-6">AI/ML Shift</td><td class="p-6">20-25</td></tr>
+                        <tr data-category="govt" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">Govt (IAS/IPS)</td><td class="p-6">11-13</td><td class="p-6">22-28</td><td class="p-6">28-35</td><td class="p-6">30-36</td><td class="p-6">8th Pay Comm</td><td class="p-6">21-32</td></tr>
+                        <tr data-category="finance" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">Banking & Fintech</td><td class="p-6">8-13</td><td class="p-6">15-30</td><td class="p-6">30-50</td><td class="p-6">80-150+</td><td class="p-6">Risk Analytics</td><td class="p-6">21-30</td></tr>
+                        <tr data-category="healthcare" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">Healthcare Spec.</td><td class="p-6">15-30</td><td class="p-6">40-80</td><td class="p-6">80-150</td><td class="p-6">150-200+</td><td class="p-6">Super Speciality</td><td class="p-6">24-27</td></tr>
+                        <tr data-category="manufacturing" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">Automotive & Mfg</td><td class="p-6">3.5-6.5</td><td class="p-6">15-25</td><td class="p-6">28-50</td><td class="p-6">55-130+</td><td class="p-6">9.5% Growth</td><td class="p-6">21-25</td></tr>
+                        <tr data-category="tech" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">Aviation (Pilots)</td><td class="p-6">12-20</td><td class="p-6">35-60</td><td class="p-6">60-80</td><td class="p-6">80-150+</td><td class="p-6">Fleet Expansion</td><td class="p-6">18-24</td></tr>
+                        <tr data-category="govt" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">NGO & Non-Profit</td><td class="p-6">3-8</td><td class="p-6">12-22</td><td class="p-6">22-35</td><td class="p-6">35-50+</td><td class="p-6">Global Grants</td><td class="p-6">21-30</td></tr>
+                        <tr data-category="govt" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">PSU (Maharatna)</td><td class="p-6">8-14</td><td class="p-6">20-40</td><td class="p-6">40-70</td><td class="p-6">70-100+</td><td class="p-6">Industrial Power</td><td class="p-6">21-30</td></tr>
+                        <tr data-category="govt" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">Defense (Armed Forces)</td><td class="p-6">10-14</td><td class="p-6">18-25</td><td class="p-6">25-32</td><td class="p-6">32-36</td><td class="p-6">NDA/CDS Entry</td><td class="p-6">16.5-24</td></tr>
+                        <tr data-category="tech" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">Scientific Research (ISRO/DRDO)</td><td class="p-6">9-12</td><td class="p-6">15-25</td><td class="p-6">25-30</td><td class="p-6">28-35</td><td class="p-6">Space/Defense R&D</td><td class="p-6">28-35</td></tr>
+                        <tr data-category="manufacturing" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">FMCG & Pharma</td><td class="p-6">4-8</td><td class="p-6">12-20</td><td class="p-6">28-45</td><td class="p-6">45-150+</td><td class="p-6">Rural Market Growth</td><td class="p-6">21-25</td></tr>
+                        <tr data-category="tech" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">Telecom & 5G</td><td class="p-6">3-5.5</td><td class="p-6">17-35</td><td class="p-6">45-70</td><td class="p-6">68-400+</td><td class="p-6">5G Expansion</td><td class="p-6">21-26</td></tr>
+                        <tr data-category="manufacturing" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">Power, Energy, Oil & Gas</td><td class="p-6">4.5-9</td><td class="p-6">19-35</td><td class="p-6">40-78</td><td class="p-6">80-500+</td><td class="p-6">Energy Transition</td><td class="p-6">22-25</td></tr>
+                        <tr data-category="finance" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">Retail & E-Commerce</td><td class="p-6">1.5-3</td><td class="p-6">10-20</td><td class="p-6">35-55</td><td class="p-6">45-200+</td><td class="p-6">Digital Commerce</td><td class="p-6">20-25</td></tr>
+                        <tr data-category="healthcare" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">Hospitality & Tourism</td><td class="p-6">1.8-4</td><td class="p-6">10-15</td><td class="p-6">28-45</td><td class="p-6">50-300+</td><td class="p-6">Luxury Hotels</td><td class="p-6">18-22</td></tr>
+                        <tr data-category="finance" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">Supply Chain & Logistics</td><td class="p-6">3.5-5</td><td class="p-6">10-15</td><td class="p-6">18-25</td><td class="p-6">25-100+</td><td class="p-6">E-commerce Boom</td><td class="p-6">21-24</td></tr>
+                        <tr data-category="govt" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">Education (Teachers/Professors)</td><td class="p-6">3-8</td><td class="p-6">10-18</td><td class="p-6">18-28</td><td class="p-6">25-50+</td><td class="p-6">EdTech Growth</td><td class="p-6">23-27</td></tr>
+                        <tr data-category="finance" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">Legal & Law Firms</td><td class="p-6">6-10</td><td class="p-6">15-25</td><td class="p-6">40-70</td><td class="p-6">50-1000+</td><td class="p-6">Corporate Law</td><td class="p-6">23-50+</td></tr>
+                        <tr data-category="finance" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">Real Estate & Property</td><td class="p-6">4-7</td><td class="p-6">16-30</td><td class="p-6">45-80</td><td class="p-6">80-500+</td><td class="p-6">8-10% Growth</td><td class="p-6">25-45+</td></tr>
+                        <tr data-category="tech" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">Media & Entertainment</td><td class="p-6">3-6</td><td class="p-6">10-25</td><td class="p-6">35-70</td><td class="p-6">80-300+</td><td class="p-6">Digital Content</td><td class="p-6">21-55</td></tr>
+                        <tr data-category="govt" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">Agriculture & Agribusiness</td><td class="p-6">2.4-4.2</td><td class="p-6">8-12</td><td class="p-6">12-20</td><td class="p-6">20-150+</td><td class="p-6">Agri-Tech</td><td class="p-6">22-25</td></tr>
+                        <tr data-category="finance" class="sector-row"><td class="p-6 font-bold text-white sticky left-0 bg-slate-900 z-10">Insurance</td><td class="p-6">4-8</td><td class="p-6">12-20</td><td class="p-6">25-40</td><td class="p-6">40-100+</td><td class="p-6">Digital Insurance</td><td class="p-6">21-30</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -106,96 +150,347 @@
 
     <!-- Footer -->
     <footer class="p-16 text-center text-slate-400 text-[10px] font-bold uppercase tracking-[0.4em]">
-        Omni-Career Database 2026 | Sourced via Aon, Mercer, UPSC, & 8th CPC Projections
+        Omni-Career Database 2026 | Sourced via Aon, Mercer, UPSC, & 8th CPC Projections | 17+ Sectors | 200+ Roles
     </footer>
 
     <script>
         const matrix = {
-            '10th': [
-                { id: 'ITI', name: 'ITI Trade Skills', branch: 'Vocational', roles: 'Electrician, Mechanic, Welder', sector: 'Manufacturing' },
-                { id: 'DIPLOMA', name: 'Polytechnic Diploma', branch: 'Technical', roles: 'Junior Engineer, CAD Designer', sector: 'Automotive' }
-            ],
-            '12th': [
-                { id: 'PCM', name: 'Science (PCM)', branch: 'Degree', roles: 'SDE, Architect, Data Scientist', sector: 'IT' },
-                { id: 'PCB', name: 'Science (PCB)', branch: 'Degree', roles: 'Doctor, Nurse, Pharmacist', sector: 'Healthcare' },
-                { id: 'COMM', name: 'Commerce', branch: 'Degree', roles: 'IB, CA, Banker, HR', sector: 'Banking' },
-                { id: 'ARTS', name: 'Arts / Design', branch: 'Degree', roles: 'Lawyer, Journalist, Artist', sector: 'Legal' },
-                { id: 'NDA', name: 'Defense (NDA/CDS)', branch: 'Military', roles: 'Lt, Captain, Major, General', sector: 'Defense' }
-            ],
+            '10th': {
+                streams: [
+                    { id: 'ITI', name: 'ITI (Industrial Training Institute)', desc: '2 years vocational training', icon: '🔧' },
+                    { id: 'DIPLOMA', name: 'Polytechnic Diploma', desc: '3 years technical diploma', icon: '📐' }
+                ],
+                courses: {
+                    'ITI': [
+                        { id: 'ITI-ELEC', name: 'Electrician', sector: 'Manufacturing', entry: '₹1.8-3 LPA', age: '16-18', roles: 'Railways, NTPC, State Boards' },
+                        { id: 'ITI-FITTER', name: 'Fitter/Mechanical', sector: 'Manufacturing', entry: '₹1.68-2.64 LPA', age: '16-18', roles: 'Manufacturing, Defense, BHEL' },
+                        { id: 'ITI-WELDER', name: 'Welder', sector: 'Manufacturing', entry: '₹2.16-6 LPA', age: '16-18', roles: 'Shipyard, Construction' },
+                        { id: 'ITI-MECH', name: 'Mechanic Motor Vehicle', sector: 'Manufacturing', entry: '₹1.8-4.8 LPA', age: '16-18', roles: 'Auto Industry, Transport' },
+                        { id: 'ITI-COPA', name: 'COPA (Computer Operator)', sector: 'IT', entry: '₹1.44-2.4 LPA', age: '16-18', roles: 'Government Offices, IT Dept' }
+                    ],
+                    'DIPLOMA': [
+                        { id: 'DIP-CIVIL', name: 'Civil Engineering Diploma', sector: 'Manufacturing', entry: '₹3-5.4 LPA', age: '16-18', roles: 'Site Supervisor, Junior Engineer' },
+                        { id: 'DIP-MECH', name: 'Mechanical Engineering Diploma', sector: 'Manufacturing', entry: '₹2.64-3.36 LPA', age: '16-18', roles: 'PSUs (BHEL, SAIL)' },
+                        { id: 'DIP-ELEC', name: 'Electrical Engineering Diploma', sector: 'Manufacturing', entry: '₹2.88-3.84 LPA', age: '16-18', roles: 'Power Boards, NTPC' },
+                        { id: 'DIP-IT', name: 'IT/Computer Diploma', sector: 'IT', entry: '₹2.16-3.12 LPA', age: '16-18', roles: 'Government Offices, IT Support' }
+                    ]
+                }
+            },
+            '12th': {
+                streams: [
+                    { id: 'PCM', name: 'Science (PCM)', desc: 'Physics, Chemistry, Mathematics', icon: '🔬' },
+                    { id: 'PCB', name: 'Science (PCB)', desc: 'Physics, Chemistry, Biology', icon: '⚕️' },
+                    { id: 'COMMERCE', name: 'Commerce', desc: 'Accounting, Economics, Business', icon: '💼' },
+                    { id: 'ARTS', name: 'Arts', desc: 'Humanities, Social Sciences', icon: '🎨' }
+                ],
+                courses: {
+                    'PCM': [
+                        { id: 'B.Tech-CSE', name: 'B.Tech Computer Science', sector: 'IT', entry: '₹4-8 LPA', age: '18-23', roles: 'Software Engineer, Data Scientist' },
+                        { id: 'B.Tech-MECH', name: 'B.Tech Mechanical', sector: 'Manufacturing', entry: '₹3-7 LPA', age: '18-23', roles: 'Automotive Engineer' },
+                        { id: 'B.Tech-CIVIL', name: 'B.Tech Civil', sector: 'Manufacturing', entry: '₹3-6 LPA', age: '18-23', roles: 'Infrastructure Engineer' },
+                        { id: 'B.Tech-ECE', name: 'B.Tech Electronics & Communication', sector: 'Telecom', entry: '₹3-7 LPA', age: '18-23', roles: 'Telecom Engineer' },
+                        { id: 'B.Tech-AERO', name: 'B.Tech Aerospace', sector: 'Defense', entry: '₹8-18 LPA', age: '18-23', roles: 'Defense/Space Engineer' },
+                        { id: 'B.Arch', name: 'B.Arch Architecture', sector: 'Manufacturing', entry: '₹3-6 LPA', age: '18-23', roles: 'Architect, Designer' },
+                        { id: 'B.Sc', name: 'B.Sc (Physics/Chemistry/Math)', sector: 'Research', entry: '₹2.5-4 LPA', age: '18-23', roles: 'Research Scientist' }
+                    ],
+                    'PCB': [
+                        { id: 'MBBS', name: 'MBBS (Medical)', sector: 'Healthcare', entry: '₹8-15 LPA', age: '18-23', roles: 'Doctor, Specialist' },
+                        { id: 'BDS', name: 'BDS (Dentistry)', sector: 'Healthcare', entry: '₹6-10 LPA', age: '18-23', roles: 'Dentist' },
+                        { id: 'B.Pharm', name: 'B.Pharm (Pharmacy)', sector: 'FMCG', entry: '₹4-10 LPA', age: '18-23', roles: 'Pharmacist, Pharma R&D' },
+                        { id: 'B.Sc-Nursing', name: 'B.Sc Nursing', sector: 'Healthcare', entry: '₹3.5-5 LPA', age: '18-23', roles: 'Registered Nurse' }
+                    ],
+                    'COMMERCE': [
+                        { id: 'B.Com', name: 'B.Com (Commerce)', sector: 'Banking', entry: '₹1.8-5 LPA', age: '18-23', roles: 'Accountant, Banker' },
+                        { id: 'BBA', name: 'BBA (Business Administration)', sector: 'Banking', entry: '₹4-12 LPA', age: '18-23', roles: 'Manager, Analyst' },
+                        { id: 'BCA', name: 'BCA (Computer Applications)', sector: 'IT', entry: '₹3-5 LPA', age: '18-23', roles: 'Software Developer' },
+                        { id: 'CA', name: 'CA (Chartered Accountant)', sector: 'Banking', entry: '₹6-10 LPA', age: '18-30', roles: 'Auditor, Tax Consultant' }
+                    ],
+                    'ARTS': [
+                        { id: 'BA', name: 'BA (Arts)', sector: 'Education', entry: '₹2-4 LPA', age: '18-23', roles: 'Teacher, Government Jobs' },
+                        { id: 'LLB', name: 'LLB (Law)', sector: 'Legal', entry: '₹6-10 LPA', age: '18-30', roles: 'Lawyer, Legal Advisor' },
+                        { id: 'JOURNALISM', name: 'Journalism & Mass Comm', sector: 'Media', entry: '₹3-6 LPA', age: '18-23', roles: 'Reporter, Editor, Anchor' },
+                        { id: 'B.Des', name: 'B.Des (Design)', sector: 'Media', entry: '₹3-8 LPA', age: '18-23', roles: 'Graphic Designer, UX/UI Designer' }
+                    ]
+                }
+            },
             'hierarchies': {
-                'IT': { title: 'IT & Cloud Infrastructure Ladder', range: '₹6-300+ LPA', age: '21-60', steps: [
-                    { r: 'Level 1: Software Engineer / Associate', p: '₹6-12 LPA', d: 'Fresh Graduate' },
-                    { r: 'Level 2: Senior Developer / Consultant', p: '₹15-28 LPA', d: '3-6 Yrs Exp' },
-                    { r: 'Level 3: Technical Lead / Manager', p: '₹30-50 LPA', d: '7-12 Yrs Exp' },
-                    { r: 'Level 4: Principal Architect / Sr Manager', p: '₹50-90 LPA', d: '12-18 Yrs Exp' },
-                    { r: 'Level 5: Director / VP Engineering', p: '₹90-150 LPA', d: '18-25 Yrs Exp' },
-                    { r: 'Level 6: CTO / Chief Executive Officer', p: '₹150-300+ LPA', d: '25+ Yrs Exp' }
+                'IT': { title: 'IT & Cloud Infrastructure Ladder', range: '₹6-300+ LPA', age: '20-60', exp: '0-25+ years', steps: [
+                    { r: 'Level 1: Software Engineer / Associate', p: '₹6-12 LPA', d: 'Fresh Graduate', exp: '0-2 years', age: '20-25' },
+                    { r: 'Level 2: Senior Developer / Consultant', p: '₹15-28 LPA', d: '3-6 Yrs Exp', exp: '3-6 years', age: '25-30' },
+                    { r: 'Level 3: Technical Lead / Manager', p: '₹30-50 LPA', d: '7-12 Yrs Exp', exp: '7-12 years', age: '30-35' },
+                    { r: 'Level 4: Principal Architect / Sr Manager', p: '₹50-90 LPA', d: '12-18 Yrs Exp', exp: '12-18 years', age: '35-42' },
+                    { r: 'Level 5: Director / VP Engineering', p: '₹90-150 LPA', d: '18-25 Yrs Exp', exp: '18-25 years', age: '40-50' },
+                    { r: 'Level 6: CTO / Chief Executive Officer', p: '₹150-300+ LPA', d: '25+ Yrs Exp', exp: '25+ years', age: '45-60' }
                 ]},
-                'Banking': { title: 'Banking & Financial Services Ladder', range: '₹8-150+ LPA', age: '21-60', steps: [
-                    { r: 'Level 1: Probationary Officer (PO) / Clerk', p: '₹8-13 LPA', d: 'Bank Entrance' },
-                    { r: 'Level 2: Assistant Manager / Branch Head', p: '₹12-22 LPA', d: '5-8 Yrs Exp' },
-                    { r: 'Level 3: Senior Manager / Regional Lead', p: '₹22-45 LPA', d: '8-15 Yrs Exp' },
-                    { r: 'Level 4: Assistant VP / General Manager', p: '₹45-80 LPA', d: '15-22 Yrs Exp' },
-                    { r: 'Level 5: VP / Executive Director', p: '₹80-120 LPA', d: '22-28 Yrs Exp' },
-                    { r: 'Level 6: MD / Chief Executive Officer', p: '₹120-150+ LPA', d: '30+ Yrs Exp' }
+                'Banking': { title: 'Banking & Financial Services Ladder', range: '₹8-150+ LPA', age: '21-60', exp: '0-30+ years', steps: [
+                    { r: 'Level 1: Probationary Officer (PO) / Clerk', p: '₹8-13 LPA', d: 'Bank Entrance', exp: '0-2 years', age: '21-30' },
+                    { r: 'Level 2: Assistant Manager / Branch Head', p: '₹12-22 LPA', d: '5-8 Yrs Exp', exp: '5-8 years', age: '26-35' },
+                    { r: 'Level 3: Senior Manager / Regional Lead', p: '₹22-45 LPA', d: '8-15 Yrs Exp', exp: '8-15 years', age: '30-42' },
+                    { r: 'Level 4: Assistant VP / General Manager', p: '₹45-80 LPA', d: '15-22 Yrs Exp', exp: '15-22 years', age: '38-48' },
+                    { r: 'Level 5: VP / Executive Director', p: '₹80-120 LPA', d: '22-28 Yrs Exp', exp: '22-28 years', age: '45-55' },
+                    { r: 'Level 6: MD / Chief Executive Officer', p: '₹120-150+ LPA', d: '30+ Yrs Exp', exp: '30+ years', age: '50-60' }
                 ]},
-                'Defense': { title: 'Indian Armed Forces Officer Ladder', range: '₹10-36 LPA', age: '19-60', steps: [
-                    { r: 'Level 1: Lieutenant (Post Training)', p: '₹10-14 LPA', d: 'Age 19-24' },
-                    { r: 'Level 2: Captain / Major', p: '₹12-18 LPA', d: 'Age 24-32' },
-                    { r: 'Level 3: Lt. Colonel / Colonel', p: '₹18-25 LPA', d: 'Age 32-42' },
-                    { r: 'Level 4: Brigadier / Major General', p: '₹25-32 LPA', d: 'Age 42-50' },
-                    { r: 'Level 5: Lt. General / General', p: '₹32-36 LPA', d: 'Age 50-60' }
+                'Defense': { title: 'Indian Armed Forces Officer Ladder', range: '₹10-36 LPA', age: '19-60', exp: '0-37+ years', steps: [
+                    { r: 'Level 1: Lieutenant (Post Training)', p: '₹10-14 LPA', d: 'Age 19-24', exp: '0-2 years', age: '19-24' },
+                    { r: 'Level 2: Captain / Major', p: '₹12-18 LPA', d: 'Age 24-32', exp: '2-6 years', age: '24-32' },
+                    { r: 'Level 3: Lt. Colonel / Colonel', p: '₹18-25 LPA', d: 'Age 32-42', exp: '13-15 years', age: '32-42' },
+                    { r: 'Level 4: Brigadier / Major General', p: '₹25-32 LPA', d: 'Age 42-50', exp: '20-25 years', age: '42-50' },
+                    { r: 'Level 5: Lt. General / General', p: '₹32-36 LPA', d: 'Age 50-60', exp: '28-37+ years', age: '50-60' }
                 ]},
-                'Healthcare': { title: 'Specialized Medical Professional Ladder', range: '₹15-200+ LPA', age: '24-65', steps: [
-                    { r: 'Level 1: MBBS Resident / Intern', p: '₹8-12 LPA', d: 'Entry Doctor' },
-                    { r: 'Level 2: MD/MS Specialist Consultant', p: '₹20-45 LPA', age: 'Junior Specialist' },
-                    { r: 'Level 3: Senior Specialist Surgeon', p: '₹45-80 LPA', age: 'Senior Specialist' },
-                    { r: 'Level 4: Super Specialist / Department Head', p: '₹80-150 LPA', age: 'Super Spec' },
-                    { r: 'Level 5: Hospital Director / Owner', p: '₹150-300+ LPA', age: 'Executive' }
+                'Healthcare': { title: 'Specialized Medical Professional Ladder', range: '₹15-200+ LPA', age: '24-65', exp: '0-40+ years', steps: [
+                    { r: 'Level 1: MBBS Resident / Intern', p: '₹8-12 LPA', d: 'Entry Doctor', exp: '0-2 years', age: '24-26' },
+                    { r: 'Level 2: MD/MS Specialist Consultant', p: '₹20-45 LPA', d: 'Junior Specialist', exp: '5-10 years', age: '27-32' },
+                    { r: 'Level 3: Senior Specialist Surgeon', p: '₹45-80 LPA', d: 'Senior Specialist', exp: '10-15 years', age: '32-40' },
+                    { r: 'Level 4: Super Specialist / Department Head', p: '₹80-150 LPA', d: 'Super Spec', exp: '15-20 years', age: '35-45' },
+                    { r: 'Level 5: Hospital Director / Owner', p: '₹150-300+ LPA', d: 'Executive', exp: '20+ years', age: '45-65' }
+                ]},
+                'Manufacturing': { title: 'Manufacturing & Automotive Ladder', range: '₹3.5-130+ LPA', age: '21-60', exp: '0-25+ years', steps: [
+                    { r: 'Level 1: Graduate Trainee / Junior Engineer', p: '₹3.5-6.5 LPA', d: 'Entry Level', exp: '0-2 years', age: '21-25' },
+                    { r: 'Level 2: Senior Engineer / Assistant Manager', p: '₹8-14 LPA', d: '3-6 Yrs Exp', exp: '3-6 years', age: '26-30' },
+                    { r: 'Level 3: Manager / Team Lead', p: '₹15-25 LPA', d: '7-12 Yrs Exp', exp: '7-12 years', age: '31-36' },
+                    { r: 'Level 4: General Manager / DGM', p: '₹28-50 LPA', d: '15-20 Yrs Exp', exp: '15-20 years', age: '36-41' },
+                    { r: 'Level 5: VP / Director / CXO', p: '₹55-130+ LPA', d: '20+ Yrs Exp', exp: '20+ years', age: '41-60' }
+                ]},
+                'Education': { title: 'Education & Teaching Ladder', range: '₹3-50+ LPA', age: '23-65', exp: '0-40+ years', steps: [
+                    { r: 'Level 1: Primary Teacher (PRT)', p: '₹3-5 LPA', d: 'Entry Teacher', exp: '0-2 years', age: '23-25' },
+                    { r: 'Level 2: Secondary Teacher (TGT)', p: '₹4-6 LPA', d: '5-10 Yrs Exp', exp: '5-10 years', age: '28-35' },
+                    { r: 'Level 3: Senior Secondary (PGT)', p: '₹5-8 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '33-40' },
+                    { r: 'Level 4: Assistant Professor', p: '₹8-15 LPA', d: '15-20 Yrs Exp', exp: '15-20 years', age: '38-45' },
+                    { r: 'Level 5: Professor / Distinguished', p: '₹15-50+ LPA', d: '20+ Yrs Exp', exp: '20+ years', age: '45-65' }
+                ]},
+                'Legal': { title: 'Legal & Law Firm Ladder', range: '₹6-1000+ LPA', age: '23-70', exp: '0-50+ years', steps: [
+                    { r: 'Level 1: Junior Associate', p: '₹6-10 LPA', d: 'Entry Lawyer', exp: '0-2 years', age: '23-26' },
+                    { r: 'Level 2: Associate Counsel', p: '₹12-18 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Senior Associate', p: '₹25-40 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Partner / Counsel', p: '₹60-100 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '35-50' },
+                    { r: 'Level 5: Senior Partner', p: '₹150-1000+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-70' }
+                ]},
+                'Media': { title: 'Media & Entertainment Ladder', range: '₹3-300+ LPA', age: '21-55', exp: '0-35+ years', steps: [
+                    { r: 'Level 1: Reporter / Journalist', p: '₹3-6 LPA', d: 'Entry Media', exp: '0-2 years', age: '21-25' },
+                    { r: 'Level 2: Sub-Editor / Producer', p: '₹8-16 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '25-30' },
+                    { r: 'Level 3: News Editor / Senior Producer', p: '₹20-35 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Editor-in-Chief / Director', p: '₹45-80 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: News Anchor / Creative Head', p: '₹80-300+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-55' }
+                ]},
+                'FMCG': { title: 'FMCG & Pharmaceuticals Ladder', range: '₹4-150+ LPA', age: '21-60', exp: '0-30+ years', steps: [
+                    { r: 'Level 1: Sales Executive', p: '₹4-8 LPA', d: 'Entry Sales', exp: '0-2 years', age: '21-25' },
+                    { r: 'Level 2: Area Sales Manager', p: '₹12-20 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Regional Manager', p: '₹28-47 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Marketing Director / GM', p: '₹55-85 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Director / VP', p: '₹80-150+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Telecom': { title: 'Telecommunications & 5G Ladder', range: '₹3-400+ LPA', age: '21-60', exp: '0-30+ years', steps: [
+                    { r: 'Level 1: Network Associate / Engineer', p: '₹3-5.5 LPA', d: 'Entry Telecom', exp: '0-2 years', age: '21-26' },
+                    { r: 'Level 2: Senior Network Engineer', p: '₹12-18 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Technical Manager', p: '₹25-40 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Regional Manager / AGM', p: '₹50-80 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Circle Head / CTO', p: '₹100-400+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Real Estate': { title: 'Real Estate & Property Ladder', range: '₹4-500+ LPA', age: '25-65', exp: '0-40+ years', steps: [
+                    { r: 'Level 1: Sales Executive', p: '₹4-7 LPA', d: 'Entry Sales', exp: '0-2 years', age: '25-30' },
+                    { r: 'Level 2: Area Manager', p: '₹10-16 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '28-35' },
+                    { r: 'Level 3: Regional Manager', p: '₹28-45 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '35-42' },
+                    { r: 'Level 4: Director (Sales/Ops)', p: '₹65-100 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '42-52' },
+                    { r: 'Level 5: VP / Chief Executive', p: '₹120-500+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '50-65' }
+                ]},
+                'Supply Chain': { title: 'Supply Chain & Logistics Ladder', range: '₹3.5-100+ LPA', age: '21-60', exp: '0-30+ years', steps: [
+                    { r: 'Level 1: Logistics Coordinator', p: '₹3.5-5 LPA', d: 'Entry Level', exp: '0-2 years', age: '21-24' },
+                    { r: 'Level 2: Supply Chain Analyst', p: '₹5-8 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '24-28' },
+                    { r: 'Level 3: Supply Chain Manager', p: '₹12-15 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Senior Manager (SCM)', p: '₹20-28 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Head of Logistics / VP', p: '₹40-100+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Hospitality': { title: 'Hospitality & Tourism Ladder', range: '₹1.8-300+ LPA', age: '18-60', exp: '0-40+ years', steps: [
+                    { r: 'Level 1: Front Desk / Kitchen Staff', p: '₹1.8-4 LPA', d: 'Entry Operational', exp: '0-2 years', age: '18-22' },
+                    { r: 'Level 2: F&B Manager / Supervisor', p: '₹5-12 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-30' },
+                    { r: 'Level 3: Operations Manager', p: '₹14-28 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '28-32' },
+                    { r: 'Level 4: General Manager', p: '₹25-50 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '32-40' },
+                    { r: 'Level 5: Hotel Director / Regional', p: '₹60-300+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '40-60' }
+                ]},
+                'Agriculture': { title: 'Agriculture & Agribusiness Ladder', range: '₹2.4-150+ LPA', age: '22-60', exp: '0-35+ years', steps: [
+                    { r: 'Level 1: Agriculture Officer', p: '₹2.4-4.2 LPA', d: 'Entry Government', exp: '0-2 years', age: '22-25' },
+                    { r: 'Level 2: Research Scientist', p: '₹4.8-8 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '25-28' },
+                    { r: 'Level 3: Agribusiness Manager', p: '₹8-14 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-38' },
+                    { r: 'Level 4: Senior Manager', p: '₹16-26 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-48' },
+                    { r: 'Level 5: Head of Agribusiness', p: '₹40-150+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Retail': { title: 'Retail & E-Commerce Ladder', range: '₹1.5-200+ LPA', age: '20-60', exp: '0-40+ years', steps: [
+                    { r: 'Level 1: Sales Associate / Executive', p: '₹1.5-2.5 LPA', d: 'Entry Store Level', exp: '0-2 years', age: '20-25' },
+                    { r: 'Level 2: Store Manager', p: '₹6-10 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '28-36' },
+                    { r: 'Level 3: Area Manager / Regional', p: '₹12-18 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '32-42' },
+                    { r: 'Level 4: State Manager / VP Operations', p: '₹28-42 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '40-55' },
+                    { r: 'Level 5: Country Head / Director', p: '₹65-200+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
+                ]},
+                'Research': { title: 'Scientific Research (ISRO/DRDO) Ladder', range: '₹9-35 LPA', age: '28-60', exp: '0-35+ years', steps: [
+                    { r: 'Level 1: Scientist B (Entry)', p: '₹9-12 LPA', d: 'B.E/B.Tech/MSc', exp: '0-3 years', age: '28-35' },
+                    { r: 'Level 2: Scientist C', p: '₹12-15 LPA', d: '3 Yrs as Scientist B', exp: '3-7 years', age: '34-40' },
+                    { r: 'Level 3: Scientist D-E', p: '₹15-25 LPA', d: '7-10 Yrs Service', exp: '7-13 years', age: '44-50' },
+                    { r: 'Level 4: Scientist F-G', p: '₹20-30 LPA', d: '13-15 Yrs Service', exp: '13-15 years', age: '49-56' },
+                    { r: 'Level 5: Distinguished Scientist', p: '₹28-35 LPA', d: '15+ Yrs Service', exp: '15+ years', age: '55-60' }
+                ]},
+                'PSU': { title: 'Public Sector Undertakings (PSU) Ladder', range: '₹8-100+ LPA', age: '21-60', exp: '0-35+ years', steps: [
+                    { r: 'Level 1: Graduate Engineer Trainee', p: '₹8-14 LPA', d: 'Entry PSU', exp: '0-2 years', age: '21-30' },
+                    { r: 'Level 2: Assistant Manager', p: '₹12-18 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-35' },
+                    { r: 'Level 3: Manager / Senior Manager', p: '₹20-40 LPA', d: '6-12 Yrs Exp', exp: '6-12 years', age: '30-42' },
+                    { r: 'Level 4: General Manager / DGM', p: '₹40-70 LPA', d: '12-20 Yrs Exp', exp: '12-20 years', age: '38-50' },
+                    { r: 'Level 5: Executive Director / CMD', p: '₹70-100+ LPA', d: '20+ Yrs Exp', exp: '20+ years', age: '48-60' }
                 ]}
             }
         };
 
+        let currentPath = { level: null, stream: null, course: null };
+
         function setBase(choice) {
-            document.querySelectorAll('button').forEach(b => b.classList.remove('branch-active'));
+            currentPath = { level: choice, stream: null, course: null };
+            document.querySelectorAll('button[id^="btn-"]').forEach(b => b.classList.remove('branch-active'));
             document.getElementById('btn-' + choice).classList.add('branch-active');
             
-            const container = document.getElementById('branch-container');
-            const content = document.getElementById('branch-content');
+            // Hide all containers first
+            document.getElementById('stream-container').classList.add('hidden');
+            document.getElementById('course-container').classList.add('hidden');
+            document.getElementById('hierarchy-container').classList.add('hidden');
+            
+            // Show stream selection for both 10th and 12th
+            if (choice === '12th') {
+                showStreams();
+            } else if (choice === '10th') {
+                showStreamsFor10th();
+            }
+        }
+
+        function showStreamsFor10th() {
+            const container = document.getElementById('stream-container');
+            const content = document.getElementById('stream-content');
             container.classList.remove('hidden');
             content.innerHTML = '';
 
-            matrix[choice].forEach(item => {
+            const streams = matrix['10th'].streams || [];
+            streams.forEach(stream => {
                 content.innerHTML += `
-                    <button onclick="showHierarchy('${item.sector}')" class="flex-1 min-w-[150px] p-4 rounded-xl border-2 bg-slate-50 text-left hover:border-indigo-400 transition-all">
-                        <span class="text-[10px] font-black text-indigo-500 uppercase">${item.branch}</span>
-                        <h5 class="font-bold text-slate-800 mt-1">${item.name}</h5>
-                        <p class="text-[9px] text-slate-400 mt-1">${item.roles}</p>
+                    <button onclick="selectStreamFor10th('${stream.id}')" class="p-6 rounded-2xl border-2 border-slate-200 text-left hover:border-indigo-400 transition-all sector-card">
+                        <h4 class="font-bold text-xl">${stream.icon} ${stream.name}</h4>
+                        <p class="text-xs text-slate-500 mt-1">${stream.desc}</p>
                     </button>
                 `;
             });
         }
 
+        function selectStreamFor10th(streamId) {
+            currentPath.stream = streamId;
+            showCourses('10th', streamId);
+        }
+
+        function showStreams() {
+            const container = document.getElementById('stream-container');
+            const content = document.getElementById('stream-content');
+            container.classList.remove('hidden');
+            content.innerHTML = '';
+
+            const streams = matrix['12th'].streams || [];
+            streams.forEach(stream => {
+                content.innerHTML += `
+                    <button onclick="selectStream('${stream.id}')" class="p-6 rounded-2xl border-2 border-slate-200 text-left hover:border-indigo-400 transition-all sector-card">
+                        <h4 class="font-bold text-xl">${stream.icon} ${stream.name}</h4>
+                        <p class="text-xs text-slate-500 mt-1">${stream.desc}</p>
+                    </button>
+                `;
+            });
+        }
+
+        function selectStream(streamId) {
+            currentPath.stream = streamId;
+            showCourses('12th', streamId);
+        }
+
+        function showCourses(level, streamId) {
+            const container = document.getElementById('course-container');
+            const content = document.getElementById('course-content');
+            container.classList.remove('hidden');
+            content.innerHTML = '';
+
+            let courses = [];
+            if (level === '10th' && streamId) {
+                // Show courses for selected stream (ITI or DIPLOMA)
+                courses = matrix['10th'].courses[streamId] || [];
+            } else if (level === '12th' && streamId) {
+                courses = matrix['12th'].courses[streamId] || [];
+            }
+
+            courses.forEach(course => {
+                content.innerHTML += `
+                    <button onclick="selectCourse('${course.sector}')" class="flex-1 min-w-[200px] p-5 rounded-xl border-2 bg-slate-50 text-left hover:border-indigo-400 transition-all sector-card">
+                        <h5 class="font-bold text-slate-800 text-lg">${course.name}</h5>
+                        <p class="text-[9px] text-slate-400 mt-1">${course.roles}</p>
+                        <div class="mt-2 flex gap-2 text-[9px]">
+                            <span class="bg-indigo-100 text-indigo-700 px-2 py-1 rounded">${course.entry}</span>
+                            <span class="bg-slate-200 text-slate-700 px-2 py-1 rounded">Age: ${course.age}</span>
+                        </div>
+                    </button>
+                `;
+            });
+        }
+
+        function selectCourse(sector) {
+            currentPath.course = sector;
+            showHierarchy(sector);
+        }
+
+        function filterCourses() {
+            const search = document.getElementById('course-search').value.toLowerCase();
+            const buttons = document.querySelectorAll('#course-content button');
+            buttons.forEach(btn => {
+                const text = btn.textContent.toLowerCase();
+                btn.style.display = text.includes(search) ? 'block' : 'none';
+            });
+        }
+
+        function filterSectors(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const rows = document.querySelectorAll('.sector-row');
+            rows.forEach(row => {
+                if (category === 'all' || row.dataset.category === category) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
         function showHierarchy(sector) {
             const data = matrix.hierarchies[sector];
-            if(!data) return alert("Comprehensive hierarchy for this sector is being populated. Try IT, Banking, Healthcare, or Defense.");
+            if(!data) {
+                alert("Comprehensive hierarchy for this sector is being populated. Available sectors: IT, Banking, Healthcare, Defense, Manufacturing, Education, Legal, Media, FMCG, Telecom, Real Estate, Supply Chain, Hospitality, Agriculture, Retail, Research, PSU.");
+                return;
+            }
 
             document.getElementById('hierarchy-container').classList.remove('hidden');
             document.getElementById('h-title').innerText = data.title;
             document.getElementById('h-salary').innerText = `LPA: ${data.range}`;
             document.getElementById('h-age').innerText = `Age: ${data.age}`;
+            document.getElementById('h-exp').innerText = `Exp: ${data.exp}`;
             
             const list = document.getElementById('h-list');
             list.innerHTML = '';
             
-            data.steps.forEach(s => {
+            data.steps.forEach((s, index) => {
                 list.innerHTML += `
-                    <div class="hierarchy-step bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex justify-between items-center hover:shadow-md transition-all">
-                        <div>
-                            <h6 class="font-bold text-slate-800">${s.r}</h6>
-                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">${s.d}</p>
+                    <div class="hierarchy-step bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <span class="bg-indigo-600 text-white text-xs font-black px-3 py-1 rounded-full">Level ${index + 1}</span>
+                                    <h6 class="font-bold text-slate-800 text-lg">${s.r}</h6>
+                                </div>
+                                <div class="flex gap-3 flex-wrap mt-2">
+                                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest bg-slate-100 px-2 py-1 rounded">${s.d}</p>
+                                    <p class="text-[10px] text-slate-500 font-medium bg-blue-50 px-2 py-1 rounded">Exp: ${s.exp}</p>
+                                    <p class="text-[10px] text-slate-500 font-medium bg-green-50 px-2 py-1 rounded">Age: ${s.age}</p>
+                                </div>
+                            </div>
+                            <span class="bg-indigo-50 text-indigo-700 px-4 py-2 rounded-lg text-sm font-black whitespace-nowrap">${s.p}</span>
                         </div>
-                        <span class="bg-indigo-50 text-indigo-700 px-3 py-1 rounded-lg text-xs font-black">${s.p}</span>
                     </div>
                 `;
             });
