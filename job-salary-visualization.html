@@ -69,6 +69,17 @@
                 </div>
             </div>
 
+            <!-- Colleges Section -->
+            <div id="colleges-container" class="hidden border-t pt-8 mt-8">
+                <div class="mb-6">
+                    <h3 class="text-xl font-black text-slate-800 mb-2">Top Colleges & Universities</h3>
+                    <p class="text-sm text-slate-500">Explore top institutions offering this course</p>
+                </div>
+                <div id="colleges-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Dynamic Colleges -->
+                </div>
+            </div>
+
             <!-- Hierarchy Result -->
             <div id="hierarchy-container" class="hidden border-t pt-8 mt-8">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
@@ -2209,8 +2220,797 @@
                     { r: 'Level 4: Top Creator / Mega Influencer', p: '₹150-300 LPA', d: '8-15 Yrs Exp', exp: '8-15 years', age: '38-48' },
                     { r: 'Level 5: Celebrity Creator / Media Mogul', p: '₹350-500+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-70' }
                 ]}
+            },
+            // Colleges Database - Mapping courses to top colleges
+            'colleges': {
+            // Engineering - B.Tech CSE
+            'B.Tech-CSE-CORE': [
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Kanpur', location: 'Kanpur', type: 'Government', link: 'https://www.iitk.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Kharagpur', location: 'Kharagpur', type: 'Government', link: 'https://www.iitkgp.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Roorkee', location: 'Roorkee', type: 'Government', link: 'https://www.iitr.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Guwahati', location: 'Guwahati', type: 'Government', link: 'https://www.iitg.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Hyderabad', location: 'Hyderabad', type: 'Government', link: 'https://www.iith.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' },
+                { name: 'IIT BHU', location: 'Varanasi', type: 'Government', link: 'https://www.iitbhu.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Surathkal', location: 'Surathkal', type: 'Government', link: 'https://www.nitk.ac.in/', entrance: 'JEE Main' },
+                { name: 'BITS Pilani', location: 'Pilani', type: 'Private', link: 'https://www.bits-pilani.ac.in/', entrance: 'BITSAT' }
+            ],
+            'B.Tech-CSE-AI': [
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Hyderabad', location: 'Hyderabad', type: 'Government', link: 'https://www.iith.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIIT Hyderabad', location: 'Hyderabad', type: 'Government', link: 'https://www.iiit.ac.in/', entrance: 'JEE Main' },
+                { name: 'IIIT Bangalore', location: 'Bangalore', type: 'Government', link: 'https://www.iiitb.ac.in/', entrance: 'JEE Main' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-CSE-DS': [
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIIT Hyderabad', location: 'Hyderabad', type: 'Government', link: 'https://www.iiit.ac.in/', entrance: 'JEE Main' },
+                { name: 'IIIT Bangalore', location: 'Bangalore', type: 'Government', link: 'https://www.iiitb.ac.in/', entrance: 'JEE Main' },
+                { name: 'ISI Kolkata', location: 'Kolkata', type: 'Government', link: 'https://www.isical.ac.in/', entrance: 'ISI Entrance' }
+            ],
+            'B.Tech-CSE-CYBER': [
+                { name: 'IIT Kanpur', location: 'Kanpur', type: 'Government', link: 'https://www.iitk.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIIT Hyderabad', location: 'Hyderabad', type: 'Government', link: 'https://www.iiit.ac.in/', entrance: 'JEE Main' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            // Medical - MBBS
+            'MBBS': [
+                { name: 'AIIMS New Delhi', location: 'New Delhi', type: 'Government', link: 'https://www.aiims.edu/', entrance: 'NEET UG' },
+                { name: 'PGIMER Chandigarh', location: 'Chandigarh', type: 'Government', link: 'https://pgimer.edu.in/', entrance: 'NEET UG' },
+                { name: 'CMC Vellore', location: 'Vellore', type: 'Private', link: 'https://www.cmch-vellore.edu/', entrance: 'NEET UG' },
+                { name: 'JIPMER Puducherry', location: 'Puducherry', type: 'Government', link: 'https://www.jipmer.edu.in/', entrance: 'NEET UG' },
+                { name: 'BHU Varanasi', location: 'Varanasi', type: 'Government', link: 'https://www.bhu.ac.in/', entrance: 'NEET UG' },
+                { name: 'Kasturba Medical College Manipal', location: 'Manipal', type: 'Private', link: 'https://manipal.edu/kmc-manipal.html', entrance: 'NEET UG' },
+                { name: 'Madras Medical College', location: 'Chennai', type: 'Government', link: 'https://www.mmc.ac.in/', entrance: 'NEET UG' },
+                { name: 'Grant Medical College', location: 'Mumbai', type: 'Government', link: 'https://www.grantmedicalcollege-jjhospital.org/', entrance: 'NEET UG' },
+                { name: 'King George Medical University', location: 'Lucknow', type: 'Government', link: 'https://www.kgmu.org/', entrance: 'NEET UG' },
+                { name: 'Maulana Azad Medical College', location: 'Delhi', type: 'Government', link: 'https://www.mamc.ac.in/', entrance: 'NEET UG' }
+            ],
+            // Commerce
+            'B.Com': [
+                { name: 'SRCC, Delhi University', location: 'Delhi', type: 'Government', link: 'https://www.srcc.edu/', entrance: 'CUET' },
+                { name: 'Hindu College, Delhi University', location: 'Delhi', type: 'Government', link: 'https://hinducollege.ac.in/', entrance: 'CUET' },
+                { name: 'LSR, Delhi University', location: 'Delhi', type: 'Government', link: 'https://lsr.edu.in/', entrance: 'CUET' },
+                { name: 'Loyola College Chennai', location: 'Chennai', type: 'Private', link: 'https://www.loyolacollege.edu/', entrance: 'Merit' },
+                { name: 'Narsee Monjee College', location: 'Mumbai', type: 'Private', link: 'https://www.nmcollege.in/', entrance: 'Merit' },
+                { name: 'St. Xavier\'s College Mumbai', location: 'Mumbai', type: 'Private', link: 'https://xaviers.edu/', entrance: 'XET' },
+                { name: 'Christ University Bangalore', location: 'Bangalore', type: 'Private', link: 'https://christuniversity.in/', entrance: 'CUET' }
+            ],
+            'BBA': [
+                { name: 'SRCC, Delhi University', location: 'Delhi', type: 'Government', link: 'https://www.srcc.edu/', entrance: 'CUET' },
+                { name: 'NMIMS Mumbai', location: 'Mumbai', type: 'Private', link: 'https://www.nmims.edu/', entrance: 'NPAT' },
+                { name: 'Symbiosis Pune', location: 'Pune', type: 'Private', link: 'https://www.symbiosis.ac.in/', entrance: 'SET' },
+                { name: 'Christ University Bangalore', location: 'Bangalore', type: 'Private', link: 'https://christuniversity.in/', entrance: 'CUET' },
+                { name: 'Xavier University Bhubaneswar', location: 'Bhubaneswar', type: 'Private', link: 'https://xub.edu.in/', entrance: 'XAT' }
+            ],
+            'BCA': [
+                { name: 'Christ University Bangalore', location: 'Bangalore', type: 'Private', link: 'https://christuniversity.in/', entrance: 'CUET' },
+                { name: 'Loyola College Chennai', location: 'Chennai', type: 'Private', link: 'https://www.loyolacollege.edu/', entrance: 'Merit' },
+                { name: 'Symbiosis Pune', location: 'Pune', type: 'Private', link: 'https://www.symbiosis.ac.in/', entrance: 'SET' },
+                { name: 'Amity University', location: 'Noida', type: 'Private', link: 'https://www.amity.edu/', entrance: 'AEEE' }
+            ],
+            // Law
+            'LLB': [
+                { name: 'NLSIU Bangalore', location: 'Bangalore', type: 'Government', link: 'https://www.nls.ac.in/', entrance: 'CLAT' },
+                { name: 'NLU Delhi', location: 'Delhi', type: 'Government', link: 'https://nludelhi.ac.in/', entrance: 'CLAT' },
+                { name: 'NALSAR Hyderabad', location: 'Hyderabad', type: 'Government', link: 'https://www.nalsar.ac.in/', entrance: 'CLAT' },
+                { name: 'WBNUJS Kolkata', location: 'Kolkata', type: 'Government', link: 'https://www.nujs.edu/', entrance: 'CLAT' },
+                { name: 'Symbiosis Law School Pune', location: 'Pune', type: 'Private', link: 'https://www.symlaw.ac.in/', entrance: 'SLAT' },
+                { name: 'Jindal Global Law School', location: 'Sonipat', type: 'Private', link: 'https://www.jgu.edu.in/jgls/', entrance: 'LSAT-India' }
+            ],
+            // Journalism
+            'JOURNALISM': [
+                { name: 'Delhi School of Journalism, DU', location: 'Delhi', type: 'Government', link: 'https://dsj.du.ac.in/', entrance: 'CUET' },
+                { name: 'Lady Shri Ram College, DU', location: 'Delhi', type: 'Government', link: 'https://lsr.edu.in/', entrance: 'CUET' },
+                { name: 'JNU', location: 'Delhi', type: 'Government', link: 'https://www.jnu.ac.in/', entrance: 'JNUEE' },
+                { name: 'St. Xavier\'s College Mumbai', location: 'Mumbai', type: 'Private', link: 'https://xaviers.edu/', entrance: 'XET' },
+                { name: 'Christ University Bangalore', location: 'Bangalore', type: 'Private', link: 'https://christuniversity.in/', entrance: 'CUET' },
+                { name: 'Symbiosis Pune', location: 'Pune', type: 'Private', link: 'https://www.symbiosis.ac.in/', entrance: 'SET' },
+                { name: 'Manipal University', location: 'Manipal', type: 'Private', link: 'https://manipal.edu/', entrance: 'MET' }
+            ],
+            // Design
+            'B.Des': [
+                { name: 'NID Ahmedabad', location: 'Ahmedabad', type: 'Government', link: 'https://www.nid.edu/', entrance: 'NID DAT' },
+                { name: 'NID Bangalore', location: 'Bangalore', type: 'Government', link: 'https://www.nid.edu/', entrance: 'NID DAT' },
+                { name: 'IIT Bombay IDC', location: 'Mumbai', type: 'Government', link: 'https://www.idc.iitb.ac.in/', entrance: 'UCEED' },
+                { name: 'IIT Hyderabad', location: 'Hyderabad', type: 'Government', link: 'https://www.iith.ac.in/', entrance: 'UCEED' },
+                { name: 'IIT Guwahati', location: 'Guwahati', type: 'Government', link: 'https://www.iitg.ac.in/', entrance: 'UCEED' },
+                { name: 'MIT Institute of Design', location: 'Pune', type: 'Private', link: 'https://www.mitid.edu.in/', entrance: 'MITID DAT' },
+                { name: 'Pearl Academy', location: 'Delhi/Mumbai', type: 'Private', link: 'https://pearlacademy.com/', entrance: 'Pearl Entrance' }
+            ],
+            'FASHION': [
+                { name: 'NIFT Delhi', location: 'Delhi', type: 'Government', link: 'https://www.nift.ac.in/', entrance: 'NIFT Entrance' },
+                { name: 'NIFT Mumbai', location: 'Mumbai', type: 'Government', link: 'https://www.nift.ac.in/', entrance: 'NIFT Entrance' },
+                { name: 'NIFT Bangalore', location: 'Bangalore', type: 'Government', link: 'https://www.nift.ac.in/', entrance: 'NIFT Entrance' },
+                { name: 'NIFT Chennai', location: 'Chennai', type: 'Government', link: 'https://www.nift.ac.in/', entrance: 'NIFT Entrance' },
+                { name: 'Pearl Academy', location: 'Delhi/Mumbai', type: 'Private', link: 'https://pearlacademy.com/', entrance: 'Pearl Entrance' },
+                { name: 'Symbiosis Institute of Design', location: 'Pune', type: 'Private', link: 'https://www.sid.edu.in/', entrance: 'SET' }
+            ],
+            'INTERIOR-DESIGN': [
+                { name: 'NID Ahmedabad', location: 'Ahmedabad', type: 'Government', link: 'https://www.nid.edu/', entrance: 'NID DAT' },
+                { name: 'IIT Bombay IDC', location: 'Mumbai', type: 'Government', link: 'https://www.idc.iitb.ac.in/', entrance: 'UCEED' },
+                { name: 'NIFT Delhi', location: 'Delhi', type: 'Government', link: 'https://www.nift.ac.in/', entrance: 'NIFT Entrance' },
+                { name: 'MIT Institute of Design', location: 'Pune', type: 'Private', link: 'https://www.mitid.edu.in/', entrance: 'MITID DAT' },
+                { name: 'Pearl Academy', location: 'Delhi/Mumbai', type: 'Private', link: 'https://pearlacademy.com/', entrance: 'Pearl Entrance' }
+            ],
+            // ITI & Diploma
+            'ITI-ELEC': [
+                { name: 'Government ITI Delhi', location: 'Delhi', type: 'Government', link: 'https://iti.delhi.gov.in/', entrance: 'Merit' },
+                { name: 'Government ITI Mumbai', location: 'Mumbai', type: 'Government', link: 'https://www.mscit.gov.in/', entrance: 'Merit' },
+                { name: 'Government ITI Bangalore', location: 'Bangalore', type: 'Government', link: 'https://dte.karnataka.gov.in/', entrance: 'Merit' }
+            ],
+            'DIP-CIVIL': [
+                { name: 'Government Polytechnic Mumbai', location: 'Mumbai', type: 'Government', link: 'https://gpmumbai.ac.in/', entrance: 'MHT CET' },
+                { name: 'Government Polytechnic Pune', location: 'Pune', type: 'Government', link: 'https://gppune.ac.in/', entrance: 'MHT CET' },
+                { name: 'Pusa Polytechnic Delhi', location: 'Delhi', type: 'Government', link: 'https://pusapolytechnic.ac.in/', entrance: 'Merit' },
+                { name: 'PSG Polytechnic Coimbatore', location: 'Coimbatore', type: 'Private', link: 'https://psgpolytech.ac.in/', entrance: 'Merit' }
+            ],
+            // Other Engineering
+            'B.Tech-ECE-CORE': [
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' },
+                { name: 'NIT Surathkal', location: 'Surathkal', type: 'Government', link: 'https://www.nitk.ac.in/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-MECH-CORE': [
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-CIVIL-CORE': [
+                { name: 'IIT Roorkee', location: 'Roorkee', type: 'Government', link: 'https://www.iitr.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' },
+                { name: 'NIT Surathkal', location: 'Surathkal', type: 'Government', link: 'https://www.nitk.ac.in/', entrance: 'JEE Main' }
+            ],
+            // Medical Related
+            'BDS': [
+                { name: 'Maulana Azad Institute of Dental Sciences', location: 'Delhi', type: 'Government', link: 'https://www.maids.ac.in/', entrance: 'NEET UG' },
+                { name: 'Government Dental College Mumbai', location: 'Mumbai', type: 'Government', link: 'https://gdcmumbai.org/', entrance: 'NEET UG' },
+                { name: 'Manipal College of Dental Sciences', location: 'Manipal', type: 'Private', link: 'https://manipal.edu/', entrance: 'NEET UG' }
+            ],
+            'B.Pharm': [
+                { name: 'NIPER Mohali', location: 'Mohali', type: 'Government', link: 'https://niper.ac.in/', entrance: 'NIPER JEE' },
+                { name: 'JSS College of Pharmacy', location: 'Mysore', type: 'Private', link: 'https://jssuni.edu.in/', entrance: 'NEET/State' },
+                { name: 'Manipal College of Pharmaceutical Sciences', location: 'Manipal', type: 'Private', link: 'https://manipal.edu/', entrance: 'MET' }
+            ],
+            'B.Sc-Nursing': [
+                { name: 'AIIMS New Delhi', location: 'New Delhi', type: 'Government', link: 'https://www.aiims.edu/', entrance: 'AIIMS Entrance' },
+                { name: 'CMC Vellore', location: 'Vellore', type: 'Private', link: 'https://www.cmch-vellore.edu/', entrance: 'NEET' },
+                { name: 'JIPMER Puducherry', location: 'Puducherry', type: 'Government', link: 'https://www.jipmer.edu.in/', entrance: 'NEET' }
+            ],
+            // Architecture
+            'B.Arch': [
+                { name: 'IIT Roorkee', location: 'Roorkee', type: 'Government', link: 'https://www.iitr.ac.in/', entrance: 'JEE B.Arch' },
+                { name: 'IIT Kharagpur', location: 'Kharagpur', type: 'Government', link: 'https://www.iitkgp.ac.in/', entrance: 'JEE B.Arch' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'NATA' },
+                { name: 'SPA Delhi', location: 'Delhi', type: 'Government', link: 'https://www.spa.ac.in/', entrance: 'NATA' },
+                { name: 'CEPT University', location: 'Ahmedabad', type: 'Private', link: 'https://cept.ac.in/', entrance: 'NATA' }
+            ],
+            // Arts
+            'BA': [
+                { name: 'St. Stephen\'s College, DU', location: 'Delhi', type: 'Government', link: 'https://www.ststephens.edu/', entrance: 'CUET' },
+                { name: 'Hindu College, DU', location: 'Delhi', type: 'Government', link: 'https://hinducollege.ac.in/', entrance: 'CUET' },
+                { name: 'Lady Shri Ram College, DU', location: 'Delhi', type: 'Government', link: 'https://lsr.edu.in/', entrance: 'CUET' },
+                { name: 'JNU', location: 'Delhi', type: 'Government', link: 'https://www.jnu.ac.in/', entrance: 'JNUEE' },
+                { name: 'Presidency College Chennai', location: 'Chennai', type: 'Government', link: 'https://presidencycollege.ac.in/', entrance: 'Merit' }
+            ],
+            // Hotel Management
+            'BHMCT': [
+                { name: 'IHM Mumbai', location: 'Mumbai', type: 'Government', link: 'https://www.ihmctan.edu/', entrance: 'NCHMCT JEE' },
+                { name: 'IHM Delhi', location: 'Delhi', type: 'Government', link: 'https://www.ihmctan.edu/', entrance: 'NCHMCT JEE' },
+                { name: 'IHM Bangalore', location: 'Bangalore', type: 'Government', link: 'https://www.ihmctan.edu/', entrance: 'NCHMCT JEE' },
+                { name: 'Welcomgroup Graduate School', location: 'Manipal', type: 'Private', link: 'https://manipal.edu/', entrance: 'MET' }
+            ],
+            // Animation
+            'B.Sc-ANIMATION': [
+                { name: 'Arena Animation', location: 'Multiple Cities', type: 'Private', link: 'https://www.arena-multimedia.com/', entrance: 'Merit' },
+                { name: 'Maya Academy', location: 'Multiple Cities', type: 'Private', link: 'https://www.mayaacademy.com/', entrance: 'Merit' },
+                { name: 'Frameboxx', location: 'Multiple Cities', type: 'Private', link: 'https://www.frameboxx.in/', entrance: 'Merit' },
+                { name: 'Whistling Woods', location: 'Mumbai', type: 'Private', link: 'https://www.whistlingwoods.net/', entrance: 'Entrance Test' }
+            ],
+            // More Engineering Specializations
+            'B.Tech-CSE-CLOUD': [
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Hyderabad', location: 'Hyderabad', type: 'Government', link: 'https://www.iith.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIIT Hyderabad', location: 'Hyderabad', type: 'Government', link: 'https://www.iiit.ac.in/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-CSE-SE': [
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-ECE-VLSI': [
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIIT Hyderabad', location: 'Hyderabad', type: 'Government', link: 'https://www.iiit.ac.in/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-MECH-AERO': [
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Kanpur', location: 'Kanpur', type: 'Government', link: 'https://www.iitk.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Kharagpur', location: 'Kharagpur', type: 'Government', link: 'https://www.iitkgp.ac.in/', entrance: 'JEE Advanced' }
+            ],
+            'B.Tech-MECH-ROBOTICS': [
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Kanpur', location: 'Kanpur', type: 'Government', link: 'https://www.iitk.ac.in/', entrance: 'JEE Advanced' }
+            ],
+            // More Medical
+            'BAMS': [
+                { name: 'BHU Varanasi', location: 'Varanasi', type: 'Government', link: 'https://www.bhu.ac.in/', entrance: 'NEET UG' },
+                { name: 'Government Ayurvedic College', location: 'Pune', type: 'Government', link: 'https://www.bamu.ac.in/', entrance: 'NEET UG' },
+                { name: 'Gujarat Ayurved University', location: 'Jamnagar', type: 'Government', link: 'https://www.ayurveduniversity.edu.in/', entrance: 'NEET UG' }
+            ],
+            'BHMS': [
+                { name: 'National Institute of Homeopathy', location: 'Kolkata', type: 'Government', link: 'https://www.nih.nic.in/', entrance: 'NEET UG' },
+                { name: 'Dr. D.Y. Patil Homeopathic Medical College', location: 'Pune', type: 'Private', link: 'https://www.dypatil.edu/', entrance: 'NEET UG' }
+            ],
+            'BPT': [
+                { name: 'AIIMS New Delhi', location: 'New Delhi', type: 'Government', link: 'https://www.aiims.edu/', entrance: 'AIIMS Entrance' },
+                { name: 'CMC Vellore', location: 'Vellore', type: 'Private', link: 'https://www.cmch-vellore.edu/', entrance: 'NEET' },
+                { name: 'Manipal College of Health Professions', location: 'Manipal', type: 'Private', link: 'https://manipal.edu/', entrance: 'MET' }
+            ],
+            'BVSc': [
+                { name: 'Veterinary College Bangalore', location: 'Bangalore', type: 'Government', link: 'https://www.kvafsu.edu.in/', entrance: 'NEET UG' },
+                { name: 'College of Veterinary Science', location: 'Pune', type: 'Government', link: 'https://www.mahavet.gov.in/', entrance: 'NEET UG' },
+                { name: 'GADVASU Ludhiana', location: 'Ludhiana', type: 'Government', link: 'https://www.gadvasu.in/', entrance: 'NEET UG' }
+            ],
+            // More Commerce
+            'CA': [
+                { name: 'ICAI - Institute of Chartered Accountants', location: 'All India', type: 'Professional', link: 'https://www.icai.org/', entrance: 'CA Foundation' },
+                { name: 'Vidya Sagar Institute', location: 'Delhi', type: 'Private', link: 'https://www.vsi.edu.in/', entrance: 'CA Foundation' },
+                { name: 'AKP Education', location: 'Multiple Cities', type: 'Private', link: 'https://www.akpeducation.com/', entrance: 'CA Foundation' }
+            ],
+            'CS': [
+                { name: 'ICSI - Institute of Company Secretaries', location: 'All India', type: 'Professional', link: 'https://www.icsi.edu/', entrance: 'CS Foundation' }
+            ],
+            'CFA': [
+                { name: 'CFA Institute', location: 'All India', type: 'Professional', link: 'https://www.cfainstitute.org/', entrance: 'CFA Level 1' },
+                { name: 'IMS Proschool', location: 'Multiple Cities', type: 'Private', link: 'https://www.proschoolonline.com/', entrance: 'CFA Level 1' }
+            ],
+            // More Arts & Design
+            'BFA': [
+                { name: 'College of Art, Delhi', location: 'Delhi', type: 'Government', link: 'https://www.delhi.gov.in/', entrance: 'Entrance Test' },
+                { name: 'Sir JJ School of Art', location: 'Mumbai', type: 'Government', link: 'https://www.jjschoolofart.in/', entrance: 'Entrance Test' },
+                { name: 'Kala Bhavan, Santiniketan', location: 'Santiniketan', type: 'Government', link: 'https://www.visva-bharati.ac.in/', entrance: 'Entrance Test' }
+            ],
+            'MUSIC': [
+                { name: 'Delhi School of Music', location: 'Delhi', type: 'Private', link: 'https://www.delhischoolofmusic.com/', entrance: 'Audition' },
+                { name: 'KM Music Conservatory', location: 'Chennai', type: 'Private', link: 'https://www.kmconservatory.com/', entrance: 'Audition' },
+                { name: 'Swarnabhoomi Academy of Music', location: 'Chennai', type: 'Private', link: 'https://www.swarnabhoomi.org/', entrance: 'Audition' }
+            ],
+            'FILM': [
+                { name: 'FTII Pune', location: 'Pune', type: 'Government', link: 'https://www.ftii.ac.in/', entrance: 'FTII Entrance' },
+                { name: 'SRFTI Kolkata', location: 'Kolkata', type: 'Government', link: 'https://www.srfti.ac.in/', entrance: 'SRFTI Entrance' },
+                { name: 'Whistling Woods', location: 'Mumbai', type: 'Private', link: 'https://www.whistlingwoods.net/', entrance: 'Entrance Test' }
+            ],
+            'JEWELRY-DESIGN': [
+                { name: 'NIFT Delhi', location: 'Delhi', type: 'Government', link: 'https://www.nift.ac.in/', entrance: 'NIFT Entrance' },
+                { name: 'NIFT Mumbai', location: 'Mumbai', type: 'Government', link: 'https://www.nift.ac.in/', entrance: 'NIFT Entrance' },
+                { name: 'Pearl Academy', location: 'Delhi/Mumbai', type: 'Private', link: 'https://pearlacademy.com/', entrance: 'Pearl Entrance' }
+            ],
+            // More Courses
+            'B.Sc-AGRI': [
+                { name: 'IARI New Delhi', location: 'New Delhi', type: 'Government', link: 'https://www.iari.res.in/', entrance: 'ICAR AIEEA' },
+                { name: 'Punjab Agricultural University', location: 'Ludhiana', type: 'Government', link: 'https://www.pau.edu/', entrance: 'ICAR AIEEA' },
+                { name: 'TNAU Coimbatore', location: 'Coimbatore', type: 'Government', link: 'https://www.tnau.ac.in/', entrance: 'ICAR AIEEA' }
+            ],
+            'B.Sc-FORESTRY': [
+                { name: 'FRI Dehradun', location: 'Dehradun', type: 'Government', link: 'https://www.fri.res.in/', entrance: 'ICAR AIEEA' },
+                { name: 'Kerala Agricultural University', location: 'Thrissur', type: 'Government', link: 'https://www.kau.in/', entrance: 'ICAR AIEEA' }
+            ],
+            'B.Sc-ENV': [
+                { name: 'TERI School', location: 'Delhi', type: 'Private', link: 'https://www.terisas.ac.in/', entrance: 'Entrance Test' },
+                { name: 'Fergusson College', location: 'Pune', type: 'Government', link: 'https://www.fergusson.edu/', entrance: 'Merit' }
+            ],
+            'B.Ed': [
+                { name: 'Delhi University', location: 'Delhi', type: 'Government', link: 'https://www.du.ac.in/', entrance: 'DU Entrance' },
+                { name: 'Jamia Millia Islamia', location: 'Delhi', type: 'Government', link: 'https://www.jmi.ac.in/', entrance: 'JMI Entrance' },
+                { name: 'Banaras Hindu University', location: 'Varanasi', type: 'Government', link: 'https://www.bhu.ac.in/', entrance: 'BHU Entrance' }
+            ],
+            'UPSC': [
+                { name: 'Vajiram & Ravi', location: 'Delhi', type: 'Coaching', link: 'https://www.vajiramandravi.com/', entrance: 'UPSC CSE' },
+                { name: 'Vision IAS', location: 'Delhi', type: 'Coaching', link: 'https://www.visionias.in/', entrance: 'UPSC CSE' },
+                { name: 'Drishti IAS', location: 'Delhi', type: 'Coaching', link: 'https://www.drishtiias.com/', entrance: 'UPSC CSE' }
+            ],
+            // More ITI & Diploma
+            'ITI-FITTER': [
+                { name: 'Government ITI Delhi', location: 'Delhi', type: 'Government', link: 'https://iti.delhi.gov.in/', entrance: 'Merit' },
+                { name: 'Government ITI Mumbai', location: 'Mumbai', type: 'Government', link: 'https://www.mscit.gov.in/', entrance: 'Merit' },
+                { name: 'Government ITI Bangalore', location: 'Bangalore', type: 'Government', link: 'https://dte.karnataka.gov.in/', entrance: 'Merit' }
+            ],
+            'DIP-MECH': [
+                { name: 'Government Polytechnic Mumbai', location: 'Mumbai', type: 'Government', link: 'https://gpmumbai.ac.in/', entrance: 'MHT CET' },
+                { name: 'Government Polytechnic Pune', location: 'Pune', type: 'Government', link: 'https://gppune.ac.in/', entrance: 'MHT CET' },
+                { name: 'PSG Polytechnic Coimbatore', location: 'Coimbatore', type: 'Private', link: 'https://psgpolytech.ac.in/', entrance: 'Merit' }
+            ],
+            'DIP-ELEC': [
+                { name: 'Government Polytechnic Mumbai', location: 'Mumbai', type: 'Government', link: 'https://gpmumbai.ac.in/', entrance: 'MHT CET' },
+                { name: 'Government Polytechnic Pune', location: 'Pune', type: 'Government', link: 'https://gppune.ac.in/', entrance: 'MHT CET' },
+                { name: 'Pusa Polytechnic Delhi', location: 'Delhi', type: 'Government', link: 'https://pusapolytechnic.ac.in/', entrance: 'Merit' }
+            ],
+            // More ITI Courses
+            'ITI-WELDER': [
+                { name: 'Government ITI Delhi', location: 'Delhi', type: 'Government', link: 'https://iti.delhi.gov.in/', entrance: 'Merit' },
+                { name: 'Government ITI Mumbai', location: 'Mumbai', type: 'Government', link: 'https://www.mscit.gov.in/', entrance: 'Merit' },
+                { name: 'Government ITI Bangalore', location: 'Bangalore', type: 'Government', link: 'https://dte.karnataka.gov.in/', entrance: 'Merit' },
+                { name: 'Government ITI Chennai', location: 'Chennai', type: 'Government', link: 'https://www.tn.gov.in/', entrance: 'Merit' }
+            ],
+            'ITI-MECH': [
+                { name: 'Government ITI Delhi', location: 'Delhi', type: 'Government', link: 'https://iti.delhi.gov.in/', entrance: 'Merit' },
+                { name: 'Government ITI Mumbai', location: 'Mumbai', type: 'Government', link: 'https://www.mscit.gov.in/', entrance: 'Merit' },
+                { name: 'Government ITI Bangalore', location: 'Bangalore', type: 'Government', link: 'https://dte.karnataka.gov.in/', entrance: 'Merit' }
+            ],
+            'ITI-DRAUGHT': [
+                { name: 'Government ITI Delhi', location: 'Delhi', type: 'Government', link: 'https://iti.delhi.gov.in/', entrance: 'Merit' },
+                { name: 'Government ITI Mumbai', location: 'Mumbai', type: 'Government', link: 'https://www.mscit.gov.in/', entrance: 'Merit' },
+                { name: 'Government ITI Bangalore', location: 'Bangalore', type: 'Government', link: 'https://dte.karnataka.gov.in/', entrance: 'Merit' }
+            ],
+            'ITI-COPA': [
+                { name: 'Government ITI Delhi', location: 'Delhi', type: 'Government', link: 'https://iti.delhi.gov.in/', entrance: 'Merit' },
+                { name: 'Government ITI Mumbai', location: 'Mumbai', type: 'Government', link: 'https://www.mscit.gov.in/', entrance: 'Merit' },
+                { name: 'Government ITI Bangalore', location: 'Bangalore', type: 'Government', link: 'https://dte.karnataka.gov.in/', entrance: 'Merit' }
+            ],
+            'ITI-PLUMBER': [
+                { name: 'Government ITI Delhi', location: 'Delhi', type: 'Government', link: 'https://iti.delhi.gov.in/', entrance: 'Merit' },
+                { name: 'Government ITI Mumbai', location: 'Mumbai', type: 'Government', link: 'https://www.mscit.gov.in/', entrance: 'Merit' },
+                { name: 'Government ITI Bangalore', location: 'Bangalore', type: 'Government', link: 'https://dte.karnataka.gov.in/', entrance: 'Merit' }
+            ],
+            'ITI-TURNER': [
+                { name: 'Government ITI Delhi', location: 'Delhi', type: 'Government', link: 'https://iti.delhi.gov.in/', entrance: 'Merit' },
+                { name: 'Government ITI Mumbai', location: 'Mumbai', type: 'Government', link: 'https://www.mscit.gov.in/', entrance: 'Merit' },
+                { name: 'Government ITI Bangalore', location: 'Bangalore', type: 'Government', link: 'https://dte.karnataka.gov.in/', entrance: 'Merit' }
+            ],
+            'ITI-AC': [
+                { name: 'Government ITI Delhi', location: 'Delhi', type: 'Government', link: 'https://iti.delhi.gov.in/', entrance: 'Merit' },
+                { name: 'Government ITI Mumbai', location: 'Mumbai', type: 'Government', link: 'https://www.mscit.gov.in/', entrance: 'Merit' },
+                { name: 'Government ITI Bangalore', location: 'Bangalore', type: 'Government', link: 'https://dte.karnataka.gov.in/', entrance: 'Merit' }
+            ],
+            // More Diploma Courses
+            'DIP-ELEC-COMM': [
+                { name: 'Government Polytechnic Mumbai', location: 'Mumbai', type: 'Government', link: 'https://gpmumbai.ac.in/', entrance: 'MHT CET' },
+                { name: 'Government Polytechnic Pune', location: 'Pune', type: 'Government', link: 'https://gppune.ac.in/', entrance: 'MHT CET' },
+                { name: 'Pusa Polytechnic Delhi', location: 'Delhi', type: 'Government', link: 'https://pusapolytechnic.ac.in/', entrance: 'Merit' },
+                { name: 'PSG Polytechnic Coimbatore', location: 'Coimbatore', type: 'Private', link: 'https://psgpolytech.ac.in/', entrance: 'Merit' }
+            ],
+            'DIP-IT': [
+                { name: 'Government Polytechnic Mumbai', location: 'Mumbai', type: 'Government', link: 'https://gpmumbai.ac.in/', entrance: 'MHT CET' },
+                { name: 'Government Polytechnic Pune', location: 'Pune', type: 'Government', link: 'https://gppune.ac.in/', entrance: 'MHT CET' },
+                { name: 'Pusa Polytechnic Delhi', location: 'Delhi', type: 'Government', link: 'https://pusapolytechnic.ac.in/', entrance: 'Merit' },
+                { name: 'PSG Polytechnic Coimbatore', location: 'Coimbatore', type: 'Private', link: 'https://psgpolytech.ac.in/', entrance: 'Merit' }
+            ],
+            // More Engineering Specializations
+            'B.Tech-ECE-EMBEDDED': [
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-ECE-SIGNAL': [
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-ECE-TELECOM': [
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-MECH-THERMAL': [
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-MECH-AUTO': [
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Surathkal', location: 'Surathkal', type: 'Government', link: 'https://www.nitk.ac.in/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-MECH-MANUFACTURING': [
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-CIVIL-STRUCTURAL': [
+                { name: 'IIT Roorkee', location: 'Roorkee', type: 'Government', link: 'https://www.iitr.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-CIVIL-GEOTECH': [
+                { name: 'IIT Roorkee', location: 'Roorkee', type: 'Government', link: 'https://www.iitr.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-CIVIL-TRANSPORT': [
+                { name: 'IIT Roorkee', location: 'Roorkee', type: 'Government', link: 'https://www.iitr.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-CIVIL-ENV': [
+                { name: 'IIT Roorkee', location: 'Roorkee', type: 'Government', link: 'https://www.iitr.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-CIVIL-CONSTRUCTION': [
+                { name: 'IIT Roorkee', location: 'Roorkee', type: 'Government', link: 'https://www.iitr.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-EE-CORE': [
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-EE-POWER': [
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-EE-CONTROL': [
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-EE-RENEWABLE': [
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-CHEMICAL': [
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Kanpur', location: 'Kanpur', type: 'Government', link: 'https://www.iitk.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-PETRO': [
+                { name: 'IIT (ISM) Dhanbad', location: 'Dhanbad', type: 'Government', link: 'https://www.iitism.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-MINING': [
+                { name: 'IIT (ISM) Dhanbad', location: 'Dhanbad', type: 'Government', link: 'https://www.iitism.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Kharagpur', location: 'Kharagpur', type: 'Government', link: 'https://www.iitkgp.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Roorkee', location: 'Roorkee', type: 'Government', link: 'https://www.iitr.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Rourkela', location: 'Rourkela', type: 'Government', link: 'https://www.nitrkl.ac.in/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-MATERIALS': [
+                { name: 'IIT Kanpur', location: 'Kanpur', type: 'Government', link: 'https://www.iitk.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Kharagpur', location: 'Kharagpur', type: 'Government', link: 'https://www.iitkgp.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Roorkee', location: 'Roorkee', type: 'Government', link: 'https://www.iitr.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' }
+            ],
+            'B.Tech-BIOMED': [
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-MARINE': [
+                { name: 'IIT Kharagpur', location: 'Kharagpur', type: 'Government', link: 'https://www.iitkgp.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'Indian Maritime University', location: 'Chennai', type: 'Government', link: 'https://www.imu.edu.in/', entrance: 'IMU CET' },
+                { name: 'Tolani Maritime Institute', location: 'Pune', type: 'Private', link: 'https://www.tmi.tolani.edu/', entrance: 'TMI Entrance' },
+                { name: 'Cochin University', location: 'Kochi', type: 'Government', link: 'https://www.cusat.ac.in/', entrance: 'CUSAT' }
+            ],
+            'B.Tech-AVIATION': [
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Kanpur', location: 'Kanpur', type: 'Government', link: 'https://www.iitk.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-SEMI': [
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Bombay', location: 'Mumbai', type: 'Government', link: 'https://www.iitb.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIIT Hyderabad', location: 'Hyderabad', type: 'Government', link: 'https://www.iiit.ac.in/', entrance: 'JEE Main' }
+            ],
+            'B.Tech-BIO': [
+                { name: 'IIT Kharagpur', location: 'Kharagpur', type: 'Government', link: 'https://www.iitkgp.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Roorkee', location: 'Roorkee', type: 'Government', link: 'https://www.iitr.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Guwahati', location: 'Guwahati', type: 'Government', link: 'https://www.iitg.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' }
+            ],
+            // Other Degrees
+            'B.Plan': [
+                { name: 'SPA Delhi', location: 'Delhi', type: 'Government', link: 'https://www.spa.ac.in/', entrance: 'NATA' },
+                { name: 'IIT Roorkee', location: 'Roorkee', type: 'Government', link: 'https://www.iitr.ac.in/', entrance: 'JEE B.Arch' },
+                { name: 'CEPT University', location: 'Ahmedabad', type: 'Private', link: 'https://cept.ac.in/', entrance: 'NATA' },
+                { name: 'JNAFAU Hyderabad', location: 'Hyderabad', type: 'Government', link: 'https://www.jnafau.ac.in/', entrance: 'NATA' }
+            ],
+            'B.Sc': [
+                { name: 'Delhi University', location: 'Delhi', type: 'Government', link: 'https://www.du.ac.in/', entrance: 'CUET' },
+                { name: 'JNU', location: 'Delhi', type: 'Government', link: 'https://www.jnu.ac.in/', entrance: 'JNUEE' },
+                { name: 'BHU Varanasi', location: 'Varanasi', type: 'Government', link: 'https://www.bhu.ac.in/', entrance: 'BHU Entrance' },
+                { name: 'Jamia Millia Islamia', location: 'Delhi', type: 'Government', link: 'https://www.jmi.ac.in/', entrance: 'JMI Entrance' },
+                { name: 'Presidency College Chennai', location: 'Chennai', type: 'Government', link: 'https://presidencycollege.ac.in/', entrance: 'Merit' }
+            ],
+            'B.Sc-NAUTICAL': [
+                { name: 'Indian Maritime University', location: 'Chennai', type: 'Government', link: 'https://www.imu.edu.in/', entrance: 'IMU CET' },
+                { name: 'Tolani Maritime Institute', location: 'Pune', type: 'Private', link: 'https://www.tmi.tolani.edu/', entrance: 'TMI Entrance' },
+                { name: 'Samundra Institute', location: 'Lonavala', type: 'Private', link: 'https://www.sims.edu.in/', entrance: 'SIMS Entrance' },
+                { name: 'Cochin University', location: 'Kochi', type: 'Government', link: 'https://www.cusat.ac.in/', entrance: 'CUSAT' }
+            ],
+            // More Medical Courses
+            'PARAMEDICAL': [
+                { name: 'AIIMS New Delhi', location: 'New Delhi', type: 'Government', link: 'https://www.aiims.edu/', entrance: 'AIIMS Entrance' },
+                { name: 'CMC Vellore', location: 'Vellore', type: 'Private', link: 'https://www.cmch-vellore.edu/', entrance: 'NEET' },
+                { name: 'JIPMER Puducherry', location: 'Puducherry', type: 'Government', link: 'https://www.jipmer.edu.in/', entrance: 'NEET' },
+                { name: 'Manipal University', location: 'Manipal', type: 'Private', link: 'https://manipal.edu/', entrance: 'MET' }
+            ],
+            'B.Sc-MLT': [
+                { name: 'AIIMS New Delhi', location: 'New Delhi', type: 'Government', link: 'https://www.aiims.edu/', entrance: 'AIIMS Entrance' },
+                { name: 'CMC Vellore', location: 'Vellore', type: 'Private', link: 'https://www.cmch-vellore.edu/', entrance: 'NEET' },
+                { name: 'JIPMER Puducherry', location: 'Puducherry', type: 'Government', link: 'https://www.jipmer.edu.in/', entrance: 'NEET' },
+                { name: 'Manipal University', location: 'Manipal', type: 'Private', link: 'https://manipal.edu/', entrance: 'MET' }
+            ],
+            'B.Sc-RADIOLOGY': [
+                { name: 'AIIMS New Delhi', location: 'New Delhi', type: 'Government', link: 'https://www.aiims.edu/', entrance: 'AIIMS Entrance' },
+                { name: 'CMC Vellore', location: 'Vellore', type: 'Private', link: 'https://www.cmch-vellore.edu/', entrance: 'NEET' },
+                { name: 'JIPMER Puducherry', location: 'Puducherry', type: 'Government', link: 'https://www.jipmer.edu.in/', entrance: 'NEET' },
+                { name: 'Manipal University', location: 'Manipal', type: 'Private', link: 'https://manipal.edu/', entrance: 'MET' }
+            ],
+            'BASLP': [
+                { name: 'AIIMS New Delhi', location: 'New Delhi', type: 'Government', link: 'https://www.aiims.edu/', entrance: 'AIIMS Entrance' },
+                { name: 'CMC Vellore', location: 'Vellore', type: 'Private', link: 'https://www.cmch-vellore.edu/', entrance: 'NEET' },
+                { name: 'Manipal University', location: 'Manipal', type: 'Private', link: 'https://manipal.edu/', entrance: 'MET' },
+                { name: 'All India Institute of Speech', location: 'Mysore', type: 'Government', link: 'https://www.aiishmysore.in/', entrance: 'AIISH Entrance' }
+            ],
+            'B.Sc-FISH': [
+                { name: 'Cochin University', location: 'Kochi', type: 'Government', link: 'https://www.cusat.ac.in/', entrance: 'CUSAT' },
+                { name: 'Central Institute of Fisheries', location: 'Kochi', type: 'Government', link: 'https://www.cife.edu.in/', entrance: 'ICAR AIEEA' },
+                { name: 'Tamil Nadu Fisheries University', location: 'Nagapattinam', type: 'Government', link: 'https://www.tnfu.ac.in/', entrance: 'ICAR AIEEA' }
+            ],
+            'B.Sc-HORTICULTURE': [
+                { name: 'IARI New Delhi', location: 'New Delhi', type: 'Government', link: 'https://www.iari.res.in/', entrance: 'ICAR AIEEA' },
+                { name: 'Punjab Agricultural University', location: 'Ludhiana', type: 'Government', link: 'https://www.pau.edu/', entrance: 'ICAR AIEEA' },
+                { name: 'TNAU Coimbatore', location: 'Coimbatore', type: 'Government', link: 'https://www.tnau.ac.in/', entrance: 'ICAR AIEEA' }
+            ],
+            'B.Sc-HOMESCI': [
+                { name: 'Delhi University', location: 'Delhi', type: 'Government', link: 'https://www.du.ac.in/', entrance: 'CUET' },
+                { name: 'BHU Varanasi', location: 'Varanasi', type: 'Government', link: 'https://www.bhu.ac.in/', entrance: 'BHU Entrance' },
+                { name: 'Jamia Millia Islamia', location: 'Delhi', type: 'Government', link: 'https://www.jmi.ac.in/', entrance: 'JMI Entrance' }
+            ],
+            'B.Sc-MARINE': [
+                { name: 'Cochin University', location: 'Kochi', type: 'Government', link: 'https://www.cusat.ac.in/', entrance: 'CUSAT' },
+                { name: 'Andhra University', location: 'Visakhapatnam', type: 'Government', link: 'https://www.andhrauniversity.edu.in/', entrance: 'AU Entrance' },
+                { name: 'Goa University', location: 'Goa', type: 'Government', link: 'https://www.unigoa.ac.in/', entrance: 'GU Entrance' }
+            ],
+            'Pharm.D': [
+                { name: 'NIPER Mohali', location: 'Mohali', type: 'Government', link: 'https://niper.ac.in/', entrance: 'NIPER JEE' },
+                { name: 'JSS College of Pharmacy', location: 'Mysore', type: 'Private', link: 'https://jssuni.edu.in/', entrance: 'NEET/State' },
+                { name: 'Manipal College of Pharmaceutical Sciences', location: 'Manipal', type: 'Private', link: 'https://manipal.edu/', entrance: 'MET' },
+                { name: 'BITS Pilani', location: 'Pilani', type: 'Private', link: 'https://www.bits-pilani.ac.in/', entrance: 'BITSAT' }
+            ],
+            // More Commerce Courses
+            'CMA': [
+                { name: 'ICMAI - Institute of Cost Accountants', location: 'All India', type: 'Professional', link: 'https://www.icmai.in/', entrance: 'CMA Foundation' },
+                { name: 'Vidya Sagar Institute', location: 'Delhi', type: 'Private', link: 'https://www.vsi.edu.in/', entrance: 'CMA Foundation' }
+            ],
+            'ACTUARY': [
+                { name: 'Institute of Actuaries of India', location: 'All India', type: 'Professional', link: 'https://www.actuariesindia.org/', entrance: 'Actuarial Exams' },
+                { name: 'IMS Proschool', location: 'Multiple Cities', type: 'Private', link: 'https://www.proschoolonline.com/', entrance: 'Actuarial Exams' }
+            ],
+            'FINTECH': [
+                { name: 'NMIMS Mumbai', location: 'Mumbai', type: 'Private', link: 'https://www.nmims.edu/', entrance: 'NPAT' },
+                { name: 'Symbiosis Pune', location: 'Pune', type: 'Private', link: 'https://www.symbiosis.ac.in/', entrance: 'SET' },
+                { name: 'Christ University Bangalore', location: 'Bangalore', type: 'Private', link: 'https://christuniversity.in/', entrance: 'CUET' }
+            ],
+            'HR': [
+                { name: 'XLRI Jamshedpur', location: 'Jamshedpur', type: 'Private', link: 'https://www.xlri.ac.in/', entrance: 'XAT' },
+                { name: 'TISS Mumbai', location: 'Mumbai', type: 'Government', link: 'https://www.tiss.edu/', entrance: 'TISS NET' },
+                { name: 'Symbiosis Pune', location: 'Pune', type: 'Private', link: 'https://www.symbiosis.ac.in/', entrance: 'SET' }
+            ],
+            'CONSULTING': [
+                { name: 'IIM Ahmedabad', location: 'Ahmedabad', type: 'Government', link: 'https://www.iima.ac.in/', entrance: 'CAT' },
+                { name: 'IIM Bangalore', location: 'Bangalore', type: 'Government', link: 'https://www.iimb.ac.in/', entrance: 'CAT' },
+                { name: 'IIM Calcutta', location: 'Kolkata', type: 'Government', link: 'https://www.iimcal.ac.in/', entrance: 'CAT' },
+                { name: 'XLRI Jamshedpur', location: 'Jamshedpur', type: 'Private', link: 'https://www.xlri.ac.in/', entrance: 'XAT' }
+            ],
+            'BMS': [
+                { name: 'NMIMS Mumbai', location: 'Mumbai', type: 'Private', link: 'https://www.nmims.edu/', entrance: 'NPAT' },
+                { name: 'Symbiosis Pune', location: 'Pune', type: 'Private', link: 'https://www.symbiosis.ac.in/', entrance: 'SET' },
+                { name: 'Christ University Bangalore', location: 'Bangalore', type: 'Private', link: 'https://christuniversity.in/', entrance: 'CUET' }
+            ],
+            'DIGITAL-MARKETING': [
+                { name: 'MICA Ahmedabad', location: 'Ahmedabad', type: 'Private', link: 'https://www.mica.ac.in/', entrance: 'MICAT' },
+                { name: 'Symbiosis Pune', location: 'Pune', type: 'Private', link: 'https://www.symbiosis.ac.in/', entrance: 'SET' },
+                { name: 'Amity University', location: 'Noida', type: 'Private', link: 'https://www.amity.edu/', entrance: 'AEEE' }
+            ],
+            'DATA-ANALYTICS': [
+                { name: 'IIT Madras', location: 'Chennai', type: 'Government', link: 'https://www.iitm.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIT Delhi', location: 'Delhi', type: 'Government', link: 'https://home.iitd.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'IIIT Hyderabad', location: 'Hyderabad', type: 'Government', link: 'https://www.iiit.ac.in/', entrance: 'JEE Main' },
+                { name: 'ISI Kolkata', location: 'Kolkata', type: 'Government', link: 'https://www.isical.ac.in/', entrance: 'ISI Entrance' }
+            ],
+            // More Arts Courses
+            'SPORTS': [
+                { name: 'Lakshmibai National Institute', location: 'Gwalior', type: 'Government', link: 'https://www.lnipe.edu.in/', entrance: 'LNIPE Entrance' },
+                { name: 'NIS Patiala', location: 'Patiala', type: 'Government', link: 'https://www.nis.nic.in/', entrance: 'NIS Entrance' },
+                { name: 'Delhi University', location: 'Delhi', type: 'Government', link: 'https://www.du.ac.in/', entrance: 'CUET' }
+            ],
+            'EVENT': [
+                { name: 'Amity University', location: 'Noida', type: 'Private', link: 'https://www.amity.edu/', entrance: 'AEEE' },
+                { name: 'Symbiosis Pune', location: 'Pune', type: 'Private', link: 'https://www.symbiosis.ac.in/', entrance: 'SET' },
+                { name: 'Christ University Bangalore', location: 'Bangalore', type: 'Private', link: 'https://christuniversity.in/', entrance: 'CUET' }
+            ],
+            'TRAVEL': [
+                { name: 'IHM Mumbai', location: 'Mumbai', type: 'Government', link: 'https://www.ihmctan.edu/', entrance: 'NCHMCT JEE' },
+                { name: 'IHM Delhi', location: 'Delhi', type: 'Government', link: 'https://www.ihmctan.edu/', entrance: 'NCHMCT JEE' },
+                { name: 'Amity University', location: 'Noida', type: 'Private', link: 'https://www.amity.edu/', entrance: 'AEEE' }
+            ],
+            'FORENSIC': [
+                { name: 'Gujarat Forensic Sciences University', location: 'Gandhinagar', type: 'Government', link: 'https://www.gfsu.edu.in/', entrance: 'GFSU Entrance' },
+                { name: 'Amity University', location: 'Noida', type: 'Private', link: 'https://www.amity.edu/', entrance: 'AEEE' },
+                { name: 'Lovely Professional University', location: 'Phagwara', type: 'Private', link: 'https://www.lpu.in/', entrance: 'LPU NEST' }
+            ],
+            'BPA': [
+                { name: 'NSD Delhi', location: 'Delhi', type: 'Government', link: 'https://www.nsd.gov.in/', entrance: 'NSD Entrance' },
+                { name: 'FTII Pune', location: 'Pune', type: 'Government', link: 'https://www.ftii.ac.in/', entrance: 'FTII Entrance' },
+                { name: 'Kalakshetra Foundation', location: 'Chennai', type: 'Government', link: 'https://www.kalakshetra.in/', entrance: 'Kalakshetra Entrance' }
+            ],
+            'B.F.Tech': [
+                { name: 'NIFT Delhi', location: 'Delhi', type: 'Government', link: 'https://www.nift.ac.in/', entrance: 'NIFT Entrance' },
+                { name: 'NIFT Mumbai', location: 'Mumbai', type: 'Government', link: 'https://www.nift.ac.in/', entrance: 'NIFT Entrance' },
+                { name: 'NIFT Bangalore', location: 'Bangalore', type: 'Government', link: 'https://www.nift.ac.in/', entrance: 'NIFT Entrance' }
+            ],
+            'BHM': [
+                { name: 'IHM Mumbai', location: 'Mumbai', type: 'Government', link: 'https://www.ihmctan.edu/', entrance: 'NCHMCT JEE' },
+                { name: 'IHM Delhi', location: 'Delhi', type: 'Government', link: 'https://www.ihmctan.edu/', entrance: 'NCHMCT JEE' },
+                { name: 'IHM Bangalore', location: 'Bangalore', type: 'Government', link: 'https://www.ihmctan.edu/', entrance: 'NCHMCT JEE' },
+                { name: 'Welcomgroup Graduate School', location: 'Manipal', type: 'Private', link: 'https://manipal.edu/', entrance: 'MET' }
+            ],
+            'QUANTITY-SURVEYOR': [
+                { name: 'IIT Roorkee', location: 'Roorkee', type: 'Government', link: 'https://www.iitr.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' },
+                { name: 'SPA Delhi', location: 'Delhi', type: 'Government', link: 'https://www.spa.ac.in/', entrance: 'NATA' }
+            ],
+            'SURVEYOR': [
+                { name: 'IIT Roorkee', location: 'Roorkee', type: 'Government', link: 'https://www.iitr.ac.in/', entrance: 'JEE Advanced' },
+                { name: 'NIT Trichy', location: 'Tiruchirappalli', type: 'Government', link: 'https://www.nitt.edu/', entrance: 'JEE Main' },
+                { name: 'Government Polytechnic Mumbai', location: 'Mumbai', type: 'Government', link: 'https://gpmumbai.ac.in/', entrance: 'MHT CET' }
+            ],
+            'CONTENT-CREATION': [
+                { name: 'FTII Pune', location: 'Pune', type: 'Government', link: 'https://www.ftii.ac.in/', entrance: 'FTII Entrance' },
+                { name: 'Whistling Woods', location: 'Mumbai', type: 'Private', link: 'https://www.whistlingwoods.net/', entrance: 'Entrance Test' },
+                { name: 'Symbiosis Pune', location: 'Pune', type: 'Private', link: 'https://www.symbiosis.ac.in/', entrance: 'SET' }
+            ],
+            'CULINARY': [
+                { name: 'IHM Mumbai', location: 'Mumbai', type: 'Government', link: 'https://www.ihmctan.edu/', entrance: 'NCHMCT JEE' },
+                { name: 'IHM Delhi', location: 'Delhi', type: 'Government', link: 'https://www.ihmctan.edu/', entrance: 'NCHMCT JEE' },
+                { name: 'Welcomgroup Graduate School', location: 'Manipal', type: 'Private', link: 'https://manipal.edu/', entrance: 'MET' }
+            ],
+            'LIBRARY': [
+                { name: 'Delhi University', location: 'Delhi', type: 'Government', link: 'https://www.du.ac.in/', entrance: 'CUET' },
+                { name: 'BHU Varanasi', location: 'Varanasi', type: 'Government', link: 'https://www.bhu.ac.in/', entrance: 'BHU Entrance' },
+                { name: 'Jamia Millia Islamia', location: 'Delhi', type: 'Government', link: 'https://www.jmi.ac.in/', entrance: 'JMI Entrance' }
+            ],
+            'PHYSICAL-ED': [
+                { name: 'Lakshmibai National Institute', location: 'Gwalior', type: 'Government', link: 'https://www.lnipe.edu.in/', entrance: 'LNIPE Entrance' },
+                { name: 'NIS Patiala', location: 'Patiala', type: 'Government', link: 'https://www.nis.nic.in/', entrance: 'NIS Entrance' },
+                { name: 'Delhi University', location: 'Delhi', type: 'Government', link: 'https://www.du.ac.in/', entrance: 'CUET' }
+            ],
+            'SOCIAL-WORK': [
+                { name: 'TISS Mumbai', location: 'Mumbai', type: 'Government', link: 'https://www.tiss.edu/', entrance: 'TISS NET' },
+                { name: 'Delhi University', location: 'Delhi', type: 'Government', link: 'https://www.du.ac.in/', entrance: 'CUET' },
+                { name: 'Jamia Millia Islamia', location: 'Delhi', type: 'Government', link: 'https://www.jmi.ac.in/', entrance: 'JMI Entrance' }
+            ],
+            'IMPORT-EXPORT': [
+                { name: 'IIFT Delhi', location: 'Delhi', type: 'Government', link: 'https://www.iift.ac.in/', entrance: 'IIFT Entrance' },
+                { name: 'IIFT Kolkata', location: 'Kolkata', type: 'Government', link: 'https://www.iift.ac.in/', entrance: 'IIFT Entrance' },
+                { name: 'Amity University', location: 'Noida', type: 'Private', link: 'https://www.amity.edu/', entrance: 'AEEE' }
+            ]
             }
         };
+
+        // Function to get colleges for a course
+        function getCollegesForCourse(courseId) {
+            // Direct match
+            if (matrix.colleges[courseId]) {
+                return matrix.colleges[courseId];
+            }
+            
+            // Try to find by sector or partial match
+            const course = findCourseById(courseId);
+            if (course) {
+                // Try sector-based matching
+                const sector = course.sector || courseId;
+                
+                // Try exact sector match
+                for (const [key, colleges] of Object.entries(matrix.colleges)) {
+                    if (key === sector || key.includes(sector) || sector.includes(key)) {
+                        return colleges;
+                    }
+                }
+                
+                // Try partial match on course name
+                const courseName = course.name || '';
+                for (const [key, colleges] of Object.entries(matrix.colleges)) {
+                    if (courseName.toLowerCase().includes(key.toLowerCase()) || 
+                        key.toLowerCase().includes(courseName.toLowerCase().substring(0, 10))) {
+                        return colleges;
+                    }
+                }
+            }
+            
+            // Try generic matches for common patterns
+            if (courseId.includes('B.Tech')) {
+                return matrix.colleges['B.Tech-CSE-CORE'] || [];
+            }
+            if (courseId.includes('MBBS') || courseId.includes('Medical')) {
+                return matrix.colleges['MBBS'] || [];
+            }
+            if (courseId.includes('B.Com') || courseId.includes('Commerce')) {
+                return matrix.colleges['B.Com'] || [];
+            }
+            if (courseId.includes('LLB') || courseId.includes('Law')) {
+                return matrix.colleges['LLB'] || [];
+            }
+            if (courseId.includes('ITI')) {
+                return matrix.colleges['ITI-ELEC'] || [];
+            }
+            if (courseId.includes('DIP') || courseId.includes('Diploma')) {
+                return matrix.colleges['DIP-CIVIL'] || [];
+            }
+            
+            return [];
+        }
+
+        // Helper function to find course by ID
+        function findCourseById(courseId) {
+            // Search in 10th courses
+            for (const stream in matrix['10th'].courses) {
+                const courses = matrix['10th'].courses[stream];
+                const found = courses.find(c => c.id === courseId);
+                if (found) return found;
+            }
+            
+            // Search in 12th courses
+            for (const stream in matrix['12th'].courses) {
+                const courseData = matrix['12th'].courses[stream];
+                if (Array.isArray(courseData)) {
+                    const found = courseData.find(c => c.id === courseId);
+                    if (found) return found;
+                } else if (courseData.branches) {
+                    for (const branch of courseData.branches) {
+                        if (branch.id === courseId) return branch;
+                        if (branch.specializations) {
+                            const found = branch.specializations.find(s => s.id === courseId);
+                            if (found) return found;
+                        }
+                    }
+                }
+            }
+            
+            return null;
+        }
 
         let currentPath = { level: null, stream: null, course: null };
 
@@ -2291,7 +3091,7 @@
                     const growthHtml = course.growth ? `<span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[9px] font-semibold"><i class="fas fa-chart-line mr-1"></i>${course.growth} Growth</span>` : '';
                     
                     content.innerHTML += `
-                        <button onclick="selectCourse('${course.sector}')" class="flex-1 min-w-[280px] p-5 rounded-xl border-2 bg-slate-50 text-left hover:border-indigo-400 transition-all sector-card">
+                        <button onclick="selectCourse('${course.sector}', '${course.id}')" class="flex-1 min-w-[280px] p-5 rounded-xl border-2 bg-slate-50 text-left hover:border-indigo-400 transition-all sector-card">
                             <h5 class="font-bold text-slate-800 text-lg">${course.name}</h5>
                             <p class="text-[9px] text-slate-400 mt-1">${course.roles}</p>
                             ${entryReqHtml}
@@ -2329,7 +3129,7 @@
                                 const sector = spec.sector || branch.sector;
                                 
                                 content.innerHTML += `
-                                    <button onclick="selectCourse('${sector}')" class="flex-1 min-w-[280px] p-5 rounded-xl border-2 border-indigo-200 bg-indigo-50 text-left hover:border-indigo-400 hover:bg-indigo-100 transition-all sector-card">
+                                    <button onclick="selectCourse('${sector}', '${spec.id}')" class="flex-1 min-w-[280px] p-5 rounded-xl border-2 border-indigo-200 bg-indigo-50 text-left hover:border-indigo-400 hover:bg-indigo-100 transition-all sector-card">
                                         <div class="flex items-center gap-2 mb-2">
                                             <span class="bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Specialization</span>
                                             <h5 class="font-bold text-slate-800 text-lg">${spec.name}</h5>
@@ -2381,7 +3181,7 @@
                         const growthHtml = course.growth ? `<span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[9px] font-semibold"><i class="fas fa-chart-line mr-1"></i>${course.growth} Growth</span>` : '';
                         
                         content.innerHTML += `
-                            <button onclick="selectCourse('${course.sector}')" class="flex-1 min-w-[280px] p-5 rounded-xl border-2 bg-slate-50 text-left hover:border-indigo-400 transition-all sector-card">
+                            <button onclick="selectCourse('${course.sector}', '${course.id}')" class="flex-1 min-w-[280px] p-5 rounded-xl border-2 bg-slate-50 text-left hover:border-indigo-400 transition-all sector-card">
                                 <h5 class="font-bold text-slate-800 text-lg">${course.name}</h5>
                                 <p class="text-[9px] text-slate-400 mt-1">${course.roles}</p>
                                 ${entryReqHtml}
@@ -2398,9 +3198,52 @@
             }
         }
 
-        function selectCourse(sector) {
+        function selectCourse(sector, courseId = null) {
             currentPath.course = sector;
+            if (courseId) {
+                currentPath.courseId = courseId;
+                showColleges(courseId);
+            }
             showHierarchy(sector);
+        }
+
+        function showColleges(courseId) {
+            const colleges = getCollegesForCourse(courseId);
+            const container = document.getElementById('colleges-container');
+            const content = document.getElementById('colleges-content');
+            
+            if (colleges.length > 0) {
+                container.classList.remove('hidden');
+                content.innerHTML = '';
+                
+                colleges.forEach(college => {
+                    const typeColor = college.type === 'Government' ? 'bg-green-100 text-green-700' : 
+                                     college.type === 'Private' ? 'bg-blue-100 text-blue-700' : 
+                                     'bg-purple-100 text-purple-700';
+                    content.innerHTML += `
+                        <div class="p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-400 transition-all bg-white shadow-sm">
+                            <div class="flex items-start justify-between mb-2">
+                                <h5 class="font-bold text-slate-800 text-base">${college.name}</h5>
+                                <span class="${typeColor} px-2 py-1 rounded text-[9px] font-semibold">${college.type}</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mb-2"><i class="fas fa-map-marker-alt mr-1"></i>${college.location}</p>
+                            <p class="text-[10px] text-slate-500 mb-3"><i class="fas fa-graduation-cap mr-1"></i>Entrance: ${college.entrance}</p>
+                            <a href="${college.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-indigo-600 hover:text-indigo-800 text-sm font-semibold transition-colors">
+                                Visit Website <i class="fas fa-external-link-alt text-[10px]"></i>
+                            </a>
+                        </div>
+                    `;
+                });
+            } else {
+                // Show message if no colleges found
+                container.classList.remove('hidden');
+                content.innerHTML = `
+                    <div class="col-span-full p-6 rounded-xl border-2 border-slate-200 bg-slate-50 text-center">
+                        <p class="text-slate-600 mb-2"><i class="fas fa-info-circle mr-2"></i>College information for this course is being updated.</p>
+                        <p class="text-xs text-slate-500">Please check back soon or visit official university websites for admission details.</p>
+                    </div>
+                `;
+            }
         }
 
         function filterCourses() {
