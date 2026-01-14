@@ -164,14 +164,19 @@
                     'ITI': [
                         { id: 'ITI-ELEC', name: 'Electrician', sector: 'Manufacturing', entry: '₹1.8-3 LPA', age: '16-18', roles: 'Railways, NTPC, State Boards' },
                         { id: 'ITI-FITTER', name: 'Fitter/Mechanical', sector: 'Manufacturing', entry: '₹1.68-2.64 LPA', age: '16-18', roles: 'Manufacturing, Defense, BHEL' },
-                        { id: 'ITI-WELDER', name: 'Welder', sector: 'Manufacturing', entry: '₹2.16-6 LPA', age: '16-18', roles: 'Shipyard, Construction' },
+                        { id: 'ITI-WELDER', name: 'Welder', sector: 'Manufacturing', entry: '₹2.16-6 LPA', age: '16-18', roles: 'Shipyard, Construction (Highest Growth)' },
                         { id: 'ITI-MECH', name: 'Mechanic Motor Vehicle', sector: 'Manufacturing', entry: '₹1.8-4.8 LPA', age: '16-18', roles: 'Auto Industry, Transport' },
-                        { id: 'ITI-COPA', name: 'COPA (Computer Operator)', sector: 'IT', entry: '₹1.44-2.4 LPA', age: '16-18', roles: 'Government Offices, IT Dept' }
+                        { id: 'ITI-DRAUGHT', name: 'Draughtsman (Civil/Mechanical)', sector: 'Manufacturing', entry: '₹1.92-3.36 LPA', age: '16-18', roles: 'PWD, Construction, Design Firms' },
+                        { id: 'ITI-COPA', name: 'COPA (Computer Operator)', sector: 'IT', entry: '₹1.44-2.4 LPA', age: '16-18', roles: 'Government Offices, IT Dept' },
+                        { id: 'ITI-PLUMBER', name: 'Plumber', sector: 'Manufacturing', entry: '₹1.44-2.16 LPA', age: '16-18', roles: 'Municipal, Maintenance Dept' },
+                        { id: 'ITI-TURNER', name: 'Turner', sector: 'Manufacturing', entry: '₹1.56-2.52 LPA', age: '16-18', roles: 'Machine Shops, PSU' },
+                        { id: 'ITI-AC', name: 'Refrigeration & AC Mechanic', sector: 'Manufacturing', entry: '₹1.8-2.88 LPA', age: '16-18', roles: 'Appliance Companies, Hotels' }
                     ],
                     'DIPLOMA': [
                         { id: 'DIP-CIVIL', name: 'Civil Engineering Diploma', sector: 'Manufacturing', entry: '₹3-5.4 LPA', age: '16-18', roles: 'Site Supervisor, Junior Engineer' },
                         { id: 'DIP-MECH', name: 'Mechanical Engineering Diploma', sector: 'Manufacturing', entry: '₹2.64-3.36 LPA', age: '16-18', roles: 'PSUs (BHEL, SAIL)' },
                         { id: 'DIP-ELEC', name: 'Electrical Engineering Diploma', sector: 'Manufacturing', entry: '₹2.88-3.84 LPA', age: '16-18', roles: 'Power Boards, NTPC' },
+                        { id: 'DIP-ELEC-COMM', name: 'Electronics Engineering Diploma', sector: 'Telecom', entry: '₹2.4-3.36 LPA', age: '16-18', roles: 'Telecom, Broadcast' },
                         { id: 'DIP-IT', name: 'IT/Computer Diploma', sector: 'IT', entry: '₹2.16-3.12 LPA', age: '16-18', roles: 'Government Offices, IT Support' }
                     ]
                 }
@@ -189,7 +194,11 @@
                         { id: 'B.Tech-MECH', name: 'B.Tech Mechanical', sector: 'Manufacturing', entry: '₹3-7 LPA', age: '18-23', roles: 'Automotive Engineer' },
                         { id: 'B.Tech-CIVIL', name: 'B.Tech Civil', sector: 'Manufacturing', entry: '₹3-6 LPA', age: '18-23', roles: 'Infrastructure Engineer' },
                         { id: 'B.Tech-ECE', name: 'B.Tech Electronics & Communication', sector: 'Telecom', entry: '₹3-7 LPA', age: '18-23', roles: 'Telecom Engineer' },
+                        { id: 'B.Tech-EE', name: 'B.Tech Electrical Engineering', sector: 'Manufacturing', entry: '₹3.5-6.5 LPA', age: '18-23', roles: 'Power Systems, Electrical Engineer' },
                         { id: 'B.Tech-AERO', name: 'B.Tech Aerospace', sector: 'Defense', entry: '₹8-18 LPA', age: '18-23', roles: 'Defense/Space Engineer' },
+                        { id: 'B.Tech-DS', name: 'B.Tech Data Science/AI', sector: 'IT', entry: '₹6-10 LPA', age: '18-23', roles: 'AI/ML Engineer (15-20% premium)' },
+                        { id: 'B.Tech-PETRO', name: 'B.Tech Petroleum Engineering', sector: 'Manufacturing', entry: '₹10-20 LPA', age: '18-23', roles: 'Energy Sector Engineer' },
+                        { id: 'B.Tech-BIO', name: 'B.Tech Biotechnology/Biomedical', sector: 'FMCG', entry: '₹4-8 LPA', age: '18-23', roles: 'Pharma R&D, Healthcare' },
                         { id: 'B.Arch', name: 'B.Arch Architecture', sector: 'Manufacturing', entry: '₹3-6 LPA', age: '18-23', roles: 'Architect, Designer' },
                         { id: 'B.Sc', name: 'B.Sc (Physics/Chemistry/Math)', sector: 'Research', entry: '₹2.5-4 LPA', age: '18-23', roles: 'Research Scientist' }
                     ],
@@ -197,7 +206,8 @@
                         { id: 'MBBS', name: 'MBBS (Medical)', sector: 'Healthcare', entry: '₹8-15 LPA', age: '18-23', roles: 'Doctor, Specialist' },
                         { id: 'BDS', name: 'BDS (Dentistry)', sector: 'Healthcare', entry: '₹6-10 LPA', age: '18-23', roles: 'Dentist' },
                         { id: 'B.Pharm', name: 'B.Pharm (Pharmacy)', sector: 'FMCG', entry: '₹4-10 LPA', age: '18-23', roles: 'Pharmacist, Pharma R&D' },
-                        { id: 'B.Sc-Nursing', name: 'B.Sc Nursing', sector: 'Healthcare', entry: '₹3.5-5 LPA', age: '18-23', roles: 'Registered Nurse' }
+                        { id: 'B.Sc-Nursing', name: 'B.Sc Nursing', sector: 'Healthcare', entry: '₹3.5-5 LPA', age: '18-23', roles: 'Registered Nurse' },
+                        { id: 'PARAMEDICAL', name: 'Paramedical Courses', sector: 'Healthcare', entry: '₹2.5-4 LPA', age: '18-21', roles: 'Medical Technician' }
                     ],
                     'COMMERCE': [
                         { id: 'B.Com', name: 'B.Com (Commerce)', sector: 'Banking', entry: '₹1.8-5 LPA', age: '18-23', roles: 'Accountant, Banker' },
@@ -207,6 +217,7 @@
                     ],
                     'ARTS': [
                         { id: 'BA', name: 'BA (Arts)', sector: 'Education', entry: '₹2-4 LPA', age: '18-23', roles: 'Teacher, Government Jobs' },
+                        { id: 'UPSC', name: 'UPSC Civil Services (IAS/IPS)', sector: 'Government', entry: '₹11-13 LPA', age: '21-32', roles: 'SDM, DM, Commissioner, Secretary' },
                         { id: 'LLB', name: 'LLB (Law)', sector: 'Legal', entry: '₹6-10 LPA', age: '18-30', roles: 'Lawyer, Legal Advisor' },
                         { id: 'JOURNALISM', name: 'Journalism & Mass Comm', sector: 'Media', entry: '₹3-6 LPA', age: '18-23', roles: 'Reporter, Editor, Anchor' },
                         { id: 'B.Des', name: 'B.Des (Design)', sector: 'Media', entry: '₹3-8 LPA', age: '18-23', roles: 'Graphic Designer, UX/UI Designer' }
@@ -334,6 +345,21 @@
                     { r: 'Level 3: Manager / Senior Manager', p: '₹20-40 LPA', d: '6-12 Yrs Exp', exp: '6-12 years', age: '30-42' },
                     { r: 'Level 4: General Manager / DGM', p: '₹40-70 LPA', d: '12-20 Yrs Exp', exp: '12-20 years', age: '38-50' },
                     { r: 'Level 5: Executive Director / CMD', p: '₹70-100+ LPA', d: '20+ Yrs Exp', exp: '20+ years', age: '48-60' }
+                ]},
+                'Government': { title: 'Government & Civil Services (IAS/IPS) Ladder', range: '₹11-36 LPA', age: '21-60', exp: '0-37+ years', steps: [
+                    { r: 'Level 1: SDM / Assistant Secretary', p: '₹11-13 LPA', d: 'Entry via UPSC', exp: '0-4 years', age: '21-32' },
+                    { r: 'Level 2: District Magistrate (DM)', p: '₹22-28 LPA', d: '9-12 Yrs Service', exp: '9-12 years', age: '30-40' },
+                    { r: 'Level 3: Commissioner / Joint Secretary', p: '₹28-35 LPA', d: '12-16 Yrs Service', exp: '12-16 years', age: '38-48' },
+                    { r: 'Level 4: Principal Secretary', p: '₹30-40 LPA', d: '16-25 Yrs Service', exp: '16-25 years', age: '45-55' },
+                    { r: 'Level 5: Chief Secretary / Secretary', p: '₹30-40 LPA', d: '34-36 Yrs Service', exp: '34-36 years', age: '55-60' },
+                    { r: 'Level 6: Cabinet Secretary', p: '₹30-36 LPA', d: '37+ Yrs Service', exp: '37+ years', age: '58-60' }
+                ]},
+                'Insurance': { title: 'Insurance Sector Ladder', range: '₹4-100+ LPA', age: '21-60', exp: '0-35+ years', steps: [
+                    { r: 'Level 1: Insurance Agent / Officer', p: '₹4-8 LPA', d: 'Entry Level', exp: '0-2 years', age: '21-30' },
+                    { r: 'Level 2: Assistant Manager', p: '₹8-12 LPA', d: '3-5 Yrs Exp', exp: '3-5 years', age: '26-35' },
+                    { r: 'Level 3: Manager / Branch Manager', p: '₹12-20 LPA', d: '6-10 Yrs Exp', exp: '6-10 years', age: '30-42' },
+                    { r: 'Level 4: Senior Manager / Regional Head', p: '₹25-40 LPA', d: '10-15 Yrs Exp', exp: '10-15 years', age: '38-50' },
+                    { r: 'Level 5: Director / VP / CEO', p: '₹40-100+ LPA', d: '15+ Yrs Exp', exp: '15+ years', age: '45-60' }
                 ]}
             }
         };
