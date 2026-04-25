@@ -1,10 +1,26 @@
 {
   "10th": {
+    "streamWizard": {
+      "_comment": "Multi-step stream/path UI: steps[].items type 'stream' maps to courses[streamId]. type 'nested' opens nextStepId. Edit copy and grid here instead of HTML.",
+      "steps": [
+        {
+          "id": "main",
+          "stepTitleHtml": "<span class=\"text-brand-link\">Vocational</span> path after 10th",
+          "stepSubtitle": "One level at a time: first pick whether you are heading toward ITI (trade-focused, shorter) or a Polytechnic diploma (technical foundation, often 3 years).",
+          "gridClass": "grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 mb-4 sm:mb-6",
+          "breadcrumbWhenActive": "Choose ITI or Polytechnic diploma",
+          "items": [
+            { "type": "stream", "streamId": "ITI" },
+            { "type": "stream", "streamId": "DIPLOMA" }
+          ]
+        }
+      ]
+    },
     "streams": [
       {
         "id": "ITI",
         "name": "ITI (Industrial Training Institute)",
-        "desc": "2 years vocational training",
+        "desc": "1–2 years vocational training (trade-specific, NCVT/DGT)",
         "icon": "🔧"
       },
       {
@@ -21,72 +37,99 @@
           "name": "Electrician",
           "sector": "Manufacturing",
           "entry": "₹1.8-3 LPA",
-          "age": "16-18",
-          "roles": "Railways, NTPC, State Boards"
+          "age": "14+ (typical 16–19)",
+          "roles": "Railways, NTPC, State Boards",
+          "entryReq": "10th Pass (NCVT/State ITI entrance)",
+          "skills": "Electrical Wiring, Circuit Maintenance, Safety Protocols, Meter Reading",
+          "growth": "8%"
         },
         {
           "id": "ITI-FITTER",
           "name": "Fitter/Mechanical",
           "sector": "Manufacturing",
           "entry": "₹1.68-2.64 LPA",
-          "age": "16-18",
-          "roles": "Manufacturing, Defense, BHEL"
+          "age": "14+ (typical 16–19)",
+          "roles": "Manufacturing, Defense, BHEL",
+          "entryReq": "10th Pass (NCVT/State ITI entrance)",
+          "skills": "Fitting, Precision Measurement, Blueprint Reading, Lathe Operation",
+          "growth": "7%"
         },
         {
           "id": "ITI-WELDER",
           "name": "Welder",
           "sector": "Manufacturing",
-          "entry": "₹2.16-6 LPA",
-          "age": "16-18",
-          "roles": "Shipyard, Construction (Highest Growth)"
+          "entry": "₹2.16-4.5 LPA",
+          "age": "14+ (typical 16–19)",
+          "roles": "Shipyard, Construction (Highest Growth)",
+          "entryReq": "10th Pass (NCVT/State ITI entrance)",
+          "skills": "Arc Welding, MIG/TIG Welding, Metal Cutting, Safety Procedures",
+          "growth": "10%"
         },
         {
           "id": "ITI-MECH",
           "name": "Mechanic Motor Vehicle",
           "sector": "Manufacturing",
           "entry": "₹1.8-4.8 LPA",
-          "age": "16-18",
-          "roles": "Auto Industry, Transport"
+          "age": "14+ (typical 16–19)",
+          "roles": "Auto Industry, Transport",
+          "entryReq": "10th Pass (NCVT/State ITI entrance)",
+          "skills": "Engine Repair, Auto Diagnosis, Transmission Systems, Vehicle Maintenance",
+          "growth": "9%"
         },
         {
           "id": "ITI-DRAUGHT",
           "name": "Draughtsman (Civil/Mechanical)",
           "sector": "Manufacturing",
           "entry": "₹1.92-3.36 LPA",
-          "age": "16-18",
-          "roles": "PWD, Construction, Design Firms"
+          "age": "14+ (typical 16–19)",
+          "roles": "PWD, Construction, Design Firms",
+          "entryReq": "10th Pass (NCVT/State ITI entrance)",
+          "skills": "AutoCAD, Manual Drafting, Blueprint Reading, Civil/Mechanical Drawing",
+          "growth": "7%"
         },
         {
           "id": "ITI-COPA",
-          "name": "COPA (Computer Operator)",
+          "name": "COPA (Computer Operator and Programming Assistant)",
           "sector": "IT",
           "entry": "₹1.44-2.4 LPA",
-          "age": "16-18",
-          "roles": "Government Offices, IT Dept"
+          "age": "14+ (typical 16–19)",
+          "roles": "Government Offices, IT Dept",
+          "entryReq": "10th Pass (NCVT/State ITI entrance)",
+          "skills": "Computer Operations, Basic Programming, MS Office, Data Entry",
+          "growth": "8%"
         },
         {
           "id": "ITI-PLUMBER",
           "name": "Plumber",
           "sector": "Manufacturing",
           "entry": "₹1.44-2.16 LPA",
-          "age": "16-18",
-          "roles": "Municipal, Maintenance Dept"
+          "age": "14+ (typical 16–19)",
+          "roles": "Municipal, Maintenance Dept",
+          "entryReq": "10th Pass (NCVT/State ITI entrance)",
+          "skills": "Pipe Fitting, Drainage Systems, Plumbing Tools, Water Supply Systems",
+          "growth": "7%"
         },
         {
           "id": "ITI-TURNER",
           "name": "Turner",
           "sector": "Manufacturing",
           "entry": "₹1.56-2.52 LPA",
-          "age": "16-18",
-          "roles": "Machine Shops, PSU"
+          "age": "14+ (typical 16–19)",
+          "roles": "Machine Shops, PSU",
+          "entryReq": "10th Pass (NCVT/State ITI entrance)",
+          "skills": "Lathe Operation, Precision Turning, CNC Basics, Measurement Tools",
+          "growth": "7%"
         },
         {
           "id": "ITI-AC",
           "name": "Refrigeration & AC Mechanic",
           "sector": "Manufacturing",
           "entry": "₹1.8-2.88 LPA",
-          "age": "16-18",
-          "roles": "Appliance Companies, Hotels"
+          "age": "14+ (typical 16–19)",
+          "roles": "Appliance Companies, Hotels",
+          "entryReq": "10th Pass (NCVT/State ITI entrance)",
+          "skills": "AC Repair, Refrigeration Circuits, Gas Handling, HVAC Maintenance",
+          "growth": "9%"
         }
       ],
       "DIPLOMA": [
@@ -95,57 +138,111 @@
           "name": "Civil Engineering Diploma",
           "sector": "Manufacturing",
           "entry": "₹3-5.4 LPA",
-          "age": "16-18",
-          "roles": "Site Supervisor, Junior Engineer"
+          "age": "14+ (typical 16–19)",
+          "roles": "Site Supervisor, Junior Engineer",
+          "entryReq": "10th Pass + Polytechnic Entrance (DET/State CET)",
+          "skills": "Structural Drawing, AutoCAD, Site Supervision, Material Estimation",
+          "growth": "9%"
         },
         {
           "id": "DIP-MECH",
           "name": "Mechanical Engineering Diploma",
           "sector": "Manufacturing",
           "entry": "₹2.64-3.36 LPA",
-          "age": "16-18",
-          "roles": "PSUs (BHEL, SAIL)"
+          "age": "14+ (typical 16–19)",
+          "roles": "PSUs (BHEL, SAIL)",
+          "entryReq": "10th Pass + Polytechnic Entrance (DET/State CET)",
+          "skills": "CAD/CAM, Machine Design, Workshop Practices, Thermodynamics Basics",
+          "growth": "8%"
         },
         {
           "id": "DIP-ELEC",
           "name": "Electrical Engineering Diploma",
           "sector": "Manufacturing",
           "entry": "₹2.88-3.84 LPA",
-          "age": "16-18",
-          "roles": "Power Boards, NTPC"
+          "age": "14+ (typical 16–19)",
+          "roles": "Power Boards, NTPC",
+          "entryReq": "10th Pass + Polytechnic Entrance (DET/State CET)",
+          "skills": "Electrical Circuits, Power Systems, PLC Basics, Instrumentation",
+          "growth": "9%"
         },
         {
           "id": "DIP-ELEC-COMM",
           "name": "Electronics Engineering Diploma",
           "sector": "Telecom",
           "entry": "₹2.4-3.36 LPA",
-          "age": "16-18",
-          "roles": "Telecom, Broadcast"
+          "age": "14+ (typical 16–19)",
+          "roles": "Telecom, Broadcast",
+          "entryReq": "10th Pass + Polytechnic Entrance (DET/State CET)",
+          "skills": "Electronics, PCB Design, Signal Processing, Telecom Basics",
+          "growth": "8%"
         },
         {
           "id": "DIP-IT",
           "name": "IT/Computer Diploma",
           "sector": "IT",
           "entry": "₹2.16-3.12 LPA",
-          "age": "16-18",
-          "roles": "Government Offices, IT Support"
+          "age": "14+ (typical 16–19)",
+          "roles": "Government Offices, IT Support",
+          "entryReq": "10th Pass + Polytechnic Entrance (DET/State CET)",
+          "skills": "Programming, Networking, Database, Web Development",
+          "growth": "10%"
         }
       ]
     }
   },
   "12th": {
+    "streamWizard": {
+      "_comment": "Step 2 is driven only from this block. Add steps or nested groups without changing index.html.",
+      "steps": [
+        {
+          "id": "main",
+          "stepTitleHtml": "Main <span class=\"text-brand-link\">stream</span> after 12th",
+          "stepSubtitle": "Schools usually offer three streams. Start here — if you pick Science, we will ask PCM vs PCB in the next level (different subjects and careers).",
+          "gridClass": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-4 sm:mb-6",
+          "breadcrumbWhenActive": "Pick Science, Commerce, or Arts",
+          "items": [
+            {
+              "type": "nested",
+              "id": "SCIENCE",
+              "name": "Science",
+              "icon": "🔬",
+              "desc": "Physics & Chemistry, plus either Mathematics (PCM) or Biology (PCB). Next step: choose your group.",
+              "nextStepId": "science-pcm-pcb"
+            },
+            { "type": "stream", "streamId": "COMMERCE" },
+            { "type": "stream", "streamId": "ARTS" }
+          ]
+        },
+        {
+          "id": "science-pcm-pcb",
+          "parentStepId": "main",
+          "backLabel": "Back to Level 2 — Science, Commerce, or Arts",
+          "stepTitleHtml": "Science — <span class=\"text-brand-link\">pick your subject group</span>",
+          "stepSubtitle": "PCM includes Math (typical for engineering, architecture, many technical degrees). PCB includes Biology (typical for medicine, pharmacy, life sciences). Choose the group that matches what you study or plan to study.",
+          "gridClass": "grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4 sm:mb-6 max-w-3xl",
+          "breadcrumbTrail": ["Science stream", "Choose PCM or PCB"],
+          "items": [
+            { "type": "stream", "streamId": "PCM" },
+            { "type": "stream", "streamId": "PCB" }
+          ]
+        }
+      ]
+    },
     "streams": [
       {
         "id": "PCM",
         "name": "Science (PCM)",
         "desc": "Physics, Chemistry, Mathematics",
-        "icon": "🔬"
+        "icon": "🔬",
+        "pathPrefixes": ["Science stream"]
       },
       {
         "id": "PCB",
         "name": "Science (PCB)",
         "desc": "Physics, Chemistry, Biology",
-        "icon": "⚕️"
+        "icon": "⚕️",
+        "pathPrefixes": ["Science stream"]
       },
       {
         "id": "COMMERCE",
@@ -193,7 +290,8 @@
                 "roles": "Data Scientist, Data Analyst, BI Analyst",
                 "skills": "Data Mining, Predictive Modeling, Data Visualization, SQL, Python",
                 "entry": "₹6-10 LPA",
-                "growth": "25%"
+                "growth": "25%",
+                "sector": "Data Analytics"
               },
               {
                 "id": "B.Tech-CSE-CYBER",
@@ -201,7 +299,8 @@
                 "roles": "Cybersecurity Analyst, Ethical Hacker, Security Engineer",
                 "skills": "Network Security, Ethical Hacking, Cryptography, Security Protocols",
                 "entry": "₹5-9 LPA",
-                "growth": "22%"
+                "growth": "22%",
+                "sector": "Cybersecurity"
               },
               {
                 "id": "B.Tech-CSE-SE",
@@ -332,7 +431,7 @@
           {
             "id": "B.Tech-CIVIL",
             "name": "B.Tech Civil Engineering",
-            "sector": "Manufacturing",
+            "sector": "Infrastructure",
             "entry": "₹3-6 LPA",
             "age": "18-23",
             "entryReq": "JEE Main/Advanced",
@@ -480,7 +579,7 @@
                 "skills": "Medical Devices, Biomechanics, Biomaterials, Medical Imaging",
                 "entry": "₹4-8 LPA",
                 "growth": "13%",
-                "sector": "Healthcare"
+                "sector": "Biomedical Engineering"
               },
               {
                 "id": "B.Tech-MARINE",
@@ -516,7 +615,7 @@
                 "skills": "Biochemistry, Molecular Biology, Genetic Engineering",
                 "entry": "₹4-8 LPA",
                 "growth": "11%",
-                "sector": "FMCG"
+                "sector": "Research"
               }
             ]
           },
@@ -587,18 +686,18 @@
           "name": "MBBS (Medical)",
           "sector": "Healthcare",
           "entry": "₹8-15 LPA",
-          "age": "18-23",
+          "age": "17+ (NEET UG; no upper age limit)",
           "roles": "Doctor, Specialist",
-          "entryReq": "NEET UG (Top 1%)",
+          "entryReq": "NEET UG",
           "skills": "Medical Knowledge, Clinical Skills",
           "growth": "10%"
         },
         {
           "id": "BDS",
           "name": "BDS (Dentistry)",
-          "sector": "Healthcare",
+          "sector": "Dentistry",
           "entry": "₹6-10 LPA",
-          "age": "18-23",
+          "age": "17+ (NEET UG; no upper age limit)",
           "roles": "Dentist",
           "entryReq": "NEET UG",
           "skills": "Dental Procedures, Oral Health",
@@ -607,18 +706,18 @@
         {
           "id": "B.Pharm",
           "name": "B.Pharm (Pharmacy)",
-          "sector": "FMCG",
+          "sector": "Pharmacy",
           "entry": "₹4-10 LPA",
           "age": "18-23",
           "roles": "Pharmacist, Pharma R&D",
-          "entryReq": "NEET/State Entrance",
+          "entryReq": "State CET / merit / NEET (varies by state)",
           "skills": "Pharmaceuticals, Drug Knowledge",
           "growth": "11%"
         },
         {
           "id": "B.Sc-Nursing",
           "name": "B.Sc Nursing",
-          "sector": "Healthcare",
+          "sector": "Allied Health",
           "entry": "₹3.5-5 LPA",
           "age": "18-23",
           "roles": "Registered Nurse",
@@ -629,7 +728,7 @@
         {
           "id": "PARAMEDICAL",
           "name": "Paramedical Courses",
-          "sector": "Healthcare",
+          "sector": "Allied Health",
           "entry": "₹2.5-4 LPA",
           "age": "18-21",
           "roles": "Medical Technician",
@@ -640,9 +739,9 @@
         {
           "id": "BAMS",
           "name": "BAMS (Ayurvedic Medicine)",
-          "sector": "Healthcare",
+          "sector": "AYUSH",
           "entry": "₹4-8 LPA",
-          "age": "18-23",
+          "age": "17+ (NEET UG; no upper age limit)",
           "roles": "Ayurvedic Doctor",
           "entryReq": "NEET UG",
           "skills": "Ayurvedic Medicine, Herbal Treatment",
@@ -651,9 +750,9 @@
         {
           "id": "BHMS",
           "name": "BHMS (Homeopathic Medicine)",
-          "sector": "Healthcare",
+          "sector": "AYUSH",
           "entry": "₹3.5-7 LPA",
-          "age": "18-23",
+          "age": "17+ (NEET UG; no upper age limit)",
           "roles": "Homeopathic Doctor",
           "entryReq": "NEET UG",
           "skills": "Homeopathic Medicine, Treatment",
@@ -662,11 +761,11 @@
         {
           "id": "BPT",
           "name": "BPT (Physiotherapy)",
-          "sector": "Healthcare",
+          "sector": "Allied Health",
           "entry": "₹3-6 LPA",
           "age": "18-23",
           "roles": "Physiotherapist",
-          "entryReq": "NEET/State Entrance",
+          "entryReq": "State / university entrance (NEET not universal)",
           "skills": "Physical Therapy, Rehabilitation",
           "growth": "11%"
         },
@@ -675,7 +774,7 @@
           "name": "BVSc (Veterinary Science)",
           "sector": "Veterinary",
           "entry": "₹4-8 LPA",
-          "age": "18-23",
+          "age": "17+ (NEET UG; no upper age limit)",
           "roles": "Veterinarian, Animal Doctor",
           "entryReq": "NEET UG",
           "skills": "Animal Medicine, Surgery",
@@ -717,7 +816,7 @@
         {
           "id": "B.Sc-MLT",
           "name": "B.Sc MLT (Medical Lab Technology)",
-          "sector": "Healthcare",
+          "sector": "Allied Health",
           "entry": "₹2.5-4.5 LPA",
           "age": "18-23",
           "roles": "Lab Technician, Pathologist Assistant",
@@ -728,7 +827,7 @@
         {
           "id": "B.Sc-RADIOLOGY",
           "name": "B.Sc Radiology",
-          "sector": "Healthcare",
+          "sector": "Allied Health",
           "entry": "₹3-6 LPA",
           "age": "18-23",
           "roles": "Radiographer, X-Ray Technician",
@@ -739,7 +838,7 @@
         {
           "id": "BASLP",
           "name": "BASLP (Audiology & Speech Therapy)",
-          "sector": "Healthcare",
+          "sector": "Allied Health",
           "entry": "₹3-6 LPA",
           "age": "18-23",
           "roles": "Audiologist, Speech Therapist",
@@ -794,20 +893,32 @@
         {
           "id": "Pharm.D",
           "name": "Pharm.D (Doctor of Pharmacy)",
-          "sector": "FMCG",
+          "sector": "Pharmacy",
           "entry": "₹5-10 LPA",
           "age": "18-23",
           "roles": "Clinical Pharmacist, Pharma Doctor",
           "entryReq": "12th PCB + Entrance",
           "skills": "Clinical Pharmacy, Drug Therapy",
           "growth": "12%"
+        },
+        {
+          "id": "FORENSIC",
+          "name": "B.Sc Forensic Science",
+          "sector": "Forensic",
+          "entry": "₹3-6 LPA",
+          "age": "18-23",
+          "roles": "Forensic Scientist, Crime Analyst",
+          "entryReq": "12th PCB/PCM",
+          "skills": "Forensic Analysis, Crime Investigation",
+          "growth": "14%",
+          "_note": "Moved from ARTS to PCB stream (requires 12th PCB/PCM)"
         }
       ],
       "COMMERCE": [
         {
           "id": "B.Com",
           "name": "B.Com (Commerce)",
-          "sector": "Banking",
+          "sector": "Finance",
           "entry": "₹1.8-5 LPA",
           "age": "18-23",
           "roles": "Accountant, Banker",
@@ -818,7 +929,7 @@
         {
           "id": "BBA",
           "name": "BBA (Business Administration)",
-          "sector": "Banking",
+          "sector": "Business & Management",
           "entry": "₹4-12 LPA",
           "age": "18-23",
           "roles": "Manager, Analyst",
@@ -838,59 +949,15 @@
           "growth": "14%"
         },
         {
-          "id": "CA",
-          "name": "CA (Chartered Accountant)",
-          "sector": "Banking",
-          "entry": "₹6-10 LPA",
-          "age": "18-30",
-          "roles": "Auditor, Tax Consultant",
-          "entryReq": "CA Foundation + Articleship",
-          "skills": "Auditing, Taxation, Finance",
-          "growth": "8%"
-        },
-        {
-          "id": "CS",
-          "name": "CS (Company Secretary)",
-          "sector": "Banking",
-          "entry": "₹4-8 LPA",
-          "age": "18-30",
-          "roles": "Company Secretary, Compliance Officer",
-          "entryReq": "CS Foundation + Training",
-          "skills": "Corporate Law, Compliance",
+          "id": "BMS",
+          "name": "BMS (Management Studies)",
+          "sector": "Business & Management",
+          "entry": "₹4-10 LPA",
+          "age": "18-23",
+          "roles": "Manager, Business Analyst",
+          "entryReq": "12th Any Stream + Entrance",
+          "skills": "Management, Business Strategy",
           "growth": "9%"
-        },
-        {
-          "id": "CFA",
-          "name": "CFA (Chartered Financial Analyst)",
-          "sector": "Banking",
-          "entry": "₹8-15 LPA",
-          "age": "18-30",
-          "roles": "Financial Analyst, Investment Banker",
-          "entryReq": "Graduation + CFA Exams",
-          "skills": "Financial Analysis, Investment",
-          "growth": "11%"
-        },
-        {
-          "id": "CMA",
-          "name": "CMA (Cost Accountant)",
-          "sector": "Banking",
-          "entry": "₹5-8 LPA",
-          "age": "18-30",
-          "roles": "Cost Accountant, Management Accountant",
-          "entryReq": "CMA Foundation + Training",
-          "skills": "Cost Management, Budgeting",
-          "growth": "10%"
-        },
-        {
-          "id": "ACTUARY",
-          "name": "Actuarial Science",
-          "sector": "Actuarial",
-          "entry": "₹6-12 LPA",
-          "age": "18-30",
-          "roles": "Actuary, Risk Analyst",
-          "entryReq": "Graduation + Actuarial Exams",
-          "skills": "Risk Analysis, Statistics, Insurance",
-          "growth": "13%"
         },
         {
           "id": "FINTECH",
@@ -915,28 +982,6 @@
           "growth": "10%"
         },
         {
-          "id": "CONSULTING",
-          "name": "MBA Consulting",
-          "sector": "Consulting",
-          "entry": "₹8-20 LPA",
-          "age": "22-28",
-          "roles": "Management Consultant, Strategy Analyst",
-          "entryReq": "Graduation + CAT/XAT",
-          "skills": "Strategy, Problem Solving, Analytics",
-          "growth": "12%"
-        },
-        {
-          "id": "BMS",
-          "name": "BMS (Management Studies)",
-          "sector": "Banking",
-          "entry": "₹4-10 LPA",
-          "age": "18-23",
-          "roles": "Manager, Business Analyst",
-          "entryReq": "12th Any Stream + Entrance",
-          "skills": "Management, Business Strategy",
-          "growth": "9%"
-        },
-        {
           "id": "DIGITAL-MARKETING",
           "name": "Digital Marketing",
           "sector": "Digital Marketing",
@@ -948,15 +993,37 @@
           "growth": "17%"
         },
         {
-          "id": "DATA-ANALYTICS",
-          "name": "Data Analytics / Business Intelligence",
-          "sector": "Data Analytics",
-          "entry": "₹5-12 LPA",
-          "age": "18-23",
-          "roles": "Data Analyst, BI Analyst",
-          "entryReq": "Graduation + Analytics Skills",
-          "skills": "SQL, Python, Tableau, Power BI",
-          "growth": "20%"
+          "id": "CA",
+          "name": "CA (Chartered Accountant)",
+          "sector": "Banking",
+          "entry": "₹6-10 LPA",
+          "age": "18-30",
+          "roles": "Auditor, Tax Consultant",
+          "entryReq": "12th → CA Foundation → Intermediate → Articleship → Final",
+          "skills": "Auditing, Taxation, Finance",
+          "growth": "8%"
+        },
+        {
+          "id": "CS",
+          "name": "CS (Company Secretary)",
+          "sector": "Corporate Law & Compliance",
+          "entry": "₹4-8 LPA",
+          "age": "18-30",
+          "roles": "Company Secretary, Compliance Officer",
+          "entryReq": "12th → CS Executive → Professional → Training",
+          "skills": "Corporate Law, Compliance",
+          "growth": "9%"
+        },
+        {
+          "id": "CMA",
+          "name": "CMA (Cost Accountant)",
+          "sector": "Finance",
+          "entry": "₹5-8 LPA",
+          "age": "18-30",
+          "roles": "Cost Accountant, Management Accountant",
+          "entryReq": "12th → CMA Foundation → Intermediate → Final + Training",
+          "skills": "Cost Management, Budgeting",
+          "growth": "10%"
         }
       ],
       "ARTS": [
@@ -972,26 +1039,28 @@
           "growth": "6%"
         },
         {
-          "id": "UPSC",
-          "name": "UPSC Civil Services (IAS/IPS)",
-          "sector": "Government",
-          "entry": "₹11-13 LPA",
-          "age": "21-32",
-          "roles": "SDM, DM, Commissioner, Secretary",
-          "entryReq": "Graduation + UPSC CSE",
-          "skills": "General Studies, Current Affairs, Ethics",
-          "growth": "5%"
-        },
-        {
           "id": "LLB",
           "name": "LLB (Law)",
           "sector": "Legal",
           "entry": "₹6-10 LPA",
           "age": "18-30",
           "roles": "Lawyer, Legal Advisor",
-          "entryReq": "Graduation + CLAT/LSAT",
+          "entryReq": "10+2 + CLAT (5-yr BA LLB) | Graduation + entrance (3-yr LLB)",
           "skills": "Legal Research, Argumentation, Drafting",
-          "growth": "9%"
+          "growth": "9%",
+          "entryReq_note": "Dual pathway: (1) After 12th via CLAT → 5-yr BA LLB integrated; (2) After graduation via entrance → 3-yr LLB",
+          "pathways": [
+            {
+              "level": "After 12th",
+              "course": "5-yr BA LLB (Integrated)",
+              "exam": "CLAT/AILET"
+            },
+            {
+              "level": "After Graduation",
+              "course": "3-yr LLB",
+              "exam": "State Bar Council / University Entrance"
+            }
+          ]
         },
         {
           "id": "JOURNALISM",
@@ -1115,17 +1184,6 @@
           "growth": "12%"
         },
         {
-          "id": "FORENSIC",
-          "name": "B.Sc Forensic Science",
-          "sector": "Forensic",
-          "entry": "₹3-6 LPA",
-          "age": "18-23",
-          "roles": "Forensic Scientist, Crime Analyst",
-          "entryReq": "12th PCB/PCM",
-          "skills": "Forensic Analysis, Crime Investigation",
-          "growth": "14%"
-        },
-        {
           "id": "BPA",
           "name": "BPA (Performing Arts)",
           "sector": "Performing Arts",
@@ -1159,28 +1217,6 @@
           "growth": "11%"
         },
         {
-          "id": "QUANTITY-SURVEYOR",
-          "name": "Quantity Surveying",
-          "sector": "Quantity Surveying",
-          "entry": "₹4-8 LPA",
-          "age": "18-23",
-          "roles": "Quantity Surveyor, Cost Estimator",
-          "entryReq": "B.Tech Civil + Certifications",
-          "skills": "Cost Estimation, Project Management",
-          "growth": "10%"
-        },
-        {
-          "id": "SURVEYOR",
-          "name": "Surveying",
-          "sector": "Surveying",
-          "entry": "₹3-6 LPA",
-          "age": "18-23",
-          "roles": "Land Surveyor, Survey Engineer",
-          "entryReq": "B.Tech Civil/Diploma",
-          "skills": "Land Surveying, Mapping, GIS",
-          "growth": "9%"
-        },
-        {
           "id": "CONTENT-CREATION",
           "name": "Content Creation",
           "sector": "Content Creation",
@@ -1212,28 +1248,6 @@
           "entryReq": "12th Any Stream",
           "skills": "Cooking, Kitchen Management",
           "growth": "12%"
-        },
-        {
-          "id": "B.Ed",
-          "name": "B.Ed (Education)",
-          "sector": "Education",
-          "entry": "₹2.5-4 LPA",
-          "age": "21-30",
-          "roles": "Teacher, Education Officer",
-          "entryReq": "Graduation + B.Ed",
-          "skills": "Teaching, Pedagogy, Curriculum",
-          "growth": "7%"
-        },
-        {
-          "id": "LIBRARY",
-          "name": "BLIS (Library Science)",
-          "sector": "Library",
-          "entry": "₹2-4 LPA",
-          "age": "18-23",
-          "roles": "Librarian, Information Officer",
-          "entryReq": "Graduation + BLIS",
-          "skills": "Library Management, Information Systems",
-          "growth": "6%"
         },
         {
           "id": "PHYSICAL-ED",
@@ -1337,8 +1351,8 @@
                     "SQL"
                   ],
                   "certs": [
-                    "AWS Cloud Practitioner",
-                    "Oracle Java"
+                    "AWS Certified Cloud Practitioner",
+                    "Oracle Java SE certification"
                   ],
                   "location": {
                     "tier1": "₹8-13 LPA",
@@ -1367,8 +1381,8 @@
                     "SQL"
                   ],
                   "certs": [
-                    "AWS Cloud Practitioner",
-                    "Oracle Java"
+                    "AWS Certified Cloud Practitioner",
+                    "Oracle Java SE certification"
                   ],
                   "location": {
                     "tier1": "₹9-15 LPA",
@@ -1397,8 +1411,8 @@
             "SQL"
           ],
           "certs": [
-            "AWS Cloud Practitioner",
-            "Oracle Java"
+            "AWS Certified Cloud Practitioner",
+            "Oracle Java SE certification"
           ],
           "location": {
             "tier1": "₹8-15 LPA",
@@ -1437,9 +1451,9 @@
                     "Agile"
                   ],
                   "certs": [
-                    "AWS Solutions Architect",
-                    "Kubernetes",
-                    "Docker"
+                    "AWS Certified Solutions Architect – Associate",
+                    "CKA (Certified Kubernetes Administrator)",
+                    "Docker & containers (skill / DCA)"
                   ],
                   "location": {
                     "tier1": "₹20-28 LPA",
@@ -1469,9 +1483,9 @@
                     "Agile"
                   ],
                   "certs": [
-                    "AWS Solutions Architect",
-                    "Kubernetes",
-                    "Docker"
+                    "AWS Certified Solutions Architect – Associate",
+                    "CKA (Certified Kubernetes Administrator)",
+                    "Docker & containers (skill / DCA)"
                   ],
                   "location": {
                     "tier1": "₹25-35 LPA",
@@ -1505,7 +1519,7 @@
                     "Technical Consulting"
                   ],
                   "certs": [
-                    "AWS Solutions Architect",
+                    "AWS Certified Solutions Architect – Associate",
                     "PMP"
                   ],
                   "location": {
@@ -1536,9 +1550,9 @@
             "Agile"
           ],
           "certs": [
-            "AWS Solutions Architect",
-            "Kubernetes",
-            "Docker"
+            "AWS Certified Solutions Architect – Associate",
+            "CKA (Certified Kubernetes Administrator)",
+            "Docker & containers (skill / DCA)"
           ],
           "location": {
             "tier1": "₹20-35 LPA",
@@ -1578,8 +1592,8 @@
                     "Cloud Native"
                   ],
                   "certs": [
-                    "AWS Professional",
-                    "Kubernetes Admin"
+                    "AWS Certified Solutions Architect – Professional",
+                    "CKA (Certified Kubernetes Administrator)"
                   ],
                   "location": {
                     "tier1": "₹45-65 LPA",
@@ -1610,8 +1624,8 @@
                     "Cloud Native"
                   ],
                   "certs": [
-                    "AWS Professional",
-                    "Kubernetes Admin"
+                    "AWS Certified Solutions Architect – Professional",
+                    "CKA (Certified Kubernetes Administrator)"
                   ],
                   "location": {
                     "tier1": "₹40-58 LPA",
@@ -1648,8 +1662,8 @@
                   ],
                   "certs": [
                     "PMP",
-                    "Scrum Master",
-                    "AWS Professional"
+                    "PSM I / CSM",
+                    "AWS Certified Solutions Architect – Professional"
                   ],
                   "location": {
                     "tier1": "₹45-65 LPA",
@@ -1680,8 +1694,8 @@
             "Cloud Native"
           ],
           "certs": [
-            "AWS Professional",
-            "Kubernetes Admin",
+            "AWS Certified Solutions Architect – Professional",
+            "CKA (Certified Kubernetes Administrator)",
             "PMP"
           ],
           "location": {
@@ -1723,7 +1737,7 @@
                     "Security"
                   ],
                   "certs": [
-                    "AWS/GCP Expert",
+                    "AWS SA – Professional / GCP Professional Cloud Architect",
                     "TOGAF",
                     "CISSP"
                   ],
@@ -1756,7 +1770,7 @@
                     "Security"
                   ],
                   "certs": [
-                    "AWS/GCP Expert",
+                    "AWS SA – Professional / GCP Professional Cloud Architect",
                     "TOGAF",
                     "CISSP"
                   ],
@@ -1826,7 +1840,7 @@
             "Security"
           ],
           "certs": [
-            "AWS/GCP Expert",
+            "AWS SA – Professional / GCP Professional Cloud Architect",
             "TOGAF",
             "CISSP"
           ],
@@ -1869,9 +1883,9 @@
                     "Technical Strategy"
                   ],
                   "certs": [
-                    "PhD/MBA",
-                    "Industry Certifications",
-                    "Patents"
+                    "PhD / Executive MBA (education)",
+                    "Senior cloud or security credentials (named)",
+                    "IP / publications (track record, not a cert)"
                   ],
                   "location": {
                     "tier1": "₹130-195 LPA",
@@ -1908,7 +1922,7 @@
                   ],
                   "certs": [
                     "Executive MBA",
-                    "Industry Certifications"
+                    "Exec / domain programs (org-specific)"
                   ],
                   "location": {
                     "tier1": "₹115-170 LPA",
@@ -1940,7 +1954,7 @@
                   ],
                   "certs": [
                     "Executive MBA",
-                    "Industry Certifications"
+                    "Exec / domain programs (org-specific)"
                   ],
                   "location": {
                     "tier1": "₹140-195 LPA",
@@ -1972,7 +1986,7 @@
           ],
           "certs": [
             "Executive MBA",
-            "Industry Certifications"
+            "Exec / domain programs (org-specific)"
           ],
           "location": {
             "tier1": "₹115-195 LPA",
@@ -2014,7 +2028,7 @@
                     "Innovation"
                   ],
                   "certs": [
-                    "MBA/PhD",
+                    "MBA / PhD (education)",
                     "Board Certifications"
                   ],
                   "location": {
@@ -2052,7 +2066,7 @@
                     "Business Innovation"
                   ],
                   "certs": [
-                    "MBA/PhD",
+                    "MBA / PhD (education)",
                     "Board Certifications"
                   ],
                   "location": {
@@ -2085,7 +2099,7 @@
             "Innovation"
           ],
           "certs": [
-            "MBA/PhD",
+            "MBA / PhD (education)",
             "Board Certifications"
           ],
           "location": {
@@ -2866,8 +2880,8 @@
       ]
     },
     "Healthcare": {
-      "title": "Specialized Medical Professional Ladder",
-      "range": "₹15-200+ LPA",
+      "title": "Physician (MBBS → MD/DM) Career Ladder",
+      "range": "₹3.5-200+ LPA",
       "age": "24-65",
       "exp": "0-40+ years",
       "growth": "10%",
@@ -2909,9 +2923,9 @@
       ],
       "steps": [
         {
-          "r": "Level 1: MBBS Resident / Intern",
-          "p": "₹8-12 LPA",
-          "d": "Entry Doctor",
+          "r": "Level 1: MBBS internship & junior resident",
+          "p": "₹3.5-12 LPA",
+          "d": "Internship (stipend) → junior resident / service",
           "exp": "0-2 years",
           "age": "24-26",
           "skills": [
@@ -2924,14 +2938,14 @@
             "Medical License"
           ],
           "location": {
-            "tier1": "₹10-15 LPA",
-            "tier2": "₹8-12 LPA",
-            "tier3": "₹6-10 LPA"
+            "tier1": "₹4-15 LPA",
+            "tier2": "₹3.5-12 LPA",
+            "tier3": "₹3-10 LPA"
           },
           "company": {
-            "startup": "Private Clinic ₹7-10 LPA",
-            "mid": "₹8-12 LPA",
-            "large": "₹10-15 LPA"
+            "startup": "Private Clinic ₹4-10 LPA",
+            "mid": "₹5-12 LPA",
+            "large": "₹6-15 LPA"
           },
           "benefits": [
             "Accommodation",
@@ -2973,9 +2987,9 @@
           "workArrangement": "Hospital"
         },
         {
-          "r": "Level 3: Senior Specialist Surgeon",
+          "r": "Level 3: Senior specialist (MCh/DM)",
           "p": "₹45-80 LPA",
-          "d": "Senior Specialist",
+          "d": "Senior specialist (surgical MCh or medicine DM)",
           "exp": "10-15 years",
           "age": "32-40",
           "skills": [
@@ -3071,6 +3085,393 @@
             "Personal Staff"
           ],
           "workArrangement": "Fully Flexible"
+        }
+      ]
+    },
+    "AYUSH": {
+      "title": "AYUSH (Ayurveda / Homeopathy) Career Ladder",
+      "range": "₹3-70+ LPA",
+      "age": "23-65",
+      "exp": "0-35+ years",
+      "growth": "9%",
+      "topCompanies": [
+        "AIIMS AYUSH",
+        "State AYUSH Hospitals",
+        "Himalaya Wellness",
+        "Dabur",
+        "Kerala Ayurveda",
+        "Charitable Trust Hospitals"
+      ],
+      "entryReqs": [
+        "NEET UG (BAMS/BHMS)",
+        "State Medical Council registration",
+        "MD/MS AYUSH (optional)"
+      ],
+      "careerTransitions": [
+        "Own clinic",
+        "Hospital consultant",
+        "Pharma & wellness R&D",
+        "Teaching & research"
+      ],
+      "locationTier": {
+        "tier1": "+22%",
+        "tier2": "Base",
+        "tier3": "-12%"
+      },
+      "companySize": {
+        "startup": "Clinic +10%",
+        "mid": "Base",
+        "large": "Hospital chain +18%"
+      },
+      "benefits": [
+        "Govt postings",
+        "Conference allowance",
+        "Professional autonomy"
+      ],
+      "steps": [
+        {
+          "r": "Level 1: Internship & junior medical officer",
+          "p": "₹3-6 LPA",
+          "d": "Rotating internship / service",
+          "exp": "0-2 years",
+          "age": "23-27"
+        },
+        {
+          "r": "Level 2: Independent practitioner / staff MO",
+          "p": "₹5-12 LPA",
+          "d": "OPD + IPD exposure",
+          "exp": "2-6 years",
+          "age": "26-35"
+        },
+        {
+          "r": "Level 3: Senior consultant (MD AYUSH / established practice)",
+          "p": "₹10-25 LPA",
+          "d": "Specialty focus + referrals",
+          "exp": "6-12 years",
+          "age": "32-45"
+        },
+        {
+          "r": "Level 4: Department head / multi-clinic lead",
+          "p": "₹18-40 LPA",
+          "d": "Team + quality + academics",
+          "exp": "12-20 years",
+          "age": "40-55"
+        },
+        {
+          "r": "Level 5: Director / renowned practitioner / policy",
+          "p": "₹35-70+ LPA",
+          "d": "Institution builder",
+          "exp": "20+ years",
+          "age": "50-65"
+        }
+      ]
+    },
+    "Allied Health": {
+      "title": "Allied Health (Nursing, Lab, Imaging, Therapy) Ladder",
+      "range": "₹2.5-80+ LPA",
+      "age": "21-58",
+      "exp": "0-30+ years",
+      "growth": "12%",
+      "topCompanies": [
+        "Apollo",
+        "Fortis",
+        "Max Healthcare",
+        "Narayana Health",
+        "AIIMS",
+        "Diagnostics chains"
+      ],
+      "entryReqs": [
+        "B.Sc Nursing / BPT / MLT / Radiology / BASLP / paramedical diploma",
+        "State / council registration where applicable"
+      ],
+      "careerTransitions": [
+        "Hospital administration",
+        "Education & training",
+        "Medical devices & applications",
+        "Public health programs"
+      ],
+      "locationTier": {
+        "tier1": "+25%",
+        "tier2": "Base",
+        "tier3": "-18%"
+      },
+      "companySize": {
+        "startup": "Clinic / diagnostic",
+        "mid": "Base",
+        "large": "Multi-specialty +20%"
+      },
+      "benefits": [
+        "Shift allowances",
+        "Health cover",
+        "Skill certifications"
+      ],
+      "steps": [
+        {
+          "r": "Level 1: Staff nurse / technician / junior therapist",
+          "p": "₹2.5-6 LPA",
+          "d": "Ward / lab / imaging / rehab",
+          "exp": "0-3 years",
+          "age": "21-26"
+        },
+        {
+          "r": "Level 2: Senior staff / charge / specialist technician",
+          "p": "₹4-10 LPA",
+          "d": "Supervise juniors + protocols",
+          "exp": "3-8 years",
+          "age": "25-35"
+        },
+        {
+          "r": "Level 3: Nurse manager / lab HOD / senior physiotherapist",
+          "p": "₹8-18 LPA",
+          "d": "Departmental ownership",
+          "exp": "8-14 years",
+          "age": "32-42"
+        },
+        {
+          "r": "Level 4: Nursing superintendent / clinical operations allied",
+          "p": "₹15-35 LPA",
+          "d": "Multi-unit responsibility",
+          "exp": "14-22 years",
+          "age": "38-50"
+        },
+        {
+          "r": "Level 5: Chief of nursing / allied services director",
+          "p": "₹28-80+ LPA",
+          "d": "Executive clinical ops",
+          "exp": "22+ years",
+          "age": "45-58"
+        }
+      ]
+    },
+    "Biomedical Engineering": {
+      "title": "Biomedical & Medical Devices Engineering Ladder",
+      "range": "₹4-120+ LPA",
+      "age": "22-60",
+      "exp": "0-28+ years",
+      "growth": "14%",
+      "topCompanies": [
+        "GE Healthcare",
+        "Siemens Healthineers",
+        "Philips",
+        "Medtronic",
+        "Dräger",
+        "Indian medtech startups"
+      ],
+      "entryReqs": [
+        "B.Tech Biomedical / ECE / Mechanical + domain exposure",
+        "FDA/CDSCO awareness for R&D roles"
+      ],
+      "careerTransitions": [
+        "Clinical engineering",
+        "Regulatory affairs",
+        "Product management",
+        "Healthcare IT"
+      ],
+      "locationTier": {
+        "tier1": "+28%",
+        "tier2": "Base",
+        "tier3": "-10%"
+      },
+      "companySize": {
+        "startup": "MedTech + equity",
+        "mid": "Base",
+        "large": "+22% benefits"
+      },
+      "benefits": [
+        "Travel to sites",
+        "Certifications",
+        "Patent bonuses"
+      ],
+      "steps": [
+        {
+          "r": "Level 1: Graduate engineer / service / applications trainee",
+          "p": "₹4-8 LPA",
+          "d": "Install, service, documentation",
+          "exp": "0-2 years",
+          "age": "22-26"
+        },
+        {
+          "r": "Level 2: Clinical applications / design engineer",
+          "p": "₹8-16 LPA",
+          "d": "Hospitals + product teams",
+          "exp": "2-6 years",
+          "age": "25-32"
+        },
+        {
+          "r": "Level 3: Senior engineer / project lead / regulatory associate",
+          "p": "₹14-28 LPA",
+          "d": "End-to-end ownership",
+          "exp": "6-12 years",
+          "age": "30-40"
+        },
+        {
+          "r": "Level 4: Engineering manager / RA manager",
+          "p": "₹22-45 LPA",
+          "d": "People + budget + compliance",
+          "exp": "12-18 years",
+          "age": "38-48"
+        },
+        {
+          "r": "Level 5: Director / VP Engineering / CTO (medtech)",
+          "p": "₹40-120+ LPA",
+          "d": "Portfolio + strategy",
+          "exp": "18+ years",
+          "age": "45-60"
+        }
+      ]
+    },
+    "Dentistry": {
+      "title": "Dentistry (BDS → MDS) Career Ladder",
+      "range": "₹4-100+ LPA",
+      "age": "23-65",
+      "exp": "0-35+ years",
+      "growth": "9%",
+      "topCompanies": [
+        "Clove Dental",
+        "Dental chains",
+        "Max / Apollo dental",
+        "AIIMS / Govt dental colleges",
+        "Private practice"
+      ],
+      "entryReqs": [
+        "NEET UG (BDS)",
+        "State Dental Council registration",
+        "MDS (NEET MDS) for specialties"
+      ],
+      "careerTransitions": [
+        "Implantology & cosmetic",
+        "Hospital attachment",
+        "Academics",
+        "Dental products industry"
+      ],
+      "locationTier": {
+        "tier1": "+30%",
+        "tier2": "Base",
+        "tier3": "-15%"
+      },
+      "companySize": {
+        "startup": "Solo clinic",
+        "mid": "Multi-chair clinic",
+        "large": "National chain +18%"
+      },
+      "benefits": [
+        "Professional fees",
+        "Equipment depreciation benefits",
+        "Flexible hours (practice)"
+      ],
+      "steps": [
+        {
+          "r": "Level 1: Rotating internship / junior dentist",
+          "p": "₹4-8 LPA",
+          "d": "Stipend + supervised practice",
+          "exp": "0-2 years",
+          "age": "23-26"
+        },
+        {
+          "r": "Level 2: Associate dentist / staff in chain",
+          "p": "₹6-14 LPA",
+          "d": "General + preventive dentistry",
+          "exp": "2-6 years",
+          "age": "25-32"
+        },
+        {
+          "r": "Level 3: MDS specialist / lead clinician",
+          "p": "₹12-30 LPA",
+          "d": "Ortho / surgery / endo / perio focus",
+          "exp": "6-12 years",
+          "age": "30-42"
+        },
+        {
+          "r": "Level 4: Clinic head / partner dentist",
+          "p": "₹20-50 LPA",
+          "d": "P&L + team + quality",
+          "exp": "10-18 years",
+          "age": "36-50"
+        },
+        {
+          "r": "Level 5: Multi-clinic owner / director / key opinion leader",
+          "p": "₹35-100+ LPA",
+          "d": "Brand + mentorship",
+          "exp": "18+ years",
+          "age": "45-65"
+        }
+      ]
+    },
+    "Pharmacy": {
+      "title": "Pharmacy (B.Pharm / Pharm.D) Career Ladder",
+      "range": "₹3-90+ LPA",
+      "age": "21-60",
+      "exp": "0-30+ years",
+      "growth": "11%",
+      "topCompanies": [
+        "Apollo Pharmacy",
+        "Sun Pharma",
+        "Dr. Reddy's",
+        "Cipla",
+        "Biocon",
+        "Hospital pharmacies"
+      ],
+      "entryReqs": [
+        "B.Pharm / Pharm.D",
+        "State Pharmacy Council registration",
+        "GPAT / fellowships (optional)"
+      ],
+      "careerTransitions": [
+        "Clinical pharmacy",
+        "Regulatory affairs",
+        "Medical affairs",
+        "Pharmacovigilance"
+      ],
+      "locationTier": {
+        "tier1": "+20%",
+        "tier2": "Base",
+        "tier3": "-12%"
+      },
+      "companySize": {
+        "startup": "Retail chain",
+        "mid": "Base",
+        "large": "Pharma + hospital +12%"
+      },
+      "benefits": [
+        "Shift allowances",
+        "Product training",
+        "Continuing education"
+      ],
+      "steps": [
+        {
+          "r": "Level 1: Intern / retail / hospital pharmacist",
+          "p": "₹3-8 LPA",
+          "d": "Dispensing + patient counselling basics",
+          "exp": "0-2 years",
+          "age": "21-26"
+        },
+        {
+          "r": "Level 2: Clinical pharmacist / production-QA / medical rep",
+          "p": "₹6-14 LPA",
+          "d": "Ward rounds / GMP / territory",
+          "exp": "2-6 years",
+          "age": "24-32"
+        },
+        {
+          "r": "Level 3: Senior pharmacist / regulatory / medical affairs exec",
+          "p": "₹12-28 LPA",
+          "d": "Protocols + submissions + KOL work",
+          "exp": "6-12 years",
+          "age": "30-40"
+        },
+        {
+          "r": "Level 4: Pharmacy manager / RA manager / national sales lead",
+          "p": "₹20-45 LPA",
+          "d": "Team + compliance + forecasts",
+          "exp": "10-18 years",
+          "age": "36-48"
+        },
+        {
+          "r": "Level 5: Director pharmacy / DRA head / country commercial",
+          "p": "₹35-90+ LPA",
+          "d": "Portfolio + strategy",
+          "exp": "18+ years",
+          "age": "45-60"
         }
       ]
     },
@@ -8096,6 +8497,55 @@
           "age": "45-70"
         }
       ]
+    },
+    "Various": {
+      "title": "Choose a specialization for your ladder",
+      "range": "Varies by field",
+      "age": "20-60",
+      "exp": "0-25+ years",
+      "growth": "Varies",
+      "topCompanies": [],
+      "entryReqs": [
+        "Open a specific branch above",
+        "Each specialization has its own sector ladder"
+      ],
+      "careerTransitions": [],
+      "steps": [
+        {
+          "r": "Level 1: Entry / Fresher",
+          "p": "Varies",
+          "d": "Pick a specialization to see pay bands",
+          "exp": "0-2 years",
+          "age": "20-26",
+          "skills": [
+            "Domain fundamentals",
+            "Tools for your branch"
+          ]
+        },
+        {
+          "r": "Level 2: Mid-level professional",
+          "p": "Varies",
+          "d": "3-7 years in chosen field",
+          "exp": "3-7 years",
+          "age": "26-35",
+          "skills": [
+            "Project ownership",
+            "Cross-functional work"
+          ]
+        },
+        {
+          "r": "Level 3: Senior / lead",
+          "p": "Varies",
+          "d": "8-15 years",
+          "exp": "8-15 years",
+          "age": "32-45",
+          "skills": [
+            "Strategy",
+            "Mentoring",
+            "Stakeholder management"
+          ]
+        }
+      ]
     }
   },
   "colleges": {
@@ -8357,7 +8807,7 @@
         "name": "Madras Medical College",
         "location": "Chennai",
         "type": "Government",
-        "link": "https://www.mmc.ac.in/",
+        "link": "https://www.mmc.tn.gov.in/",
         "entrance": "NEET UG"
       },
       {
@@ -8467,7 +8917,7 @@
         "location": "Bhubaneswar",
         "type": "Private",
         "link": "https://xub.edu.in/",
-        "entrance": "XAT"
+        "entrance": "XUET"
       }
     ],
     "BCA": [
@@ -8497,7 +8947,7 @@
         "location": "Noida",
         "type": "Private",
         "link": "https://www.amity.edu/",
-        "entrance": "AEEE"
+        "entrance": "Amity JEE"
       }
     ],
     "LLB": [
@@ -8513,7 +8963,7 @@
         "location": "Delhi",
         "type": "Government",
         "link": "https://nludelhi.ac.in/",
-        "entrance": "CLAT"
+        "entrance": "AILET"
       },
       {
         "name": "NALSAR Hyderabad",
@@ -8564,7 +9014,7 @@
         "location": "Delhi",
         "type": "Government",
         "link": "https://www.jnu.ac.in/",
-        "entrance": "JNUEE"
+        "entrance": "CUET UG"
       },
       {
         "name": "St. Xavier's College Mumbai",
@@ -8739,14 +9189,14 @@
         "name": "Government ITI Mumbai",
         "location": "Mumbai",
         "type": "Government",
-        "link": "https://www.mscit.gov.in/",
+        "link": "https://admission.dvet.gov.in/",
         "entrance": "Merit"
       },
       {
         "name": "Government ITI Bangalore",
         "location": "Bangalore",
         "type": "Government",
-        "link": "https://dte.karnataka.gov.in/",
+        "link": "https://cite.karnataka.gov.in/",
         "entrance": "Merit"
       }
     ],
@@ -8769,13 +9219,13 @@
         "name": "Pusa Polytechnic Delhi",
         "location": "Delhi",
         "type": "Government",
-        "link": "https://pusapolytechnic.ac.in/",
+        "link": "https://pitpusa.delhi.gov.in/",
         "entrance": "Merit"
       },
       {
         "name": "PSG Polytechnic Coimbatore",
         "location": "Coimbatore",
-        "type": "Private",
+        "type": "Government-aided (autonomous)",
         "link": "https://psgpolytech.ac.in/",
         "entrance": "Merit"
       }
@@ -8905,7 +9355,7 @@
         "name": "NIPER Mohali",
         "location": "Mohali",
         "type": "Government",
-        "link": "https://niper.ac.in/",
+        "link": "https://www.niper.gov.in/",
         "entrance": "NIPER JEE"
       },
       {
@@ -9010,13 +9460,13 @@
         "location": "Delhi",
         "type": "Government",
         "link": "https://www.jnu.ac.in/",
-        "entrance": "JNUEE"
+        "entrance": "CUET UG"
       },
       {
         "name": "Presidency College Chennai",
         "location": "Chennai",
         "type": "Government",
-        "link": "https://presidencycollege.ac.in/",
+        "link": "https://www.pcc.ac.in/",
         "entrance": "Merit"
       }
     ],
@@ -9032,14 +9482,14 @@
         "name": "IHM Delhi",
         "location": "Delhi",
         "type": "Government",
-        "link": "https://www.ihmctan.edu/",
+        "link": "https://www.ihmpusa.net/",
         "entrance": "NCHMCT JEE"
       },
       {
         "name": "IHM Bangalore",
         "location": "Bangalore",
         "type": "Government",
-        "link": "https://www.ihmctan.edu/",
+        "link": "https://ihmbangalore.ac.in/",
         "entrance": "NCHMCT JEE"
       },
       {
@@ -9226,9 +9676,9 @@
       },
       {
         "name": "Government Ayurvedic College",
-        "location": "Pune",
+        "location": "Baramati (Pune dist.)",
         "type": "Government",
-        "link": "https://www.bamu.ac.in/",
+        "link": "https://gacbaramati.com/",
         "entrance": "NEET UG"
       },
       {
@@ -9354,8 +9804,8 @@
         "name": "College of Art, Delhi",
         "location": "Delhi",
         "type": "Government",
-        "link": "https://www.delhi.gov.in/",
-        "entrance": "Entrance Test"
+        "link": "https://colart.delhi.gov.in/",
+        "entrance": "CUET UG"
       },
       {
         "name": "Sir JJ School of Art",
@@ -9502,7 +9952,7 @@
         "location": "Delhi",
         "type": "Government",
         "link": "https://www.du.ac.in/",
-        "entrance": "DU Entrance"
+        "entrance": "CUET PG"
       },
       {
         "name": "Jamia Millia Islamia",
@@ -9554,14 +10004,14 @@
         "name": "Government ITI Mumbai",
         "location": "Mumbai",
         "type": "Government",
-        "link": "https://www.mscit.gov.in/",
+        "link": "https://admission.dvet.gov.in/",
         "entrance": "Merit"
       },
       {
         "name": "Government ITI Bangalore",
         "location": "Bangalore",
         "type": "Government",
-        "link": "https://dte.karnataka.gov.in/",
+        "link": "https://cite.karnataka.gov.in/",
         "entrance": "Merit"
       }
     ],
@@ -9583,7 +10033,7 @@
       {
         "name": "PSG Polytechnic Coimbatore",
         "location": "Coimbatore",
-        "type": "Private",
+        "type": "Government-aided (autonomous)",
         "link": "https://psgpolytech.ac.in/",
         "entrance": "Merit"
       }
@@ -9607,7 +10057,7 @@
         "name": "Pusa Polytechnic Delhi",
         "location": "Delhi",
         "type": "Government",
-        "link": "https://pusapolytechnic.ac.in/",
+        "link": "https://pitpusa.delhi.gov.in/",
         "entrance": "Merit"
       }
     ],
@@ -9623,21 +10073,21 @@
         "name": "Government ITI Mumbai",
         "location": "Mumbai",
         "type": "Government",
-        "link": "https://www.mscit.gov.in/",
+        "link": "https://admission.dvet.gov.in/",
         "entrance": "Merit"
       },
       {
         "name": "Government ITI Bangalore",
         "location": "Bangalore",
         "type": "Government",
-        "link": "https://dte.karnataka.gov.in/",
+        "link": "https://cite.karnataka.gov.in/",
         "entrance": "Merit"
       },
       {
         "name": "Government ITI Chennai",
         "location": "Chennai",
         "type": "Government",
-        "link": "https://www.tn.gov.in/",
+        "link": "https://dte.tn.gov.in/",
         "entrance": "Merit"
       }
     ],
@@ -9653,14 +10103,14 @@
         "name": "Government ITI Mumbai",
         "location": "Mumbai",
         "type": "Government",
-        "link": "https://www.mscit.gov.in/",
+        "link": "https://admission.dvet.gov.in/",
         "entrance": "Merit"
       },
       {
         "name": "Government ITI Bangalore",
         "location": "Bangalore",
         "type": "Government",
-        "link": "https://dte.karnataka.gov.in/",
+        "link": "https://cite.karnataka.gov.in/",
         "entrance": "Merit"
       }
     ],
@@ -9676,14 +10126,14 @@
         "name": "Government ITI Mumbai",
         "location": "Mumbai",
         "type": "Government",
-        "link": "https://www.mscit.gov.in/",
+        "link": "https://admission.dvet.gov.in/",
         "entrance": "Merit"
       },
       {
         "name": "Government ITI Bangalore",
         "location": "Bangalore",
         "type": "Government",
-        "link": "https://dte.karnataka.gov.in/",
+        "link": "https://cite.karnataka.gov.in/",
         "entrance": "Merit"
       }
     ],
@@ -9699,14 +10149,14 @@
         "name": "Government ITI Mumbai",
         "location": "Mumbai",
         "type": "Government",
-        "link": "https://www.mscit.gov.in/",
+        "link": "https://admission.dvet.gov.in/",
         "entrance": "Merit"
       },
       {
         "name": "Government ITI Bangalore",
         "location": "Bangalore",
         "type": "Government",
-        "link": "https://dte.karnataka.gov.in/",
+        "link": "https://cite.karnataka.gov.in/",
         "entrance": "Merit"
       }
     ],
@@ -9722,14 +10172,14 @@
         "name": "Government ITI Mumbai",
         "location": "Mumbai",
         "type": "Government",
-        "link": "https://www.mscit.gov.in/",
+        "link": "https://admission.dvet.gov.in/",
         "entrance": "Merit"
       },
       {
         "name": "Government ITI Bangalore",
         "location": "Bangalore",
         "type": "Government",
-        "link": "https://dte.karnataka.gov.in/",
+        "link": "https://cite.karnataka.gov.in/",
         "entrance": "Merit"
       }
     ],
@@ -9745,14 +10195,14 @@
         "name": "Government ITI Mumbai",
         "location": "Mumbai",
         "type": "Government",
-        "link": "https://www.mscit.gov.in/",
+        "link": "https://admission.dvet.gov.in/",
         "entrance": "Merit"
       },
       {
         "name": "Government ITI Bangalore",
         "location": "Bangalore",
         "type": "Government",
-        "link": "https://dte.karnataka.gov.in/",
+        "link": "https://cite.karnataka.gov.in/",
         "entrance": "Merit"
       }
     ],
@@ -9768,14 +10218,14 @@
         "name": "Government ITI Mumbai",
         "location": "Mumbai",
         "type": "Government",
-        "link": "https://www.mscit.gov.in/",
+        "link": "https://admission.dvet.gov.in/",
         "entrance": "Merit"
       },
       {
         "name": "Government ITI Bangalore",
         "location": "Bangalore",
         "type": "Government",
-        "link": "https://dte.karnataka.gov.in/",
+        "link": "https://cite.karnataka.gov.in/",
         "entrance": "Merit"
       }
     ],
@@ -9798,13 +10248,13 @@
         "name": "Pusa Polytechnic Delhi",
         "location": "Delhi",
         "type": "Government",
-        "link": "https://pusapolytechnic.ac.in/",
+        "link": "https://pitpusa.delhi.gov.in/",
         "entrance": "Merit"
       },
       {
         "name": "PSG Polytechnic Coimbatore",
         "location": "Coimbatore",
-        "type": "Private",
+        "type": "Government-aided (autonomous)",
         "link": "https://psgpolytech.ac.in/",
         "entrance": "Merit"
       }
@@ -9828,13 +10278,13 @@
         "name": "Pusa Polytechnic Delhi",
         "location": "Delhi",
         "type": "Government",
-        "link": "https://pusapolytechnic.ac.in/",
+        "link": "https://pitpusa.delhi.gov.in/",
         "entrance": "Merit"
       },
       {
         "name": "PSG Polytechnic Coimbatore",
         "location": "Coimbatore",
-        "type": "Private",
+        "type": "Government-aided (autonomous)",
         "link": "https://psgpolytech.ac.in/",
         "entrance": "Merit"
       }
@@ -10572,14 +11022,14 @@
         "location": "Delhi",
         "type": "Government",
         "link": "https://www.spa.ac.in/",
-        "entrance": "NATA"
+        "entrance": "JEE Main (JoSAA/CSAB)"
       },
       {
         "name": "IIT Roorkee",
         "location": "Roorkee",
         "type": "Government",
         "link": "https://www.iitr.ac.in/",
-        "entrance": "JEE B.Arch"
+        "entrance": "JEE Advanced"
       },
       {
         "name": "CEPT University",
@@ -10609,7 +11059,7 @@
         "location": "Delhi",
         "type": "Government",
         "link": "https://www.jnu.ac.in/",
-        "entrance": "JNUEE"
+        "entrance": "CUET UG"
       },
       {
         "name": "BHU Varanasi",
@@ -10629,7 +11079,7 @@
         "name": "Presidency College Chennai",
         "location": "Chennai",
         "type": "Government",
-        "link": "https://presidencycollege.ac.in/",
+        "link": "https://www.pcc.ac.in/",
         "entrance": "Merit"
       }
     ],
@@ -10776,8 +11226,8 @@
         "entrance": "MET"
       },
       {
-        "name": "All India Institute of Speech",
-        "location": "Mysore",
+        "name": "All India Institute of Speech and Hearing (AIISH), Mysuru",
+        "location": "Mysuru",
         "type": "Government",
         "link": "https://www.aiishmysore.in/",
         "entrance": "AIISH Entrance"
@@ -10792,17 +11242,17 @@
         "entrance": "CUSAT"
       },
       {
-        "name": "Central Institute of Fisheries",
-        "location": "Kochi",
+        "name": "ICAR – Central Institute of Fisheries Education (CIFE)",
+        "location": "Mumbai (HQ; centres incl. Kochi)",
         "type": "Government",
         "link": "https://www.cife.edu.in/",
         "entrance": "ICAR AIEEA"
       },
       {
-        "name": "Tamil Nadu Fisheries University",
+        "name": "Tamil Nadu Dr. J. Jayalalithaa Fisheries University (TNJFU)",
         "location": "Nagapattinam",
         "type": "Government",
-        "link": "https://www.tnfu.ac.in/",
+        "link": "https://www.tnjfu.ac.in/",
         "entrance": "ICAR AIEEA"
       }
     ],
@@ -10880,7 +11330,7 @@
         "name": "NIPER Mohali",
         "location": "Mohali",
         "type": "Government",
-        "link": "https://niper.ac.in/",
+        "link": "https://www.niper.gov.in/",
         "entrance": "NIPER JEE"
       },
       {
@@ -10957,7 +11407,7 @@
         "location": "Bangalore",
         "type": "Private",
         "link": "https://christuniversity.in/",
-        "entrance": "CUET"
+        "entrance": "Christ University CET"
       }
     ],
     "HR": [
@@ -11033,7 +11483,7 @@
         "location": "Bangalore",
         "type": "Private",
         "link": "https://christuniversity.in/",
-        "entrance": "CUET"
+        "entrance": "Christ University CET"
       }
     ],
     "DIGITAL-MARKETING": [
@@ -11056,7 +11506,7 @@
         "location": "Noida",
         "type": "Private",
         "link": "https://www.amity.edu/",
-        "entrance": "AEEE"
+        "entrance": "Amity JEE"
       }
     ],
     "DATA-ANALYTICS": [
@@ -11091,7 +11541,7 @@
     ],
     "SPORTS": [
       {
-        "name": "Lakshmibai National Institute",
+        "name": "Lakshmibai National Institute of Physical Education (LNIPE), Gwalior",
         "location": "Gwalior",
         "type": "Government",
         "link": "https://www.lnipe.edu.in/",
@@ -11118,7 +11568,7 @@
         "location": "Noida",
         "type": "Private",
         "link": "https://www.amity.edu/",
-        "entrance": "AEEE"
+        "entrance": "Amity JEE"
       },
       {
         "name": "Symbiosis Pune",
@@ -11132,7 +11582,7 @@
         "location": "Bangalore",
         "type": "Private",
         "link": "https://christuniversity.in/",
-        "entrance": "CUET"
+        "entrance": "Christ University CET"
       }
     ],
     "TRAVEL": [
@@ -11147,7 +11597,7 @@
         "name": "IHM Delhi",
         "location": "Delhi",
         "type": "Government",
-        "link": "https://www.ihmctan.edu/",
+        "link": "https://www.ihmpusa.net/",
         "entrance": "NCHMCT JEE"
       },
       {
@@ -11155,7 +11605,7 @@
         "location": "Noida",
         "type": "Private",
         "link": "https://www.amity.edu/",
-        "entrance": "AEEE"
+        "entrance": "Amity JEE"
       }
     ],
     "FORENSIC": [
@@ -11171,7 +11621,7 @@
         "location": "Noida",
         "type": "Private",
         "link": "https://www.amity.edu/",
-        "entrance": "AEEE"
+        "entrance": "Amity JEE"
       },
       {
         "name": "Lovely Professional University",
@@ -11239,14 +11689,14 @@
         "name": "IHM Delhi",
         "location": "Delhi",
         "type": "Government",
-        "link": "https://www.ihmctan.edu/",
+        "link": "https://www.ihmpusa.net/",
         "entrance": "NCHMCT JEE"
       },
       {
         "name": "IHM Bangalore",
         "location": "Bangalore",
         "type": "Government",
-        "link": "https://www.ihmctan.edu/",
+        "link": "https://ihmbangalore.ac.in/",
         "entrance": "NCHMCT JEE"
       },
       {
@@ -11338,7 +11788,7 @@
         "name": "IHM Delhi",
         "location": "Delhi",
         "type": "Government",
-        "link": "https://www.ihmctan.edu/",
+        "link": "https://www.ihmpusa.net/",
         "entrance": "NCHMCT JEE"
       },
       {
@@ -11374,7 +11824,7 @@
     ],
     "PHYSICAL-ED": [
       {
-        "name": "Lakshmibai National Institute",
+        "name": "Lakshmibai National Institute of Physical Education (LNIPE), Gwalior",
         "location": "Gwalior",
         "type": "Government",
         "link": "https://www.lnipe.edu.in/",
@@ -11438,7 +11888,135 @@
         "location": "Noida",
         "type": "Private",
         "link": "https://www.amity.edu/",
-        "entrance": "AEEE"
+        "entrance": "Amity JEE"
+      }
+    ]
+  },
+  "postgraduate": {
+    "_note": "Courses that require a bachelor's degree (graduation) as prerequisite. These CANNOT be started directly after 12th.",
+    "COMMERCE_STREAM": [
+      {
+        "id": "CFA",
+        "name": "CFA (Chartered Financial Analyst)",
+        "sector": "Banking",
+        "entry": "₹8-15 LPA",
+        "age": "21-30",
+        "roles": "Financial Analyst, Investment Banker",
+        "entryReq": "Graduation (or final year) + CFA Program exams",
+        "skills": "Financial Analysis, Investment",
+        "growth": "11%",
+        "prerequisite": "Graduation (Bachelor's Degree)",
+        "_note": "Moved from 12th COMMERCE: requires graduation. Original entryReq: Graduation (or final year) + CFA Program exams"
+      },
+      {
+        "id": "ACTUARY",
+        "name": "Actuarial Science",
+        "sector": "Actuarial",
+        "entry": "₹6-12 LPA",
+        "age": "21-30",
+        "roles": "Actuary, Risk Analyst",
+        "entryReq": "Graduation (math/stats/actuarial) + IAI/IFoA exams",
+        "skills": "Risk Analysis, Statistics, Insurance",
+        "growth": "13%",
+        "prerequisite": "Graduation (Bachelor's Degree)",
+        "_note": "Moved from 12th COMMERCE: requires graduation. Original entryReq: Graduation (math/stats/actuarial) + IAI/IFoA exams"
+      },
+      {
+        "id": "CONSULTING",
+        "name": "MBA Consulting",
+        "sector": "Consulting",
+        "entry": "₹8-20 LPA",
+        "age": "22-28",
+        "roles": "Management Consultant, Strategy Analyst",
+        "entryReq": "Graduation + CAT/XAT + MBA",
+        "skills": "Strategy, Problem Solving, Analytics",
+        "growth": "12%",
+        "prerequisite": "Graduation (Bachelor's Degree)",
+        "_note": "Moved from 12th COMMERCE: requires graduation. Original entryReq: Graduation + CAT/XAT + MBA"
+      },
+      {
+        "id": "DATA-ANALYTICS",
+        "name": "Data Analytics / Business Intelligence",
+        "sector": "Data Analytics",
+        "entry": "₹5-12 LPA",
+        "age": "21-25",
+        "roles": "Data Analyst, BI Analyst",
+        "entryReq": "Graduation + SQL/Python/BI tools",
+        "skills": "SQL, Python, Tableau, Power BI",
+        "growth": "20%",
+        "prerequisite": "Graduation (Bachelor's Degree)",
+        "_note": "Moved from 12th COMMERCE: requires graduation. Original entryReq: Graduation + SQL/Python/BI tools"
+      }
+    ],
+    "ANY_STREAM": [
+      {
+        "id": "UPSC",
+        "name": "UPSC Civil Services (IAS/IPS)",
+        "sector": "Government",
+        "entry": "₹11-13 LPA",
+        "age": "21-32",
+        "roles": "SDM, DM, Commissioner, Secretary",
+        "entryReq": "Graduation + UPSC CSE",
+        "skills": "General Studies, Current Affairs, Ethics",
+        "growth": "5%",
+        "prerequisite": "Graduation (Bachelor's Degree)",
+        "_note": "Moved from 12th ARTS: requires prior education. entryReq: Graduation + UPSC CSE"
+      },
+      {
+        "id": "B.Ed",
+        "name": "B.Ed (Education)",
+        "sector": "Education",
+        "entry": "₹2.5-4 LPA",
+        "age": "21-30",
+        "roles": "Teacher, Education Officer",
+        "entryReq": "Graduation first, then B.Ed (2 yr)",
+        "skills": "Teaching, Pedagogy, Curriculum",
+        "growth": "7%",
+        "prerequisite": "Graduation (Bachelor's Degree)",
+        "_note": "Moved from 12th ARTS: requires prior education. entryReq: Graduation first, then B.Ed (2 yr)"
+      },
+      {
+        "id": "LIBRARY",
+        "name": "BLIS (Library Science)",
+        "sector": "Library",
+        "entry": "₹2-4 LPA",
+        "age": "18-23",
+        "roles": "Librarian, Information Officer",
+        "entryReq": "Graduation first, then BLIS",
+        "skills": "Library Management, Information Systems",
+        "growth": "6%",
+        "prerequisite": "Graduation (Bachelor's Degree)",
+        "_note": "Moved from 12th ARTS: requires prior education. entryReq: Graduation first, then BLIS"
+      }
+    ],
+    "ENGINEERING_STREAM": [
+      {
+        "id": "QUANTITY-SURVEYOR",
+        "name": "Quantity Surveying",
+        "sector": "Quantity Surveying",
+        "entry": "₹4-8 LPA",
+        "age": "22-28",
+        "roles": "Quantity Surveyor, Cost Estimator",
+        "entryReq": "After B.Tech Civil / equivalent + certifications (MRICS, etc.)",
+        "skills": "Cost Estimation, Project Management",
+        "growth": "10%",
+        "prerequisite": "B.Tech Civil / Diploma Engineering",
+        "_note": "Moved from 12th ARTS: requires prior education. entryReq: After B.Tech Civil / equivalent + certifications (MRICS, etc.)",
+        "correctStream": "Engineering/Technical (not Arts)"
+      },
+      {
+        "id": "SURVEYOR",
+        "name": "Surveying",
+        "sector": "Surveying",
+        "entry": "₹3-6 LPA",
+        "age": "20-26",
+        "roles": "Land Surveyor, Survey Engineer",
+        "entryReq": "After Diploma/B.Tech Civil or dedicated surveying program",
+        "skills": "Land Surveying, Mapping, GIS",
+        "growth": "9%",
+        "prerequisite": "B.Tech Civil / Diploma Engineering",
+        "_note": "Moved from 12th ARTS: requires prior education. entryReq: After Diploma/B.Tech Civil or dedicated surveying program",
+        "correctStream": "Engineering/Technical (not Arts)"
       }
     ]
   }
